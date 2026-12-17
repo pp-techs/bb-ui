@@ -20,8 +20,9 @@ function ItemGroup({ className, children, ...props }: React.ComponentProps<"div"
       className={cn(
         "group/item-group flex w-full flex-col gap-4 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2",
         // Outline rows in a group read as one list, like the Settings option rows: hairlines between
-        // rows, no frame around each row and no inset.
-        "has-[>[data-variant=outline]]:gap-0! [&>[data-variant=outline]]:rounded-none [&>[data-variant=outline]]:border-0 [&>[data-variant=outline]]:border-border/60 [&>[data-variant=outline]]:px-0 [&>[data-variant=outline]:not(:last-child)]:border-b",
+        // rows, no frame around each row and no inset. Links and buttons keep their padding, or the
+        // hover background would hug the icon and the text.
+        "has-[>[data-variant=outline]]:gap-0! [&>[data-variant=outline]]:rounded-none [&>[data-variant=outline]]:border-0 [&>[data-variant=outline]]:border-border/60 [&>[data-variant=outline]:not(a,button)]:px-0 [&>[data-variant=outline]:not(:last-child)]:border-b",
         className,
       )}
       {...props}
