@@ -7,6 +7,8 @@ import { defineConfig } from "vite-plus";
 const uiSource = decodeURIComponent(new URL("../../packages/ui/src/", import.meta.url).pathname);
 
 export default defineConfig({
+  // Relative asset URLs: the site is served from /bb-ui/ on GitHub Pages and the app routes by hash.
+  base: "./",
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
