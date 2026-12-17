@@ -13,6 +13,6 @@
 | [shadcn-differences.md](shadcn-differences.md)   | What differs from stock shadcn; check it before re-adding a component.      |
 | [releasing.md](releasing.md)                     | Publishing a version and letting a repository install it.                   |
 
-The example app (`vp run dev`) shows every component and block running, in light and dark. When in doubt about how something looks or composes, open it there first.
+The example app (`vp run dev`, published at https://pp-techs.github.io/bb-ui/) shows every component and block running, in light and dark, and its Guide section covers installation, setup, the agent skill and theming. When in doubt about how something looks or composes, open it there first.
 
 Coding agents: the skill in [`skills/bb-ui`](../skills/bb-ui/SKILL.md) carries the same integration steps and UI rules in a form an agent loads on demand.

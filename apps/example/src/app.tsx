@@ -19,7 +19,7 @@ import {
 
 import { ThemeToggle } from "./components/theme-toggle";
 import { useHashPage } from "./lib/use-hash-page";
-import { blockPages, componentPages, type NavPage } from "./nav";
+import { blockPages, componentPages, guidePages, type NavPage } from "./nav";
 import { OverviewPage } from "./pages/overview";
 
 function NavGroup({
@@ -57,7 +57,9 @@ function NavGroup({
 
 export function App() {
   const [hash] = useHashPage();
-  const page = [...componentPages, ...blockPages].find((candidate) => candidate.id === hash);
+  const page = [...guidePages, ...componentPages, ...blockPages].find(
+    (candidate) => candidate.id === hash,
+  );
   const Page = page?.Component ?? OverviewPage;
 
   return (
@@ -77,6 +79,7 @@ export function App() {
           </SidebarMenu>
         </SidebarHeader>
         <SidebarContent>
+          <NavGroup label="Guide" pages={guidePages} activeId={hash} />
           <NavGroup label="Components" pages={componentPages} activeId={hash} />
           <NavGroup label="Blocks" pages={blockPages} activeId={hash} />
         </SidebarContent>

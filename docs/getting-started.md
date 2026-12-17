@@ -18,14 +18,16 @@ In your own `~/.npmrc` (never committed), the token itself. pnpm does not expand
 //npm.pkg.github.com/:_authToken=<token>
 ```
 
-The token is a personal access token with `read:packages`, or the output of `gh auth token`. GitHub Actions jobs do the same with their own token; see [integration-recipes.md](integration-recipes.md#github-actions).
+The token is a personal access token with `read:packages`, or the output of `gh auth token` (`gh auth refresh -s read:packages` first, then `echo "//npm.pkg.github.com/:_authToken=$(gh auth token)" >> ~/.npmrc`).
+
+Other package managers: Yarn 2+ reads `npmScopes` in `.yarnrc.yml` (`npmRegistryServer: "https://npm.pkg.github.com"`, `npmAuthToken: "${GITHUB_TOKEN}"`) and Bun reads `[install.scopes]` in `bunfig.toml` (`"@pp-techs" = { token = "$GITHUB_TOKEN", url = "https://npm.pkg.github.com/" }`). GitHub Actions jobs do the same with their own token; see [integration-recipes.md](integration-recipes.md#github-actions).
 
 If your pnpm has a release-age guard (`minimumReleaseAge`), exempt the scope so a fresh release installs: `minimumReleaseAgeExclude: ["@pp-techs/*"]`.
 
 ## 2. Install
 
 ```bash
-vp add @pp-techs/bb-ui        # or: pnpm add @pp-techs/bb-ui
+vp add @pp-techs/bb-ui        # or: pnpm add / npm install / yarn add / bun add
 vp add -D tailwindcss @tailwindcss/vite   # skip what the app already has
 ```
 
@@ -78,6 +80,18 @@ import { TooltipProvider } from "@pp-techs/bb-ui/components/tooltip";
 ## 6. Check it works
 
 Render a `Button`, a `Dialog` and a `Select`, then toggle dark mode. If a component shows no style, the usual cause is a missing `@import "@pp-techs/bb-ui/globals.css"` or Tailwind not running on that CSS file. If install fails with 401, step 1 is incomplete. More in [integration-recipes.md](integration-recipes.md#troubleshooting).
+
+## 7. Give your coding agent the skill (optional)
+
+The `bb-ui` skill teaches Claude Code, Codex, Cursor and other agents to use the kit and its rules. Install it with the `skills` CLI:
+
+```bash
+npx skills add pp-techs/bb-ui --skill bb-ui                       # this project
+npx skills add pp-techs/bb-ui --skill bb-ui --global              # all projects
+npx skills add pp-techs/bb-ui --skill bb-ui --agent claude-code   # one agent
+```
+
+Or copy the folder: `npx degit pp-techs/bb-ui/skills/bb-ui .claude/skills/bb-ui`. Update it with `npx skills update` when you upgrade the package. The web demo's Guide section has the same steps.
 
 ## Where to go next
 

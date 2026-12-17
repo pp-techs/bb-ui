@@ -8,6 +8,10 @@ import {
   WorkflowIcon,
 } from "lucide-react";
 
+import { InstallationPage } from "./pages/guide/installation";
+import { SetupPage } from "./pages/guide/setup";
+import { SkillPage } from "./pages/guide/skill";
+import { ThemingPage } from "./pages/guide/theming";
 import { ChatPage } from "./pages/blocks/chat";
 import { CodePage } from "./pages/blocks/code";
 import { FlowsPage } from "./pages/blocks/flows";
@@ -89,6 +93,14 @@ export type BlockPage = NavPage & {
   description: string;
   icon: ComponentType<{ className?: string }>;
 };
+
+/** How to install, set up, theme and use the kit, and the agent skill. */
+export const guidePages: NavPage[] = [
+  { id: "guide-install", title: "Installation", Component: InstallationPage },
+  { id: "guide-setup", title: "Setup", Component: SetupPage },
+  { id: "guide-skill", title: "Agent skill", Component: SkillPage },
+  { id: "guide-theming", title: "Theming and rules", Component: ThemingPage },
+];
 
 /** One page per component of the package, in alphabetical order. */
 export const componentPages: NavPage[] = [
