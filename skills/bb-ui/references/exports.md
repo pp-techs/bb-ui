@@ -4,31 +4,52 @@
 
 Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a component not listed here is not in the kit.
 
+- `accordion`: Accordion, AccordionItem, AccordionTrigger, AccordionContent
+- `alert-dialog`: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger
 - `alert`: Alert, AlertTitle, AlertDescription, AlertAction
+- `aspect-ratio`: AspectRatio
 - `attachment`: Attachment, AttachmentGroup, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger
+- `avatar`: Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge
 - `badge`: Badge, badgeVariants
+- `breadcrumb`: Breadcrumb, BreadcrumbList, BreadcrumbItem, BreadcrumbLink, BreadcrumbPage, BreadcrumbSeparator, BreadcrumbEllipsis
 - `bubble`: BubbleGroup, Bubble, BubbleContent, BubbleReactions
+- `button-group`: ButtonGroup, ButtonGroupSeparator, ButtonGroupText, buttonGroupVariants
 - `button`: Button, buttonVariants
 - `calendar`: Calendar, CalendarDayButton
+- `card`: Card, CardHeader, CardFooter, CardTitle, CardAction, CardDescription, CardContent
+- `carousel`: type CarouselApi, Carousel, CarouselContent, CarouselItem, CarouselPrevious, CarouselNext, useCarousel
+- `chart`: ChartContainer, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent, ChartStyle, ChartConfig
 - `checkbox`: Checkbox
 - `code-block`: CodeBlock, CodeBlockHeader, CodeBlockTitle, CodeBlockActions, CodeBlockCopyButton, CodeBlockContent, CodeBlockLine, CodeBlockFooter
 - `collapsible`: Collapsible, CollapsibleTrigger, CollapsibleContent
+- `combobox`: Combobox, ComboboxInput, ComboboxContent, ComboboxList, ComboboxItem, ComboboxGroup, ComboboxLabel, ComboboxCollection, ComboboxEmpty, ComboboxSeparator, ComboboxChips, ComboboxChip, ComboboxChipsInput, ComboboxTrigger, ComboboxValue, useComboboxAnchor
 - `command`: Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandShortcut, CommandSeparator
+- `context-menu`: ContextMenu, ContextMenuTrigger, ContextMenuContent, ContextMenuItem, ContextMenuCheckboxItem, ContextMenuRadioItem, ContextMenuLabel, ContextMenuSeparator, ContextMenuShortcut, ContextMenuGroup, ContextMenuPortal, ContextMenuSub, ContextMenuSubContent, ContextMenuSubTrigger, ContextMenuRadioGroup
 - `dialog`: Dialog, DialogClose, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogOverlay, DialogPortal, DialogTitle, DialogTrigger
+- `direction`: DirectionProvider, useDirection
+- `drawer`: Drawer, DrawerPortal, DrawerOverlay, DrawerSwipeHandle, DrawerTrigger, DrawerClose, DrawerContent, DrawerHeader, DrawerFooter, DrawerTitle, DrawerDescription
 - `dropdown-menu`: DropdownMenu, DropdownMenuPortal, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuLabel, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuShortcut, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent
 - `empty`: Empty, EmptyHeader, EmptyTitle, EmptyDescription, EmptyContent, EmptyMedia
 - `field`: Field, FieldLabel, FieldDescription, FieldError, FieldGroup, FieldLegend, FieldSeparator, FieldSet, FieldContent, FieldTitle
 - `hover-card`: HoverCard, HoverCardTrigger, HoverCardContent
 - `input-group`: InputGroup, InputGroupAddon, InputGroupButton, InputGroupText, InputGroupInput, InputGroupTextarea
+- `input-otp`: InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator
 - `input`: Input
 - `item`: Item, ItemMedia, ItemContent, ItemActions, ItemGroup, ItemSeparator, ItemTitle, ItemDescription, ItemHeader, ItemFooter
 - `kbd`: Kbd, KbdGroup
 - `label`: Label
 - `marker`: Marker, MarkerIcon, MarkerContent, markerVariants
+- `menubar`: Menubar, MenubarPortal, MenubarMenu, MenubarTrigger, MenubarContent, MenubarGroup, MenubarSeparator, MenubarLabel, MenubarItem, MenubarShortcut, MenubarCheckboxItem, MenubarRadioGroup, MenubarRadioItem, MenubarSub, MenubarSubTrigger, MenubarSubContent
 - `message-scroller`: MessageScrollerProvider, MessageScroller, MessageScrollerViewport, MessageScrollerContent, MessageScrollerItem, MessageScrollerButton, useMessageScroller, useMessageScrollerScrollable, useMessageScrollerVisibility, releaseMessageScroller
 - `message`: MessageGroup, Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader
+- `native-select`: NativeSelect, NativeSelectOptGroup, NativeSelectOption
+- `navigation-menu`: NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuPositioner
+- `pagination`: Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious
 - `popover`: Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger
+- `progress`: Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue
+- `questionnaire`: Questionnaire, QuestionnaireActions, QuestionnaireChoice, QuestionnaireChoiceDescription, QuestionnaireChoices, QuestionnaireDescription, QuestionnaireError, QuestionnaireInput, QuestionnaireItem, QuestionnaireNext, QuestionnairePrevious, QuestionnaireProgress, QuestionnaireSkip, QuestionnaireSubmit, QuestionnaireTitle
 - `radio-group`: RadioCard, RadioGroup, RadioGroupItem
+- `resizable`: ResizableHandle, ResizablePanel, ResizablePanelGroup
 - `scroll-area`: ScrollArea, ScrollBar
 - `select`: Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectScrollDownButton, SelectScrollUpButton, SelectSeparator, SelectTrigger, SelectValue
 - `separator`: Separator
@@ -39,6 +60,7 @@ Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a compo
 - `sonner`: Toaster
 - `spinner`: Spinner
 - `switch`: Switch
+- `table`: Table, TableHeader, TableBody, TableFooter, TableHead, TableRow, TableCell, TableCaption
 - `tabs`: Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants
 - `textarea`: Textarea
 - `toggle-group`: ToggleGroup, ToggleGroupItem

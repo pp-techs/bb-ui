@@ -18,6 +18,7 @@ Rules for screens built with the kit. They exist so that products from different
 - Always give `DialogTitle` / `SheetTitle` (and a description when it helps). They name the dialog for screen readers; hide with `sr-only` if the design has no visible title.
 - Footer buttons: the main action on the right, cancel to its left. Name the buttons with verbs that say the outcome ("Delete project", not "OK").
 - Hide the corner close button (`showCloseButton={false}`) only when the footer already has an explicit cancel and the dialog is a confirmation.
+- To ask a question from inside a handler and wait for the answer, open the dialog from code with better-modal ([integration-recipes.md](integration-recipes.md#opening-dialogs-and-sheets-from-code-better-modal)).
 - Do not stack dialogs. If a dialog needs another one, the flow wants a page or a sheet.
 
 ## Forms
@@ -58,7 +59,7 @@ Rules for screens built with the kit. They exist so that products from different
 
 - Plain language for non-developers: "Choose a folder", not "Select directory path". Avoid jargon in labels and errors; say what happened and what the person can do.
 - Sentence case everywhere ("Save changes"), no full stops on buttons and labels.
-- Components never hard-code the text they render for screen readers and tooltips (close, copy, loading, toggle sidebar…). Those come from `UiLabelsProvider` in `@pp-techs/bb-ui/components/ui-labels`, English by default. In an app with translations, build the labels from your i18n and wrap the app once:
+- Components never hard-code the text they render for screen readers and tooltips (close, copy, loading, toggle sidebar, previous and next…). Those come from `UiLabelsProvider` in `@pp-techs/bb-ui/components/ui-labels`, English by default. In an app with translations, build the labels from your i18n and wrap the app once:
 
 ```tsx
 <UiLabelsProvider labels={{ ...defaultUiLabels, close: t("common.close"), copy: t("common.copy") }}>

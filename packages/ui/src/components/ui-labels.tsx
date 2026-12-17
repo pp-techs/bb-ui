@@ -11,6 +11,16 @@ export type UiLabels = {
   copied: string;
   scrollToEnd: string;
   scrollToStart: string;
+  previous: string;
+  next: string;
+  skip: string;
+  submit: string;
+  previousSlide: string;
+  nextSlide: string;
+  goToPreviousPage: string;
+  goToNextPage: string;
+  morePages: string;
+  more: string;
 };
 
 export const defaultUiLabels: UiLabels = {
@@ -23,6 +33,16 @@ export const defaultUiLabels: UiLabels = {
   copied: "Copied",
   scrollToEnd: "Scroll to end",
   scrollToStart: "Scroll to start",
+  previous: "Previous",
+  next: "Next",
+  skip: "Skip",
+  submit: "Submit",
+  previousSlide: "Previous slide",
+  nextSlide: "Next slide",
+  goToPreviousPage: "Go to previous page",
+  goToNextPage: "Go to next page",
+  morePages: "More pages",
+  more: "More",
 };
 
 const UiLabelsContext = React.createContext<UiLabels>(defaultUiLabels);

@@ -4,21 +4,25 @@ Check this before re-adding a component with the shadcn CLI, which overwrites th
 
 ## Changed
 
-| Component                                              | Change                                                                                                                                                                             |
-| ------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `button`                                               | `secondary` is shadcn's own (`bg-secondary`). `ghost` has no background until hover.                                                                                               |
-| `dialog`, `sheet`                                      | Corner close button is `ghost` with no background class. `DialogContent` follows the on-screen keyboard (`keyboard-motion`), keeps clear of the safe area, and takes `closeLabel`. |
-| `dropdown-menu`                                        | As wide as its widest item (8rem to 20rem, at least its trigger) and takes `anchor`.                                                                                               |
-| `slider`                                               | Single value; `children` render inside the track (tick marks); takes `aria-label`.                                                                                                 |
-| `item`                                                 | `ItemGroup` marks its items as `listitem` and draws outline items as one hairline list.                                                                                            |
-| `field`                                                | `min-w-0` on the field group.                                                                                                                                                      |
-| `spinner`, `sidebar`, `code-block`, `message-scroller` | Texts come from `useUiLabels()` instead of fixed English.                                                                                                                          |
-| all                                                    | Imports between components are relative; formatting is the repository's (oxfmt, width 100).                                                                                        |
+| Component                                                                                                       | Change                                                                                                                                                                             |
+| --------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `button`                                                                                                        | `secondary` is shadcn's own (`bg-secondary`). `ghost` has no background until hover.                                                                                               |
+| `dialog`, `sheet`                                                                                               | Corner close button is `ghost` with no background class. `DialogContent` follows the on-screen keyboard (`keyboard-motion`), keeps clear of the safe area, and takes `closeLabel`. |
+| `dropdown-menu`                                                                                                 | As wide as its widest item (8rem to 20rem, at least its trigger) and takes `anchor`.                                                                                               |
+| `slider`                                                                                                        | Single value; `children` render inside the track (tick marks); takes `aria-label`.                                                                                                 |
+| `item`                                                                                                          | `ItemGroup` marks its items as `listitem` and draws outline items as one hairline list.                                                                                            |
+| `field`                                                                                                         | `min-w-0` on the field group.                                                                                                                                                      |
+| `spinner`, `sidebar`, `code-block`, `message-scroller`, `carousel`, `pagination`, `breadcrumb`, `questionnaire` | Texts come from `useUiLabels()` instead of fixed English.                                                                                                                          |
+| all                                                                                                             | Imports between components are relative; formatting is the repository's (oxfmt, width 100).                                                                                        |
 
-## Not in shadcn at all
+## Added from the registry, unchanged
 
-`message`, `bubble`, `trace`, `attachment`, `marker`, `message-scroller`, `code-block`, `ui-labels`.
+`accordion`, `alert-dialog`, `aspect-ratio`, `avatar`, `breadcrumb`, `button-group`, `card`, `carousel`, `chart`, `combobox`, `context-menu`, `direction`, `drawer`, `input-otp`, `menubar`, `native-select`, `navigation-menu`, `pagination`, `progress`, `questionnaire`, `resizable`, `table`: stock shadcn apart from relative imports, formatting and the label change in the table above. Not added: `form` (react-hook-form wrapper, `field` covers it) and `toast` (replaced by `sonner`).
+
+## Our own copies
+
+`message`, `bubble`, `trace`, `attachment`, `marker`, `message-scroller`, `code-block` also exist in the shadcn registry now; these files were written here and are not synced with it, so compare with `shadcn add <name> --diff` before replacing one. `ui-labels` is only in this kit.
 
 ## Build-time difference
 
-`message-scroller` uses `@shadcn/react/message-scroller`, which carries a patch (`patches/@shadcn__react@0.3.1.patch`). The build bundles the patched code into the package, so apps need no patch of their own and must not depend on `@shadcn/react` for it.
+`questionnaire` also uses `@shadcn/react` (unpatched, bundled the same way). `message-scroller` uses `@shadcn/react/message-scroller`, which carries a patch (`patches/@shadcn__react@0.3.1.patch`). The build bundles the patched code into the package, so apps need no patch of their own and must not depend on `@shadcn/react` for it.

@@ -10,12 +10,15 @@
     "preview": "vp preview"
   },
   "dependencies": {
+    "@buiducnhat/better-modal": "catalog:",
     "@pp-techs/bb-ui": "workspace:*",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
-    "sonner": "catalog:"
+    "recharts": "catalog:",
+    "sonner": "catalog:",
+    "zustand": "catalog:"
   },
   "devDependencies": {
     "@tailwindcss/vite": "catalog:",

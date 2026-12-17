@@ -14,6 +14,67 @@ The renderer is a Vite app, so the kit is bundled into its build output and the 
 - Define `--keyboard-height` and `--safe-bottom` on the phone build, and set `data-keyboard-motion` on `:root`, so dialogs and the sidebar follow the on-screen keyboard (theming.md).
 - The microphone, clipboard and similar browser APIs used by blocks need a secure context; this is the app's concern, not the kit's.
 
+## Opening dialogs and sheets from code (better-modal)
+
+[`@buiducnhat/better-modal`](https://github.com/buiducnhat/better-modal) is a small headless modal manager (React 19, Zustand 5). It is not a dependency of the kit: add it in the app when handlers need to ask a question and wait for the answer (`if (await confirm.show(...))`) instead of keeping `open` state next to every dialog.
+
+```bash
+pnpm add @buiducnhat/better-modal zustand
+```
+
+Put `<ModalContainer />` once inside the providers (below `UiLabelsProvider` and `TooltipProvider`, so modals get the same labels and tooltips), then register each modal with `createModal(id, Component)`. The component receives its props plus `modal`; bind `modal.visible` to the kit's `open`:
+
+```tsx
+import { createModal } from "@buiducnhat/better-modal";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@pp-techs/bb-ui/components/alert-dialog";
+
+type ConfirmProps = { title: string; description: string; action: string };
+
+export const confirm = createModal<ConfirmProps, boolean>(
+  "confirm",
+  ({ modal, title, description, action }) => (
+    <AlertDialog open={modal.visible} onOpenChange={(open) => !open && modal.resolve(false)}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{title}</AlertDialogTitle>
+          <AlertDialogDescription>{description}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction variant="destructive" onClick={() => modal.resolve(true)}>
+            {action}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  ),
+);
+
+// anywhere, also outside React:
+if (await confirm.show({ title: "Delete project?", description: "…", action: "Delete project" })) {
+  await deleteProject();
+}
+```
+
+Rules that keep it working with the kit:
+
+- **Dismissal.** `modal.hide()` rejects the pending `show()` with `ModalCancelledError`. In a confirm, call `modal.resolve(false)` from `onOpenChange` so callers get a plain `false`. In a form sheet, call `modal.hide()` and have the caller `try`/`catch` and ignore `ModalCancelledError` (see `apps/example/src/modals.tsx`).
+- **Closing.** `resolve`, `reject` and `hide` only flip `visible` to `false`; the component stays mounted, so the exit animation plays. Keep `open={modal.visible}` on the root and do not render the modal conditionally.
+- **Form state.** The modal component stays mounted between uses, so `useState` in it keeps the last draft. Put the form in a child rendered inside `DialogContent` / `SheetContent`: that content unmounts on close, so the child starts fresh each time.
+- **One at a time per id.** Calling `show()` again before the first settles rejects the first. Do not stack modals (ui-guidelines.md).
+- **Texts and buttons** follow the same rules as any dialog: verbs on buttons, a title, and `variant="ghost"` close buttons.
+
+The "Modals from code" block in the example app runs a confirm dialog and a rename sheet this way.
+
 ## Tests (Vitest)
 
 Components render in `jsdom`/`happy-dom` without extra setup. Two things to know:

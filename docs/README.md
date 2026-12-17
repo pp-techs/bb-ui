@@ -8,7 +8,7 @@
 | [theming.md](theming.md)                         | Colours, radius, fonts, dark mode, making your own theme, what is not here. |
 | [components.md](components.md)                   | Finding the component for a job, and its parts.                             |
 | [ui-guidelines.md](ui-guidelines.md)             | Rules for screens built with the kit: buttons, forms, dialogs, copy, a11y.  |
-| [integration-recipes.md](integration-recipes.md) | Vite, Electron, Capacitor, tests, CI, and fixing install problems.          |
+| [integration-recipes.md](integration-recipes.md) | Vite, Electron, Capacitor, better-modal, tests, CI, install problems.       |
 | [contributing.md](contributing.md)               | Changing or adding a component in this repository.                          |
 | [shadcn-differences.md](shadcn-differences.md)   | What differs from stock shadcn; check it before re-adding a component.      |
 | [releasing.md](releasing.md)                     | Publishing a version and letting a repository install it.                   |

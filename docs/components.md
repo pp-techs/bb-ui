@@ -4,33 +4,45 @@ Every component is one file: `@pp-techs/bb-ui/components/<name>`. Parts are name
 
 ## Pick by job
 
-| I need to…                              | Use                                                         |
-| --------------------------------------- | ----------------------------------------------------------- |
-| Trigger an action                       | `button` (`Toggle` for on/off, `ToggleGroup` for a set)     |
-| Ask a short question or confirm         | `dialog`                                                    |
-| Show a form or details beside the page  | `sheet`                                                     |
-| Show a menu of actions                  | `dropdown-menu`                                             |
-| Pick one from a list                    | `select` (few), `command` (many, searchable), `radio-group` |
-| Pick several / turn on                  | `checkbox`, `switch`                                        |
-| Enter text                              | `input`, `textarea`, `input-group` (with buttons or icons)  |
-| Lay out a labelled form                 | `field` (with `label`)                                      |
-| Enter a number or a date                | `slider`, `calendar`                                        |
-| Show a list of things as rows           | `item`                                                      |
-| Show a short note, state or count       | `alert`, `badge`, `kbd`                                     |
-| Explain an icon or truncated text       | `tooltip` (short), `hover-card` (rich preview)              |
-| Show floating content next to a trigger | `popover`                                                   |
-| Fold away detail                        | `collapsible`                                               |
-| Switch between views of the same data   | `tabs`                                                      |
-| Say nothing is here yet                 | `empty`                                                     |
-| Say something is loading                | `skeleton` (layout known), `spinner` (unknown)              |
-| Tell the person what just happened      | `sonner` (toasts)                                           |
-| Scroll a region with a styled scrollbar | `scroll-area`                                               |
-| Build the app shell and navigation      | `sidebar`                                                   |
-| Divide content                          | `separator`                                                 |
+| I need to…                              | Use                                                                                                                             |
+| --------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
+| Trigger an action                       | `button` (`Toggle` for on/off, `ToggleGroup` for a set)                                                                         |
+| Ask a short question                    | `dialog`                                                                                                                        |
+| Confirm a destructive or final action   | `alert-dialog`                                                                                                                  |
+| Show a bottom panel on mobile           | `drawer`                                                                                                                        |
+| Show a form or details beside the page  | `sheet`                                                                                                                         |
+| Show a menu of actions                  | `dropdown-menu` (`context-menu` on right click, `menubar` for an app menu bar)                                                  |
+| Group related buttons                   | `button-group`                                                                                                                  |
+| Pick one from a list                    | `select` (few), `native-select` (plain browser select), `combobox` (many, searchable input), `command` (palette), `radio-group` |
+| Pick several / turn on                  | `checkbox`, `switch`                                                                                                            |
+| Enter text                              | `input`, `textarea`, `input-group` (with buttons or icons), `input-otp` (one-time code)                                         |
+| Lay out a labelled form                 | `field` (with `label`)                                                                                                          |
+| Enter a number or a date                | `slider`, `calendar`                                                                                                            |
+| Show a list of things as rows           | `item`                                                                                                                          |
+| Show data in a grid                     | `table` (`pagination` below it, `chart` for graphs)                                                                             |
+| Group content on a surface              | `card`                                                                                                                          |
+| Show a person or account                | `avatar`                                                                                                                        |
+| Keep a media ratio                      | `aspect-ratio`                                                                                                                  |
+| Page through slides                     | `carousel`                                                                                                                      |
+| Show progress of a task                 | `progress`                                                                                                                      |
+| Show a short note, state or count       | `alert`, `badge`, `kbd`                                                                                                         |
+| Explain an icon or truncated text       | `tooltip` (short), `hover-card` (rich preview)                                                                                  |
+| Show floating content next to a trigger | `popover`                                                                                                                       |
+| Fold away detail                        | `collapsible` (one), `accordion` (a list of sections)                                                                           |
+| Switch between views of the same data   | `tabs`                                                                                                                          |
+| Say nothing is here yet                 | `empty`                                                                                                                         |
+| Say something is loading                | `skeleton` (layout known), `spinner` (unknown)                                                                                  |
+| Tell the person what just happened      | `sonner` (toasts)                                                                                                               |
+| Scroll a region with a styled scrollbar | `scroll-area`                                                                                                                   |
+| Build the app shell and navigation      | `sidebar` (`navigation-menu` for a top bar, `breadcrumb` for the path)                                                          |
+| Resize panels by dragging               | `resizable`                                                                                                                     |
+| Ask a short series of questions         | `questionnaire`                                                                                                                 |
+| Support right-to-left text              | `direction`                                                                                                                     |
+| Divide content                          | `separator`                                                                                                                     |
 
 ## Chat and agent blocks
 
-These are not in stock shadcn. They compose for an agent conversation:
+These compose for an agent conversation (`questionnaire`, the step-by-step question flow, is in the table above):
 
 | Component          | What it is                                                                                                                            |
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |

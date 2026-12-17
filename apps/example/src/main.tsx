@@ -1,5 +1,6 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
+import { ModalContainer } from "@buiducnhat/better-modal";
 import { ThemeProvider } from "next-themes";
 import { Toaster } from "@pp-techs/bb-ui/components/sonner";
 import { TooltipProvider } from "@pp-techs/bb-ui/components/tooltip";
@@ -15,6 +16,7 @@ createRoot(document.getElementById("root")!).render(
       <UiLabelsProvider labels={defaultUiLabels}>
         <TooltipProvider>
           <App />
+          <ModalContainer />
           <Toaster position="top-center" />
         </TooltipProvider>
       </UiLabelsProvider>

@@ -7,7 +7,7 @@ description: How to install, theme and build screens with @pp-techs/bb-ui, the P
 
 `@pp-techs/bb-ui` is the shared UI kit of PP Techs products: shadcn components on Base UI (style `base-rhea`), one theme with light and dark, and chat blocks for agent apps. Products look the same because they all build with it, so the job is to use the kit as it is and to resist hand-rolled look-alikes.
 
-Read `references/components.md` to choose a component, `references/exports.md` for the exact part names of each one (the kit has no `alert-dialog`, `form` or barrel file: if a name is not listed there, it does not exist), `references/theming.md` before touching colours, radius, fonts or dark mode, and `references/integration-recipes.md` for Vite, Electron, tests, CI and install errors. Everything below is enough for most tasks.
+Read `references/components.md` to choose a component, `references/exports.md` for the exact part names of each one (the kit has no `form`, `toast` or barrel file: if a name is not listed there, it does not exist), `references/theming.md` before touching colours, radius, fonts or dark mode, and `references/integration-recipes.md` for Vite, Electron, opening dialogs from code with `@buiducnhat/better-modal` (`await confirm.show()`), tests, CI and install errors. Everything below is enough for most tasks.
 
 ## Decide first
 

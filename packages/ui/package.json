@@ -46,9 +46,13 @@
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
     "cn": "catalog:",
+    "embla-carousel-react": "catalog:",
+    "input-otp": "catalog:",
     "lucide-react": "catalog:",
     "next-themes": "catalog:",
     "react-day-picker": "catalog:",
+    "react-resizable-panels": "catalog:",
+    "recharts": "catalog:",
     "shadcn": "catalog:",
     "sonner": "catalog:",
     "tw-animate-css": "catalog:"
