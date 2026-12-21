@@ -1,5 +1,12 @@
 # @pp-techs/bb-ui
 
+## 0.3.0
+
+### Minor Changes
+
+- 36e8bd5: Add `app-shell` (`AppShell`, `AppShellSidebar`, `AppShellMain`, `AppShellHeader`, `AppShellHeaderActions`, `AppShellContent`) and `page-header` (`PageHeader`, `PageHeaderBack`), the shared compact frame and page title for PP console apps. Add `--success` and `--warning` theme tokens with `success` and `warning` Badge variants.
+- 36e8bd5: `recharts` becomes an optional peer dependency (`^3`): apps that use `components/chart` add it themselves, so the app and the kit share one copy (two copies left charts blank). `ComboboxClear` is exported and named by a new `clear` UI label; the chevron in `ComboboxInput` no longer takes a Tab stop of its own.
+
 ## 0.2.1
 
 ### Patch Changes
