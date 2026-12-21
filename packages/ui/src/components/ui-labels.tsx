@@ -3,6 +3,7 @@ import * as React from "react";
 /** Screen-reader and tooltip texts the UI components render themselves. */
 export type UiLabels = {
   close: string;
+  clear: string;
   toggleSidebar: string;
   sidebarMobileTitle: string;
   sidebarMobileDescription: string;
@@ -25,6 +26,7 @@ export type UiLabels = {
 
 export const defaultUiLabels: UiLabels = {
   close: "Close",
+  clear: "Clear",
   toggleSidebar: "Toggle Sidebar",
   sidebarMobileTitle: "Sidebar",
   sidebarMobileDescription: "Displays the mobile sidebar.",

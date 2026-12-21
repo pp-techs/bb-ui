@@ -4,6 +4,7 @@ import { cn } from "cn";
 
 import { Button } from "./button";
 import { InputGroup, InputGroupAddon, InputGroupButton, InputGroupInput } from "./input-group";
+import { useUiLabels } from "./ui-labels";
 import { ChevronDownIcon, XIcon, CheckIcon } from "lucide-react";
 
 const Combobox = ComboboxPrimitive.Root;
@@ -25,11 +26,14 @@ function ComboboxTrigger({ className, children, ...props }: ComboboxPrimitive.Tr
   );
 }
 
+/** Empties the combobox. Named for screen readers by the `clear` UI label. */
 function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
+  const labels = useUiLabels();
   return (
     <ComboboxPrimitive.Clear
       data-slot="combobox-clear"
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
+      aria-label={labels.clear}
       className={cn(className)}
       {...props}
     >
@@ -58,6 +62,10 @@ function ComboboxInput({
             size="icon-xs"
             variant="ghost"
             render={<ComboboxTrigger />}
+            // The input already opens the list from the keyboard; the chevron is for the mouse,
+            // so it takes no Tab stop of its own.
+            tabIndex={-1}
+            aria-hidden
             data-slot="input-group-button"
             className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
@@ -261,6 +269,7 @@ export {
   ComboboxChip,
   ComboboxChipsInput,
   ComboboxTrigger,
+  ComboboxClear,
   ComboboxValue,
   useComboboxAnchor,
 };

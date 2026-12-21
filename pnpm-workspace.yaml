@@ -41,7 +41,7 @@ catalog:
   embla-carousel-react: ^8.6.0
   input-otp: ^1.5.0
   react-resizable-panels: ^4.27.4
-  recharts: 3.8.0
+  recharts: 3.11.3
 overrides:
   vite@*: "catalog:"
 peerDependencyRules:

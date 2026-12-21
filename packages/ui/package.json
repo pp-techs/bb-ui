@@ -52,7 +52,6 @@
     "next-themes": "catalog:",
     "react-day-picker": "catalog:",
     "react-resizable-panels": "catalog:",
-    "recharts": "catalog:",
     "shadcn": "catalog:",
     "sonner": "catalog:",
     "tw-animate-css": "catalog:"
@@ -63,12 +62,19 @@
     "@types/react-dom": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",
+    "recharts": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
   },
   "peerDependencies": {
     "react": "^19",
     "react-dom": "^19",
+    "recharts": "^3",
     "tailwindcss": "^4"
+  },
+  "peerDependenciesMeta": {
+    "recharts": {
+      "optional": true
+    }
   }
 }

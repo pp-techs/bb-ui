@@ -6,6 +6,8 @@
 
 Nothing special beyond getting-started.md: `@tailwindcss/vite` and `@vitejs/plugin-react`, then the CSS import. The kit ships ES modules (`.mjs`) with type declarations, and Vite bundles only the components you import.
 
+`recharts` is an optional peer dependency: an app that imports `components/chart` adds `recharts` (`^3`) itself, so the app and the kit share one copy. Two copies leave charts blank.
+
 ## Electron and Capacitor (pp-agent)
 
 The renderer is a Vite app, so the kit is bundled into its build output and the installer does not need the package at run time.
@@ -118,4 +120,5 @@ Keep the token out of the repository: a file inside the checkout can be committe
 | A class used by a component is missing      | The kit's `@source` could not find the built files; check `node_modules/@pp-techs/bb-ui/dist` exists. |
 | Two copies of React / "Invalid hook call"   | The app and the kit resolve different React. Dedupe with `resolve.dedupe: ["react", "react-dom"]`.    |
 | Dialog or menu appears behind other content | A parent creates a stacking context with a high `z-index`; the kit portals at `z-50`.                 |
+| Charts render empty                         | Two copies of `recharts`, or none. Add `recharts@^3` to the app; the kit only names it as a peer.     |
 | Fonts do not load in a packaged app         | CSP `font-src` blocks them; allow `'self' data:`.                                                     |
