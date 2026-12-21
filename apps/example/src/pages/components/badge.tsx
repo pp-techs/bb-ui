@@ -8,11 +8,13 @@ export function BadgePage() {
     <>
       <DemoSection
         title="Badge"
-        description="A small label for a status or a count, in six variants."
+        description="A small label for a status or a count, in eight variants. `success` and `warning` are for statuses: paid, approved / pending, expiring."
       >
         <Badge>Default</Badge>
         <Badge variant="secondary">Secondary</Badge>
         <Badge variant="destructive">Destructive</Badge>
+        <Badge variant="success">Success</Badge>
+        <Badge variant="warning">Warning</Badge>
         <Badge variant="outline">Outline</Badge>
         <Badge variant="ghost">Ghost</Badge>
         <Badge variant="link">Link</Badge>

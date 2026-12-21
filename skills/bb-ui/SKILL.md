@@ -32,6 +32,12 @@ Needs React 19, Tailwind CSS 4, Vite (the tested bundler).
 
 Follow these. Each has a reason; when a case is not covered, apply the reason.
 
+**App shell and pages**
+
+- Console apps (Cloud Console, PP Base, PP Finance, AI Router) are framed by `AppShell` from `components/app-shell`: `AppShellSidebar` (inset, folds to icons) with the sidebar parts inside, then `AppShellMain` > `AppShellHeader` (3rem top bar with the toggle; breadcrumb as children, `AppShellHeaderActions` at the end) > `AppShellContent` (the only scrolling area, `max-w-6xl`, `width="wide"|"full"` for big tables). Do not hand-roll a `SidebarProvider` + `SidebarInset` + header: that is how apps drifted apart.
+- Every page starts with `PageHeader` from `components/page-header` (`title`, `description`, `actions`, `meta`, `leading`, `back={<PageHeaderBack render={<Link to="…" />}>…</PageHeaderBack>}`). It is compact by design (`text-base` title); never restyle it bigger.
+- Statuses: `Badge` `variant="success" | "warning" | "destructive" | "secondary"`, and `text-success` / `text-warning` for text. Never `emerald-*` or `amber-*`.
+
 **Buttons**
 
 - One filled `default` button per view: it is the next step we want. Quiet actions: `secondary` or `outline`. Toolbars, icon buttons and close buttons: `ghost`. Data-losing actions: `destructive`, behind a confirm dialog.
@@ -59,6 +65,8 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 **Styling**
 
+- An app's main CSS is the kit import plus brand colours at most. Do not override surfaces (`--background`, `--card`, `--sidebar`), sizes or `[data-slot=…]` internals in an app; a change every app needs goes in the kit.
+
 - Theme tokens only: `bg-card`, `text-muted-foreground`, `border-border`. Never hex or palette colours (`text-gray-500`): they ignore dark mode and custom themes.
 - `rounded-*` utilities, never `rounded-[10px]`: they scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`).
 - Keyboard works everywhere and the focus ring stays. Base UI components already handle focus trapping and arrow keys; do not rebuild them from `div`s. Contrast 4.5:1 text, 3:1 large text and icons.
@@ -73,7 +81,7 @@ All colour, radius and font choices are CSS variables from `globals.css`. To res
 
 ## Review checklist for UI changes
 
-When reviewing or finishing a UI change, scan for: bare `<button>`/`<input>`/modal markup; `bg-*` on buttons; hex or palette colours; fixed radii or px font sizes; icon buttons without a name; dialogs without a title; forms without `Field`/labels; a blank area instead of `Empty`; a component file copied into the app; hard-coded strings where the app has i18n; light mode only (check dark too).
+When reviewing or finishing a UI change, scan for: a hand-rolled shell or page title instead of `AppShell`/`PageHeader`; theme or `[data-slot]` overrides in the app CSS; bare `<button>`/`<input>`/modal markup; `bg-*` on buttons; hex or palette colours; fixed radii or px font sizes; icon buttons without a name; dialogs without a title; forms without `Field`/labels; a blank area instead of `Empty`; a component file copied into the app; hard-coded strings where the app has i18n; light mode only (check dark too).
 
 ## Pitfalls
 

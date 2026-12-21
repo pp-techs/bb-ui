@@ -21,6 +21,7 @@ import { TracePage as TraceBlockPage } from "./pages/blocks/trace";
 import { AccordionPage } from "./pages/components/accordion";
 import { AlertPage } from "./pages/components/alert";
 import { AlertDialogPage } from "./pages/components/alert-dialog";
+import { AppShellPage } from "./pages/components/app-shell";
 import { AspectRatioPage } from "./pages/components/aspect-ratio";
 import { AttachmentPage } from "./pages/components/attachment";
 import { AvatarPage } from "./pages/components/avatar";
@@ -58,6 +59,7 @@ import { MessagePage } from "./pages/components/message";
 import { MessageScrollerPage } from "./pages/components/message-scroller";
 import { NativeSelectPage } from "./pages/components/native-select";
 import { NavigationMenuPage } from "./pages/components/navigation-menu";
+import { PageHeaderPage } from "./pages/components/page-header";
 import { PaginationPage } from "./pages/components/pagination";
 import { PopoverPage } from "./pages/components/popover";
 import { ProgressPage } from "./pages/components/progress";
@@ -107,6 +109,7 @@ export const componentPages: NavPage[] = [
   { id: "accordion", title: "Accordion", Component: AccordionPage },
   { id: "alert", title: "Alert", Component: AlertPage },
   { id: "alert-dialog", title: "Alert dialog", Component: AlertDialogPage },
+  { id: "app-shell", title: "App shell", Component: AppShellPage },
   { id: "aspect-ratio", title: "Aspect ratio", Component: AspectRatioPage },
   { id: "attachment", title: "Attachment", Component: AttachmentPage },
   { id: "avatar", title: "Avatar", Component: AvatarPage },
@@ -144,6 +147,7 @@ export const componentPages: NavPage[] = [
   { id: "message-scroller", title: "Message scroller", Component: MessageScrollerPage },
   { id: "native-select", title: "Native select", Component: NativeSelectPage },
   { id: "navigation-menu", title: "Navigation menu", Component: NavigationMenuPage },
+  { id: "page-header", title: "Page header", Component: PageHeaderPage },
   { id: "pagination", title: "Pagination", Component: PaginationPage },
   { id: "popover", title: "Popover", Component: PopoverPage },
   { id: "progress", title: "Progress", Component: ProgressPage },

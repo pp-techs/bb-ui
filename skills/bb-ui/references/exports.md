@@ -7,6 +7,7 @@ Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a compo
 - `accordion`: Accordion, AccordionItem, AccordionTrigger, AccordionContent
 - `alert-dialog`: AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogMedia, AlertDialogOverlay, AlertDialogPortal, AlertDialogTitle, AlertDialogTrigger
 - `alert`: Alert, AlertTitle, AlertDescription, AlertAction
+- `app-shell`: AppShell, AppShellContent, AppShellHeader, AppShellHeaderActions, AppShellMain, AppShellSidebar
 - `aspect-ratio`: AspectRatio
 - `attachment`: Attachment, AttachmentGroup, AttachmentMedia, AttachmentContent, AttachmentTitle, AttachmentDescription, AttachmentActions, AttachmentAction, AttachmentTrigger
 - `avatar`: Avatar, AvatarImage, AvatarFallback, AvatarGroup, AvatarGroupCount, AvatarBadge
@@ -44,6 +45,7 @@ Import from `@pp-techs/bb-ui/components/<file>`. Only these names exist; a compo
 - `message`: MessageGroup, Message, MessageAvatar, MessageContent, MessageFooter, MessageHeader
 - `native-select`: NativeSelect, NativeSelectOptGroup, NativeSelectOption
 - `navigation-menu`: NavigationMenu, NavigationMenuContent, NavigationMenuIndicator, NavigationMenuItem, NavigationMenuLink, NavigationMenuList, NavigationMenuTrigger, navigationMenuTriggerStyle, NavigationMenuPositioner
+- `page-header`: PageHeader, PageHeaderBack
 - `pagination`: Pagination, PaginationContent, PaginationEllipsis, PaginationItem, PaginationLink, PaginationNext, PaginationPrevious
 - `popover`: Popover, PopoverContent, PopoverDescription, PopoverHeader, PopoverTitle, PopoverTrigger
 - `progress`: Progress, ProgressTrack, ProgressIndicator, ProgressLabel, ProgressValue

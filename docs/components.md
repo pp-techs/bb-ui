@@ -34,7 +34,8 @@ Every component is one file: `@pp-techs/bb-ui/components/<name>`. Parts are name
 | Say something is loading                | `skeleton` (layout known), `spinner` (unknown)                                                                                  |
 | Tell the person what just happened      | `sonner` (toasts)                                                                                                               |
 | Scroll a region with a styled scrollbar | `scroll-area`                                                                                                                   |
-| Build the app shell and navigation      | `sidebar` (`navigation-menu` for a top bar, `breadcrumb` for the path)                                                          |
+| Build the app shell and navigation      | `app-shell` (the frame every console app uses), `sidebar` parts inside it, `breadcrumb` for the path                            |
+| Start a page                            | `page-header` (title, description, actions; `PageHeaderBack` for detail pages)                                                  |
 | Resize panels by dragging               | `resizable`                                                                                                                     |
 | Ask a short series of questions         | `questionnaire`                                                                                                                 |
 | Support right-to-left text              | `direction`                                                                                                                     |
@@ -57,7 +58,37 @@ These compose for an agent conversation (`questionnaire`, the step-by-step quest
 
 The "Blocks" section of the example app shows them together: chat, an agent run log, code, a settings form, and a confirm dialog plus sheet flow.
 
+## App shell and page header
+
+Every PP console app (Cloud Console, PP Base, PP Finance, AI Router) uses the same frame, so they look and feel like one product. Compose it, do not rebuild it:
+
+```tsx
+<AppShell>
+  <AppShellSidebar>
+    <SidebarHeader>…</SidebarHeader>
+    <SidebarContent>…</SidebarContent>
+    <SidebarFooter>…</SidebarFooter>
+    <SidebarRail />
+  </AppShellSidebar>
+  <AppShellMain>
+    <AppShellHeader>
+      <Breadcrumb>…</Breadcrumb>
+      <AppShellHeaderActions>…</AppShellHeaderActions>
+    </AppShellHeader>
+    <AppShellContent>
+      <PageHeader title="Members" description="…" actions={<Button>Invite member</Button>} />…
+    </AppShellContent>
+  </AppShellMain>
+</AppShell>
+```
+
+- `AppShellSidebar` is the inset sidebar (the sidebar colour frames the window, the page sits on a raised panel) that folds to icons. `AppShellHeader` is a 3rem bar with the toggle; `AppShellContent` is the only scrolling area, capped at `max-w-6xl` (`width="wide"` or `"full"` for big tables and boards) with `p-4 md:p-6` and `gap-6` between sections.
+- The density is compact on purpose: the page title is `text-base font-medium`, the same size as card titles. Do not make it bigger in the app; the sidebar and breadcrumb already say where you are.
+- Pass the router's link through `render` (`<PageHeaderBack render={<Link to="/people" />}>People</PageHeaderBack>`), and give `AppShellContent` an `id` if the router restores scroll per element.
+
 ## Variants you will use most
+
+**Badge** `variant`: `default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`. Statuses use `success` (paid, approved, healthy), `warning` (pending, expiring), `destructive` (failed, overdue) and `secondary` (neutral).
 
 **Button** `variant`: `default` (main action), `secondary` (quiet filled), `outline`, `ghost` (toolbar and close buttons), `destructive`, `link`. `size`: `xs`, `sm`, `default`, `lg`, and square `icon-xs`, `icon-sm`, `icon`, `icon-lg` for icon-only buttons.
 

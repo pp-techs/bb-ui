@@ -1,19 +1,22 @@
 import { HomeIcon } from "lucide-react";
-import { Separator } from "@pp-techs/bb-ui/components/separator";
 import {
-  Sidebar,
+  AppShell,
+  AppShellContent,
+  AppShellHeader,
+  AppShellHeaderActions,
+  AppShellMain,
+  AppShellSidebar,
+} from "@pp-techs/bb-ui/components/app-shell";
+import {
   SidebarContent,
   SidebarGroup,
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
-  SidebarInset,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarProvider,
   SidebarRail,
-  SidebarTrigger,
   useSidebar,
 } from "@pp-techs/bb-ui/components/sidebar";
 
@@ -63,8 +66,8 @@ export function App() {
   const Page = page?.Component ?? OverviewPage;
 
   return (
-    <SidebarProvider>
-      <Sidebar>
+    <AppShell>
+      <AppShellSidebar>
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>
@@ -84,23 +87,18 @@ export function App() {
           <NavGroup label="Blocks" pages={blockPages} activeId={hash} />
         </SidebarContent>
         <SidebarRail />
-      </Sidebar>
-      <SidebarInset className="min-w-0">
-        <header className="sticky top-0 z-10 flex h-12 shrink-0 items-center gap-2 border-b bg-background/90 px-4 backdrop-blur">
-          <SidebarTrigger />
-          <Separator
-            orientation="vertical"
-            className="mx-1 data-vertical:h-4 data-vertical:self-center"
-          />
+      </AppShellSidebar>
+      <AppShellMain>
+        <AppShellHeader>
           <h1 className="text-sm font-medium">{page?.title ?? "Overview"}</h1>
-          <div className="ml-auto">
+          <AppShellHeaderActions>
             <ThemeToggle />
-          </div>
-        </header>
-        <div className="mx-auto flex w-full max-w-4xl min-w-0 flex-col gap-8 p-6">
+          </AppShellHeaderActions>
+        </AppShellHeader>
+        <AppShellContent className="max-w-4xl gap-8">
           <Page key={page?.id ?? "overview"} />
-        </div>
-      </SidebarInset>
-    </SidebarProvider>
+        </AppShellContent>
+      </AppShellMain>
+    </AppShell>
   );
 }

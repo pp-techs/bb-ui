@@ -43,6 +43,8 @@ Rules for screens built with the kit. They exist so that products from different
 
 ## Layout and spacing
 
+- Console apps use `AppShell` and start each page with `PageHeader`. Do not write your own shell, top bar or page title: the shared ones keep every product at the same compact density.
+- An app's CSS changes brand colours at most (`--primary`, `--ring`, `--sidebar-primary`). Do not override surfaces, sizes or component internals (`[data-slot=…]`) in an app; a change that every app needs belongs in the kit.
 - Use the Tailwind scale; stay on `gap-2`, `gap-3`, `gap-4`, `gap-6` inside a view and `p-4` / `p-6` for surfaces, so screens line up with the components.
 - Use `rounded-*` utilities, never fixed pixel radii. They scale with `--radius`, so a theme can round the whole product at once.
 - Use theme colours (`bg-card`, `text-muted-foreground`, `border-border`), never hex or Tailwind palette colours (`text-gray-500`). Theme colours follow dark mode and custom themes; palette colours do not.

@@ -31,6 +31,8 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -110,6 +112,9 @@
   --accent: oklch(0.9245 0.0048 247);
   --accent-foreground: oklch(0.2671 0.0069 247);
   --destructive: oklch(0.577 0.245 27.325);
+  /* Statuses (approved, paid, healthy / pending, expiring, late). Text-safe on the background. */
+  --success: oklch(0.49 0.12 152);
+  --warning: oklch(0.52 0.12 62);
   --border: oklch(0.8847 0.0024 247);
   --input: oklch(0.8847 0.0024 247);
   --ring: oklch(0.5759 0.119 242.28);
@@ -145,6 +150,8 @@
   --accent: oklch(0.213 0.0027 247);
   --accent-foreground: oklch(0.9663 0.0028 247);
   --destructive: oklch(0.704 0.191 22.216);
+  --success: oklch(0.76 0.14 155);
+  --warning: oklch(0.81 0.13 80);
   --border: oklch(0.3618 0.0035 247);
   --input: oklch(0.4336 0.004 247);
   --ring: oklch(0.5759 0.119 242.28);

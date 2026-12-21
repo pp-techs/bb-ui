@@ -8,18 +8,19 @@ One theme ships, with a light and a `.dark` variant. It is the layout of Claude'
 
 Colour tokens (each also has a `-foreground` text colour where it is a surface):
 
-| Token                       | Used for                                                         |
-| --------------------------- | ---------------------------------------------------------------- |
-| `background` / `foreground` | The page and its text.                                           |
-| `card`, `popover`           | Raised surfaces; `popover` also backs dialogs, menus and sheets. |
-| `primary`                   | The main action and focus accents.                               |
-| `secondary`                 | Quiet filled controls and chat bubbles.                          |
-| `muted`, `muted-foreground` | Subtle surfaces and secondary text.                              |
-| `accent`                    | Hover and selected rows in menus and lists.                      |
-| `destructive`               | Dangerous actions and errors.                                    |
-| `border`, `input`, `ring`   | Hairlines, field outlines and fills, focus ring.                 |
-| `chart-1` … `chart-5`       | Data colours.                                                    |
-| `sidebar` and `sidebar-*`   | The sidebar's own surface, text, accent, border and ring.        |
+| Token                       | Used for                                                          |
+| --------------------------- | ----------------------------------------------------------------- |
+| `background` / `foreground` | The page and its text.                                            |
+| `card`, `popover`           | Raised surfaces; `popover` also backs dialogs, menus and sheets.  |
+| `primary`                   | The main action and focus accents.                                |
+| `secondary`                 | Quiet filled controls and chat bubbles.                           |
+| `muted`, `muted-foreground` | Subtle surfaces and secondary text.                               |
+| `accent`                    | Hover and selected rows in menus and lists.                       |
+| `destructive`               | Dangerous actions and errors.                                     |
+| `success`, `warning`        | Statuses (paid, approved / pending, expiring); text-safe colours. |
+| `border`, `input`, `ring`   | Hairlines, field outlines and fills, focus ring.                  |
+| `chart-1` … `chart-5`       | Data colours.                                                     |
+| `sidebar` and `sidebar-*`   | The sidebar's own surface, text, accent, border and ring.         |
 
 Colours are `oklch(...)` values. Keep the same colour space when you change one so light and dark stay comparable.
 
