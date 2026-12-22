@@ -53,6 +53,10 @@ export default defineConfig({
           If the app keeps class names in files outside its source folder, add an <C>@source</C> for
           them.
         </P>
+        <P>
+          Optional: put <C>data-density="compact"</C> or <C>"large"</C> on <C>{"<html>"}</C> to make
+          the whole kit denser or roomier (Theming and rules has the details).
+        </P>
       </Step>
 
       <Step n={3} title="Add the providers at the root">

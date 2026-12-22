@@ -32,7 +32,8 @@ import { Switch } from "@pp-techs/bb-ui/components/switch";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@pp-techs/bb-ui/components/tabs";
 
 import { DemoSection } from "../../components/demo-section";
-import { densities, languages, notificationOptions, timezones } from "../../data/settings";
+import { languages, notificationOptions, timezones } from "../../data/settings";
+import { densityOptions, useDensity, type Density } from "../../lib/use-density";
 
 const initial = {
   name: "Ada Lovelace",
@@ -41,7 +42,6 @@ const initial = {
   bio: "Writes about engines, notes and numbers.",
   language: "en",
   timezone: "ict",
-  density: "comfortable",
   fontSize: 14,
   notifications: Object.fromEntries(
     notificationOptions.map((item) => [item.id, item.defaultChecked]),
@@ -53,6 +53,8 @@ type Values = typeof initial;
 export function SettingsPage() {
   const [values, setValues] = useState<Values>(initial);
   const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
+  // Density is the real preset of this site (`data-density` on <html>), so it applies right away.
+  const [density, setDensity] = useDensity();
 
   function set<Key extends keyof Values>(key: Key, value: Values[Key]) {
     setValues((current) => ({ ...current, [key]: value }));
@@ -206,11 +208,9 @@ export function SettingsPage() {
               </Field>
               <FieldSet>
                 <FieldLegend variant="label">Density</FieldLegend>
-                <RadioGroup
-                  value={values.density}
-                  onValueChange={(value) => set("density", String(value))}
-                >
-                  {densities.map((item) => (
+                <FieldDescription>Applies right away to this whole site.</FieldDescription>
+                <RadioGroup value={density} onValueChange={(value) => setDensity(value as Density)}>
+                  {densityOptions.map((item) => (
                     <Field key={item.value} orientation="horizontal">
                       <RadioGroupItem value={item.value} id={`settings-density-${item.value}`} />
                       <FieldContent>
@@ -255,6 +255,7 @@ export function SettingsPage() {
             onClick={() => {
               setValues(initial);
               setErrors({});
+              setDensity("default");
             }}
           >
             Reset

@@ -94,6 +94,35 @@ export function ThemingPage() {
       </section>
 
       <section className="flex flex-col gap-3">
+        <h3 className="font-heading text-base font-medium">Density</h3>
+        <P>
+          Three presets, picked with <C>data-density</C> on <C>{"<html>"}</C> (try the rows button
+          in the header, or compare all three on the Overview page). They scale every spacing
+          utility (<C>h-9</C>, <C>px-3</C>, <C>gap-2</C>, <C>size-4</C>) and every text size, so the
+          whole kit gets denser or roomier at once. The person's text size (<C>--font-scale</C>)
+          still applies on top.
+        </P>
+        <GuideTable
+          head={["data-density", "Spacing", "Text", "A default button"]}
+          rows={[
+            [<C key="c">compact</C>, "0.875×", "0.9375×", "28px high, 13px text"],
+            [<C key="d">default (or none)</C>, "1×", "1×", "32px high, 14px text"],
+            [<C key="l">large</C>, "1.125×", "1.0625×", "36px high, 15px text"],
+          ]}
+        />
+        <Snippet
+          title="Pick a preset"
+          language="ts"
+          code={`document.documentElement.dataset.density = "compact"; // "default" | "large"`}
+        />
+        <P>
+          Set it on any element to change only that region, for example a dense table. Menus,
+          popovers and dialogs render at the end of <C>{"<body>"}</C>, so they follow the density on{" "}
+          <C>{"<html>"}</C>, not the region's.
+        </P>
+      </section>
+
+      <section className="flex flex-col gap-3">
         <h3 className="font-heading text-base font-medium">Rules for screens</h3>
         <GuideTable
           head={["Do", "Don't"]}

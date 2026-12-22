@@ -113,7 +113,7 @@ Review this component for bb-ui conventions
               <C key="c">references/exports.md</C>,
             ],
             [
-              "Colours, radius, fonts, dark mode, custom themes",
+              "Colours, radius, fonts, density, dark mode, custom themes",
               <C key="d">references/theming.md</C>,
             ],
             [

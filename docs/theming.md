@@ -40,6 +40,26 @@ Colours are `oklch(...)` values. Keep the same colour space when you change one 
 
 Set them on `:root` (or on `<html>` from JavaScript, which is how an app can offer "bigger text").
 
+## Density
+
+Three presets scale the whole kit at once: `data-density="compact"`, `"default"` (the same as none) or `"large"`, set on `<html>`.
+
+| `data-density`      | Spacing | Text    | A default button      |
+| ------------------- | ------- | ------- | --------------------- |
+| `compact`           | 0.875×  | 0.9375× | 28px high, 13px text  |
+| `default` (or none) | 1×      | 1×      | 32px high, 14px text  |
+| `large`             | 1.125×  | 1.0625× | 36px high, ~15px text |
+
+```ts
+document.documentElement.dataset.density = "compact"; // "default" | "large"
+```
+
+How it works: Tailwind's `--spacing` is `0.25rem * var(--density-spacing)` and every text size is also multiplied by `var(--density-text)`, so every spacing utility (`h-9`, `px-3`, `gap-2`, `size-4`) and every `text-*` follows. `--font-scale` (the person's text size) still applies on top, so a density preset and a "bigger text" setting combine. Sizes in `rem` that are not on the spacing scale (sidebar width, `max-w-*` containers, `--radius`) stay as they are.
+
+- Set it on any element to change only that region (a dense data table). Menus, popovers, dialogs and toasts render at the end of `<body>`, so they follow the density on `<html>`, not the region's.
+- Want other steps? Set `--density-spacing` and `--density-text` yourself, on `:root` or a `[data-density="…"]` selector of your own.
+- The kit sets the variables, not the picker: the app keeps the person's choice (localStorage, account settings) and writes the attribute before the first render so the page does not jump. The example app shows two pickers on one shared state: `components/density-toggle.tsx` in the header and the Density field of the Settings block (`lib/use-density.ts`).
+
 ## Dark mode
 
 Dark mode is the `.dark` class on an ancestor, usually `<html>` (`@custom-variant dark (&:is(.dark *))`). Use `dark:` utilities in app code as usual. Toggle it with `next-themes` (see [getting-started.md](getting-started.md#5-add-the-providers-the-components-expect)).
@@ -75,7 +95,7 @@ Rules that keep it readable:
 
 The kit has the variables, not the picker. To offer several themes, set the variables from JavaScript on `<html>` (inline style) and clear them to go back to the default. pp-agent does exactly this for its colour presets (a chosen preset sets `--background`, `--primary`, `--radius`, … as inline styles, over light or dark), with the preset list, a preview and the corner-rounding slider living in the app, not in this package.
 
-**Not in the package yet:** a `ThemeProvider` with presets, the preset list (pp-agent uses the tweakcn collection), a preview component, or display settings (font, text size, width) with persistence. Until they move here, an app that wants them copies the approach from pp-agent: `apps/web/src/components/theme-provider.tsx`, `lib/theme-presets.ts`, `lib/display-settings.ts`.
+**Not in the package yet:** a `ThemeProvider` with colour presets, the preset list (pp-agent uses the tweakcn collection), a preview component, or display settings (font, text size, width) with persistence. Until they move here, an app that wants them copies the approach from pp-agent: `apps/web/src/components/theme-provider.tsx`, `lib/theme-presets.ts`, `lib/display-settings.ts`.
 
 ## App-provided hooks
 

@@ -8,6 +8,9 @@ import { UiLabelsProvider, defaultUiLabels } from "@pp-techs/bb-ui/components/ui
 
 import "./index.css";
 import { App } from "./app";
+import { applySavedDensity } from "./lib/use-density";
+
+applySavedDensity();
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

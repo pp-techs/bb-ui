@@ -20,6 +20,7 @@ import {
   useSidebar,
 } from "@pp-techs/bb-ui/components/sidebar";
 
+import { DensityToggle } from "./components/density-toggle";
 import { ThemeToggle } from "./components/theme-toggle";
 import { useHashPage } from "./lib/use-hash-page";
 import { blockPages, componentPages, guidePages, type NavPage } from "./nav";
@@ -92,6 +93,7 @@ export function App() {
         <AppShellHeader>
           <h1 className="text-sm font-medium">{page?.title ?? "Overview"}</h1>
           <AppShellHeaderActions>
+            <DensityToggle />
             <ThemeToggle />
           </AppShellHeaderActions>
         </AppShellHeader>

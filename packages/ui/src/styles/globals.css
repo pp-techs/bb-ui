@@ -60,19 +60,21 @@
   --font-mono: var(--app-font-mono);
   --font-response: var(--app-font-response);
   --container-transcript: var(--transcript-width);
-  --text-xs: calc(0.75rem * var(--font-scale));
-  --text-sm: calc(0.875rem * var(--font-scale));
-  --text-base: calc(1rem * var(--font-scale));
-  --text-lg: calc(1.125rem * var(--font-scale));
-  --text-xl: calc(1.25rem * var(--font-scale));
-  --text-2xl: calc(1.5rem * var(--font-scale));
-  --text-3xl: calc(1.875rem * var(--font-scale));
-  --text-4xl: calc(2.25rem * var(--font-scale));
-  --text-5xl: calc(3rem * var(--font-scale));
-  --text-6xl: calc(3.75rem * var(--font-scale));
-  --text-7xl: calc(4.5rem * var(--font-scale));
-  --text-8xl: calc(6rem * var(--font-scale));
-  --text-9xl: calc(8rem * var(--font-scale));
+  /* Every spacing utility (h-9, px-3, gap-2, size-4…) is a multiple of this, so density scales them. */
+  --spacing: calc(0.25rem * var(--density-spacing, 1));
+  --text-xs: calc(0.75rem * var(--font-scale) * var(--density-text, 1));
+  --text-sm: calc(0.875rem * var(--font-scale) * var(--density-text, 1));
+  --text-base: calc(1rem * var(--font-scale) * var(--density-text, 1));
+  --text-lg: calc(1.125rem * var(--font-scale) * var(--density-text, 1));
+  --text-xl: calc(1.25rem * var(--font-scale) * var(--density-text, 1));
+  --text-2xl: calc(1.5rem * var(--font-scale) * var(--density-text, 1));
+  --text-3xl: calc(1.875rem * var(--font-scale) * var(--density-text, 1));
+  --text-4xl: calc(2.25rem * var(--font-scale) * var(--density-text, 1));
+  --text-5xl: calc(3rem * var(--font-scale) * var(--density-text, 1));
+  --text-6xl: calc(3.75rem * var(--font-scale) * var(--density-text, 1));
+  --text-7xl: calc(4.5rem * var(--font-scale) * var(--density-text, 1));
+  --text-8xl: calc(6rem * var(--font-scale) * var(--density-text, 1));
+  --text-9xl: calc(8rem * var(--font-scale) * var(--density-text, 1));
 }
 
 /* Fonts, text size and transcript width people pick: `apps/web/src/lib/display-settings.ts` sets these on <html>. */
@@ -83,6 +85,23 @@
     "Source Serif 4 Variable", ui-serif, Georgia, Cambria, "Times New Roman", serif;
   --font-scale: 1;
   --transcript-width: 48rem;
+}
+
+/*
+ * Density presets: `data-density` on <html> (or on any element, for one region). They scale the
+ * spacing and the text together; `--font-scale` (the person's text size) still applies on top.
+ */
+[data-density="compact"] {
+  --density-spacing: 0.875;
+  --density-text: 0.9375;
+}
+[data-density="default"] {
+  --density-spacing: 1;
+  --density-text: 1;
+}
+[data-density="large"] {
+  --density-spacing: 1.125;
+  --density-text: 1.0625;
 }
 
 :root {

@@ -68,7 +68,7 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 - An app's main CSS is the kit import plus brand colours at most. Do not override surfaces (`--background`, `--card`, `--sidebar`), sizes or `[data-slot=…]` internals in an app; a change every app needs goes in the kit.
 
 - Theme tokens only: `bg-card`, `text-muted-foreground`, `border-border`. Never hex or palette colours (`text-gray-500`): they ignore dark mode and custom themes.
-- `rounded-*` utilities, never `rounded-[10px]`: they scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`).
+- `rounded-*` utilities, never `rounded-[10px]`: they scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`), never `h-[38px]`: the scale follows the density preset.
 - Keyboard works everywhere and the focus ring stays. Base UI components already handle focus trapping and arrow keys; do not rebuild them from `div`s. Contrast 4.5:1 text, 3:1 large text and icons.
 
 **Texts**
@@ -77,7 +77,7 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 ## Theme and dark mode (short)
 
-All colour, radius and font choices are CSS variables from `globals.css`. To restyle, override them after the import (`:root {}` and `.dark {}`), in `oklch`; change `--primary`, `--ring` and `--sidebar-primary` together; keep contrast in both modes. `--radius` rounds the whole kit. The kit has the variables but **no theme picker or presets yet**: for several themes, set the variables on `<html>` from JavaScript (pp-agent's `theme-provider.tsx` and `theme-presets.ts` show how). Details: `references/theming.md`.
+All colour, radius and font choices are CSS variables from `globals.css`. To restyle, override them after the import (`:root {}` and `.dark {}`), in `oklch`; change `--primary`, `--ring` and `--sidebar-primary` together; keep contrast in both modes. `--radius` rounds the whole kit. Density: `data-density="compact" | "default" | "large"` on `<html>` scales all spacing and text (the app stores the choice and sets the attribute). The kit has the variables but **no colour theme picker or presets yet**: for several themes, set the variables on `<html>` from JavaScript (pp-agent's `theme-provider.tsx` and `theme-presets.ts` show how). Details: `references/theming.md`.
 
 ## Review checklist for UI changes
 

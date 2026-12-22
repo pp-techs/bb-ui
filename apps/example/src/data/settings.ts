@@ -12,11 +12,6 @@ export const timezones = [
   { value: "ict", label: "Indochina Time (UTC+7)" },
 ];
 
-export const densities = [
-  { value: "comfortable", label: "Comfortable", description: "More room between rows." },
-  { value: "compact", label: "Compact", description: "Fit more on one screen." },
-];
-
 export const notificationOptions = [
   {
     id: "mentions",
