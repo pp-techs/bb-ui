@@ -1,5 +1,11 @@
 # @pp-techs/bb-ui
 
+## 0.4.1
+
+### Patch Changes
+
+- a26284a: Fix `ContextMenuSubTrigger` having no gap between its icon and label: items with a submenu (e.g. "Sort by", "View") looked cramped next to plain `ContextMenuItem`s. It now uses `gap-2` like the other menu items.
+
 ## 0.4.0
 
 ### Minor Changes
