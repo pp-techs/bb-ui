@@ -1,8 +1,17 @@
 name: Release
 
-# Publishes @pp-techs/bb-ui to GitHub Packages. Every push to main builds the package and runs
-# `changeset publish`, which publishes only versions the registry does not have yet and tags them.
-# To release: run `vp run changeset version` in a branch, merge the result, and this workflow does the rest.
+# Release flow (docs/releasing.md), modelled on pp-agent's. Every push to main runs `plan`:
+#
+# - changesets pending → `version` opens or updates the "chore: version packages" PR
+#   (`changeset version`: bumps packages/ui/package.json, writes its CHANGELOG, deletes the changesets);
+# - no changesets, packages/ui/CHANGELOG.md has a section for the committed version, and that version
+#   has no GitHub Release yet → `publish` checks the commit, publishes the package to GitHub Packages
+#   (`changeset publish` skips a version the registry already has), tags vX.Y.Z and creates the
+#   GitHub Release with that CHANGELOG section;
+# - otherwise nothing.
+#
+# Merging the version PR is the release. A failed run is retried by re-running the failed jobs: an
+# already published version, an existing tag or Release is left alone.
 
 on:
   push:
@@ -17,18 +26,96 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
-    name: Publish
+  plan:
+    name: Plan
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     permissions:
-      contents: write
-      packages: write
+      contents: read
+    outputs:
+      mode: ${{ steps.plan.outputs.mode }}
+      version: ${{ steps.plan.outputs.version }}
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          persist-credentials: true
+          persist-credentials: false
+
+      - name: Select mode
+        id: plan
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(jq -r .version packages/ui/package.json)
+          pending=$(find .changeset -maxdepth 1 -name '*.md' ! -name README.md | wc -l)
+          mode=none
+          if [ "$pending" -gt 0 ]; then
+            mode=version
+          elif grep -qxF "## $version" packages/ui/CHANGELOG.md; then
+            # 200 = the Release exists; 404 = not yet; anything else must not guess.
+            status=$(curl -sS -o /dev/null -w '%{http_code}' \
+              -H "Authorization: Bearer $GH_TOKEN" -H 'Accept: application/vnd.github+json' \
+              "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/releases/tags/v$version")
+            case "$status" in
+              200) ;;
+              404) mode=publish ;;
+              *)
+                echo "::error::could not look up release v$version: HTTP $status"
+                exit 1
+                ;;
+            esac
+          fi
+          echo "$pending pending changesets, version $version → mode $mode"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+
+  version:
+    name: Version packages PR
+    needs: plan
+    if: needs.plan.outputs.mode == 'version'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Vite+
+        uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
+        with:
+          node-version-file: .node-version
+
+      # The PR is created with GITHUB_TOKEN, so CI does not run on it; `publish` re-runs the checks
+      # on the merged commit before anything is published. Needs "Allow GitHub Actions to create
+      # and approve pull requests" in the repository settings.
+      - name: Create or update the version packages PR
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          script: vp run changeset version
+          commit-message: "chore: version packages"
+          pr-title: "chore: version packages"
+
+  publish:
+    name: Publish release
+    needs: plan
+    if: needs.plan.outputs.mode == 'publish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # tag + GitHub Release
+      packages: write # GitHub Packages
+    env:
+      VERSION: ${{ needs.plan.outputs.version }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
 
       - name: Set up Vite+
         uses: voidzero-dev/setup-vp@12ac3887d08942687c0a9b09c59b320aacd7bf11 # v1.22.1
@@ -38,16 +125,38 @@ jobs:
       - name: Check
         run: vp check
 
-      - name: Publish
+      - name: Publish to GitHub Packages
         env:
           NODE_AUTH_TOKEN: ${{ github.token }}
         run: |
-          # The project .npmrc is read before any user-level one.
+          # The project .npmrc is read before any user-level one (it is gitignored).
           {
             echo "@pp-techs:registry=https://npm.pkg.github.com"
             echo "//npm.pkg.github.com/:_authToken=$NODE_AUTH_TOKEN"
           } > "$GITHUB_WORKSPACE/.npmrc"
           vp run release
 
-      - name: Push tags
-        run: git push --tags
+      - name: Create tag and GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$VERSION"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "GitHub Release $tag already exists"
+            exit 0
+          fi
+          # The CHANGELOG section of this version, without its heading.
+          awk -v heading="## $VERSION" '
+            $0 == heading { found = 1; next }
+            found && /^## / { exit }
+            found { print }
+          ' packages/ui/CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          [ -s "$RUNNER_TEMP/notes.md" ] || { echo "::error::No CHANGELOG section for $VERSION"; exit 1; }
+          prerelease=()
+          case "$VERSION" in *-*) prerelease=(--prerelease) ;; esac
+          gh release create "$tag" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "@pp-techs/bb-ui $tag" \
+            --notes-file "$RUNNER_TEMP/notes.md" \
+            "${prerelease[@]}"
