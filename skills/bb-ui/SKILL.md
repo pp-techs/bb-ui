@@ -36,6 +36,9 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 - Console apps (Cloud Console, PP Base, PP Finance, AI Router) are framed by `AppShell` from `components/app-shell`: `AppShellSidebar` (inset, folds to icons) with the sidebar parts inside, then `AppShellMain` > `AppShellHeader` (3rem top bar with the toggle; breadcrumb as children, `AppShellHeaderActions` at the end) > `AppShellContent` (the only scrolling area, `max-w-6xl`, `width="wide"|"full"` for big tables). Do not hand-roll a `SidebarProvider` + `SidebarInset` + header: that is how apps drifted apart.
 - Every page starts with `PageHeader` from `components/page-header` (`title`, `description`, `actions`, `meta`, `leading`, `back={<PageHeaderBack render={<Link to="…" />}>…</PageHeaderBack>}`). It is compact by design (`text-base` title); never restyle it bigger.
+- Five kinds of page: list (toolbar, table and range on the page itself, no `Card`), record (back link, status in `meta`, line tabs, cards), form and settings (one column of cards, `max-w-3xl`, from the left edge, each title inside its `CardHeader`), overview (up to four numbers, then what waits). The example site has all five to copy: `apps/example/src/frames/console`.
+- Text: `text-2xl font-medium` for a key number, `text-base font-medium` for the title of a page, card, dialog or section, `text-sm font-medium` for labels and headings inside a card, `text-sm` to read, `text-xs` for second lines and hints. Nothing else: no `text-lg`, `text-xl`, `font-semibold`, `font-bold`.
+- Button size says where it is: `default` in page headers, forms, dialogs and list toolbars; `sm` and `icon-sm` in card headers, section headings and table rows; `lg` only for the one button of a sign-in page.
 - Statuses: `Badge` `variant="success" | "warning" | "destructive" | "secondary"`, and `text-success` / `text-warning` for text. Never `emerald-*` or `amber-*`.
 
 **Buttons**

@@ -53,17 +53,30 @@ function AppShellMain({ className, ...props }: React.ComponentProps<typeof Sideb
 
 /**
  * The top bar: the sidebar toggle, then its children (usually a breadcrumb). Put actions in
- * `AppShellHeaderActions` to push them to the end.
+ * `AppShellHeaderActions` to push them to the end. A page without an `AppShellSidebar` has nothing to
+ * toggle: pass `toggle={false}`.
  */
-function AppShellHeader({ className, children, ...props }: React.ComponentProps<"header">) {
+function AppShellHeader({
+  className,
+  children,
+  toggle = true,
+  ...props
+}: React.ComponentProps<"header"> & { toggle?: boolean }) {
   return (
     <header
       data-slot="app-shell-header"
       className={cn("flex h-12 shrink-0 items-center gap-2 px-4", className)}
       {...props}
     >
-      <SidebarTrigger />
-      <Separator orientation="vertical" className="data-vertical:h-4 data-vertical:self-center" />
+      {toggle && (
+        <>
+          <SidebarTrigger />
+          <Separator
+            orientation="vertical"
+            className="data-vertical:h-4 data-vertical:self-center"
+          />
+        </>
+      )}
       {children}
     </header>
   );

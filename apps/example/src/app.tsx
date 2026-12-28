@@ -21,6 +21,7 @@ import {
 } from "@pp-techs/bb-ui/components/sidebar";
 
 import { AppShellFrame } from "./frames/app-shell";
+import { ConsoleFrame, consoleFrame } from "./frames/console";
 import { DensityToggle } from "./components/density-toggle";
 import { ThemeToggle } from "./components/theme-toggle";
 import { useHashPage } from "./lib/use-hash-page";
@@ -61,9 +62,12 @@ function NavGroup({
 }
 
 export function App() {
-  const [hash] = useHashPage();
-  // Shown alone, inside the frames of the App shell page.
+  const [hash, navigate] = useHashPage();
+  // Shown alone, inside the frames of their pages.
   if (hash === "frame-app-shell") return <AppShellFrame />;
+  if (hash.startsWith(consoleFrame)) {
+    return <ConsoleFrame path={hash.slice(consoleFrame.length + 1)} navigate={navigate} />;
+  }
   const page = [...guidePages, ...componentPages, ...blockPages].find(
     (candidate) => candidate.id === hash,
   );
