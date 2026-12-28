@@ -47,6 +47,40 @@ Rules for screens built with the kit. They exist so that products from different
 - One corner per kind of thing: `rounded-sm` checkbox and kbd, `rounded-md` controls and menu rows, `rounded-lg` floating layers and alerts, `rounded-xl` cards and dialogs. Something nested in a padded box takes the outer corner minus the padding.
 - Focus is a thin `ring` border with a 3px `ring-soft` halo on the same corner. Use `focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring-soft` in your own controls.
 
+## Pages of a console app
+
+The example site has a whole console app to copy from: **Blocks › Console app** (`apps/example/src/frames/console`). A console app has five kinds of page:
+
+| Page     | Made of                                                                                                               | Width             |
+| -------- | --------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| List     | `PageHeader`; then, `gap-3` apart, a toolbar, the `Table` and its range. They sit on the page itself, not in a `Card` | `default`, `wide` |
+| Record   | `PageHeader` with `back`, `leading` and the status in `meta`; line `Tabs`; then cards                                 | `default`         |
+| Form     | `PageHeader` with `back`; one column of cards; the buttons at the end, main action last                               | `max-w-3xl`       |
+| Settings | One `Card` per subject with its title in `CardHeader`, not above the card                                             | `max-w-3xl`       |
+| Overview | Up to four numbers, then what waits for the person, then the rest                                                     | `default`         |
+
+- Narrow pages start at the left edge like every other page; do not centre them, or the title jumps when people change pages.
+- Blocks of a page are `gap-6` apart (`AppShellContent` does it), a heading and what it names `gap-3`, cards in a grid `gap-4` or `gap-6`.
+- The toolbar of a list: search (`InputGroup`, `w-72`), filters (`ghost` with a chevron, a `Badge` with how many are chosen), then "Clear filters" once something is set.
+
+**Text.** Five steps and two weights (normal and `font-medium`) cover a whole app. No `text-lg`, `text-xl`, `font-semibold` or `font-bold`, and no size of your own:
+
+| For                                                     | Classes                              |
+| ------------------------------------------------------- | ------------------------------------ |
+| A key number                                            | `text-2xl font-medium tabular-nums`  |
+| Title of a page, card, dialog, empty state or section   | `font-heading text-base font-medium` |
+| Heading inside a card, label, table head, name of a row | `text-sm font-medium`                |
+| Everything people read                                  | `text-sm`                            |
+| Second line of a row, hint under a number, range, badge | `text-xs`                            |
+
+**Button size** says where a button is; the variant says how much it matters:
+
+| Where                                               | `size`            |
+| --------------------------------------------------- | ----------------- |
+| Page header, form, dialog, toolbar of a list        | `default`, `icon` |
+| Card header, section heading, row of a table, range | `sm`, `icon-sm`   |
+| The one button of a sign-in page                    | `lg`              |
+
 ## Layout and spacing
 
 - Console apps use `AppShell` and start each page with `PageHeader`. Do not write your own shell, top bar or page title: the shared ones keep every product at the same compact density.

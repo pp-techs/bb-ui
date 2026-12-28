@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import {
   BlocksIcon,
   CodeIcon,
+  DashboardIcon,
   LayoutIcon,
   MessageIcon,
   SettingsIcon,
@@ -15,6 +16,7 @@ import { SkillPage } from "./pages/guide/skill";
 import { ThemingPage } from "./pages/guide/theming";
 import { ChatPage } from "./pages/blocks/chat";
 import { CodePage } from "./pages/blocks/code";
+import { ConsolePage } from "./pages/blocks/console";
 import { FlowsPage } from "./pages/blocks/flows";
 import { ModalsPage } from "./pages/blocks/modals";
 import { SettingsPage } from "./pages/blocks/settings";
@@ -178,6 +180,14 @@ export const componentPages: NavPage[] = [
 
 /** Larger compositions that put several components together with fake data. */
 export const blockPages: BlockPage[] = [
+  {
+    id: "block-console",
+    title: "Console app",
+    description:
+      "Overview, list, record, form and settings of an admin app, and the sizes they use.",
+    icon: DashboardIcon,
+    Component: ConsolePage,
+  },
   {
     id: "block-chat",
     title: "Chat conversation",
