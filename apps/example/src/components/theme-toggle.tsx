@@ -1,4 +1,4 @@
-import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
+import { MonitorIcon, MoonIcon, SunIcon } from "@pp-techs/bb-ui/icons";
 import { useTheme } from "next-themes";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {

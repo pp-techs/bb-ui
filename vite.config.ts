@@ -6,7 +6,8 @@ export default defineConfig({
   },
   fmt: {
     printWidth: 100,
-    ignorePatterns: ["**/dist/**", "pnpm-lock.yaml"],
+    // docs/design is written by /figma-ds-map; its files are compared with Figma as they are.
+    ignorePatterns: ["**/dist/**", "pnpm-lock.yaml", "docs/design/**"],
   },
   lint: {
     plugins: ["typescript"],

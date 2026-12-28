@@ -1,14 +1,15 @@
 import type { ComponentType } from "react";
 import {
+  BlocksIcon,
   CodeIcon,
-  MessageSquareIcon,
-  LayersIcon,
-  PanelRightIcon,
+  LayoutIcon,
+  MessageIcon,
   SettingsIcon,
   WorkflowIcon,
-} from "lucide-react";
+} from "@pp-techs/bb-ui/icons";
 
 import { InstallationPage } from "./pages/guide/installation";
+import { IconsPage } from "./pages/guide/icons";
 import { SetupPage } from "./pages/guide/setup";
 import { SkillPage } from "./pages/guide/skill";
 import { ThemingPage } from "./pages/guide/theming";
@@ -101,6 +102,7 @@ export const guidePages: NavPage[] = [
   { id: "guide-install", title: "Installation", Component: InstallationPage },
   { id: "guide-setup", title: "Setup", Component: SetupPage },
   { id: "guide-skill", title: "Agent skill", Component: SkillPage },
+  { id: "guide-icons", title: "Icons", Component: IconsPage },
   { id: "guide-theming", title: "Theming and rules", Component: ThemingPage },
 ];
 
@@ -180,7 +182,7 @@ export const blockPages: BlockPage[] = [
     id: "block-chat",
     title: "Chat conversation",
     description: "Message, bubble, attachment, marker, message scroller and spinner.",
-    icon: MessageSquareIcon,
+    icon: MessageIcon,
     Component: ChatPage,
   },
   {
@@ -208,14 +210,14 @@ export const blockPages: BlockPage[] = [
     id: "block-flows",
     title: "Dialog and sheet flow",
     description: "A confirm dialog and a sheet form that change one list.",
-    icon: PanelRightIcon,
+    icon: LayoutIcon,
     Component: FlowsPage,
   },
   {
     id: "block-modals",
     title: "Modals from code",
     description: "better-modal: await a confirm dialog or a rename sheet from a handler.",
-    icon: LayersIcon,
+    icon: BlocksIcon,
     Component: ModalsPage,
   },
 ];

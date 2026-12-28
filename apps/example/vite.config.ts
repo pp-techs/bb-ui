@@ -12,6 +12,7 @@ export default defineConfig({
   plugins: [react(), tailwindcss()],
   resolve: {
     alias: [
+      { find: /^@pp-techs\/bb-ui\/icons$/, replacement: `${uiSource}icons/index.tsx` },
       {
         find: /^@pp-techs\/bb-ui\/(components|lib|hooks)\/(.+)$/,
         replacement: `${uiSource}$1/$2`,

@@ -1,4 +1,4 @@
-import { HomeIcon } from "lucide-react";
+import { HomeIcon } from "@pp-techs/bb-ui/icons";
 import {
   AppShell,
   AppShellContent,
@@ -20,6 +20,7 @@ import {
   useSidebar,
 } from "@pp-techs/bb-ui/components/sidebar";
 
+import { AppShellFrame } from "./frames/app-shell";
 import { DensityToggle } from "./components/density-toggle";
 import { ThemeToggle } from "./components/theme-toggle";
 import { useHashPage } from "./lib/use-hash-page";
@@ -61,6 +62,8 @@ function NavGroup({
 
 export function App() {
   const [hash] = useHashPage();
+  // Shown alone, inside the frames of the App shell page.
+  if (hash === "frame-app-shell") return <AppShellFrame />;
   const page = [...guidePages, ...componentPages, ...blockPages].find(
     (candidate) => candidate.id === hash,
   );
@@ -68,7 +71,8 @@ export function App() {
 
   return (
     <AppShell>
-      <AppShellSidebar>
+      {/* Component names have no icons, so this sidebar slides away instead of folding to icons. */}
+      <AppShellSidebar collapsible="offcanvas">
         <SidebarHeader>
           <SidebarMenu>
             <SidebarMenuItem>

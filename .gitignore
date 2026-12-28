@@ -12,3 +12,6 @@ dist-ssr
 .DS_Store
 tmp/
 .npmrc
+
+# The full dump of the Figma file: large, and written again by /figma-ds-map.
+docs/design/design-kit.md

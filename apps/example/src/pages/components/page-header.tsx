@@ -1,4 +1,4 @@
-import { PlusIcon, UsersIcon } from "lucide-react";
+import { PlusIcon, UsersIcon } from "@pp-techs/bb-ui/icons";
 import { Avatar, AvatarFallback } from "@pp-techs/bb-ui/components/avatar";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
@@ -19,7 +19,7 @@ export function PageHeaderPage() {
           description="People who can sign in to this organization."
           actions={
             <>
-              <Button variant="outline">Export</Button>
+              <Button variant="secondary">Export</Button>
               <Button>
                 <PlusIcon data-icon="inline-start" />
                 Invite member
@@ -43,7 +43,7 @@ export function PageHeaderPage() {
           title="Lan Anh"
           meta={<Badge variant="success">Active</Badge>}
           description="lan.anh@example.com"
-          actions={<Button variant="outline">Edit</Button>}
+          actions={<Button variant="secondary">Edit</Button>}
         />
       </DemoSection>
       <DemoSection

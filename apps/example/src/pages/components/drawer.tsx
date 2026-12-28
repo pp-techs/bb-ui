@@ -23,7 +23,7 @@ export function DrawerPage() {
       >
         {directions.map((direction) => (
           <Drawer key={direction} swipeDirection={direction} showSwipeHandle>
-            <DrawerTrigger render={<Button variant="outline" className="capitalize" />}>
+            <DrawerTrigger render={<Button variant="secondary" className="capitalize" />}>
               {direction}
             </DrawerTrigger>
             <DrawerContent>
@@ -34,7 +34,7 @@ export function DrawerPage() {
               <div className="p-4 text-sm text-muted-foreground">Set your daily activity goal.</div>
               <DrawerFooter>
                 <Button>Submit</Button>
-                <DrawerClose render={<Button variant="outline" />}>Cancel</DrawerClose>
+                <DrawerClose render={<Button variant="secondary" />}>Cancel</DrawerClose>
               </DrawerFooter>
             </DrawerContent>
           </Drawer>
@@ -45,7 +45,9 @@ export function DrawerPage() {
         description="`snapPoints` lets the drawer rest at several heights."
       >
         <Drawer snapPoints={[0.4, 1]} showSwipeHandle>
-          <DrawerTrigger render={<Button variant="outline" />}>Open with snap points</DrawerTrigger>
+          <DrawerTrigger render={<Button variant="secondary" />}>
+            Open with snap points
+          </DrawerTrigger>
           <DrawerContent>
             <DrawerHeader>
               <DrawerTitle>Snap points</DrawerTitle>

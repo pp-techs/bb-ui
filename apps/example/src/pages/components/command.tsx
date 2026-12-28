@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarIcon, SettingsIcon, SmileIcon, UserIcon } from "lucide-react";
+import { CalendarIcon, SettingsIcon, StarIcon, UserIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Command,
@@ -28,7 +28,7 @@ function Commands() {
             Calendar
           </CommandItem>
           <CommandItem>
-            <SmileIcon />
+            <StarIcon />
             Search emoji
           </CommandItem>
         </CommandGroup>
@@ -70,7 +70,7 @@ export function CommandPage() {
         title="Command"
         description="A searchable list of actions, filtered as you type (built on cmdk)."
       >
-        <Command className="max-w-sm border">
+        <Command className="max-w-sm shadow-md">
           <Commands />
         </Command>
       </DemoSection>
@@ -78,7 +78,7 @@ export function CommandPage() {
         title="Command dialog"
         description="The same list in a dialog; it also opens with Ctrl K or Cmd K on this page."
       >
-        <Button variant="outline" onClick={() => setOpen(true)}>
+        <Button variant="secondary" onClick={() => setOpen(true)}>
           Open the palette
           <KbdGroup>
             <Kbd>Ctrl</Kbd>

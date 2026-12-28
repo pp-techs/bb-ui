@@ -1,4 +1,4 @@
-import { ChevronsUpDownIcon } from "lucide-react";
+import { ChevronsUpDownIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Collapsible,
@@ -25,10 +25,10 @@ export function CollapsiblePage() {
             <span className="sr-only">Toggle the list</span>
           </CollapsibleTrigger>
         </div>
-        <div className="rounded-xl border px-3 py-2 text-sm">bb-ui/ui</div>
+        <div className="rounded-md bg-card px-3 py-2 text-sm">bb-ui/ui</div>
         <CollapsibleContent className="flex flex-col gap-2">
           {repositories.slice(1).map((name) => (
-            <div key={name} className="rounded-xl border px-3 py-2 text-sm">
+            <div key={name} className="rounded-md bg-card px-3 py-2 text-sm">
               {name}
             </div>
           ))}

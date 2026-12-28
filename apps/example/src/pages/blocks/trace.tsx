@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, CircleDashedIcon, Loader2Icon, RotateCcwIcon, XIcon } from "lucide-react";
+import { CheckIcon, ClockIcon, LoaderIcon, RefreshIcon, XIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { CodeBlock, CodeBlockContent } from "@pp-techs/bb-ui/components/code-block";
@@ -20,9 +20,9 @@ import { traceSteps } from "../../data/trace";
 type Status = "done" | "running" | "error" | "pending";
 
 function StatusIcon({ status }: { status: Status }) {
-  if (status === "running") return <Loader2Icon className="animate-spin" />;
+  if (status === "running") return <LoaderIcon className="animate-spin" />;
   if (status === "error") return <XIcon />;
-  if (status === "pending") return <CircleDashedIcon />;
+  if (status === "pending") return <ClockIcon />;
   return <CheckIcon />;
 }
 
@@ -49,13 +49,13 @@ export function TracePage() {
           {finished ? "Finished" : "Running"}
         </Badge>
         <Button
-          variant="outline"
+          variant="secondary"
           size="sm"
           className="ml-auto"
           disabled={!finished}
           onClick={() => setProgress(0)}
         >
-          <RotateCcwIcon data-icon="inline-start" />
+          <RefreshIcon data-icon="inline-start" />
           Replay
         </Button>
       </div>

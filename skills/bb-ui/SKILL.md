@@ -40,11 +40,11 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 **Buttons**
 
-- One filled `default` button per view: it is the next step we want. Quiet actions: `secondary` or `outline`. Toolbars, icon buttons and close buttons: `ghost`. Data-losing actions: `destructive`, behind a confirm dialog.
+- One filled `default` button per view: it is the next step we want. Quiet actions: `secondary`; filters and buttons that open a list: `ghost` with a chevron; `outline` only on a coloured surface such as an `Alert`. Toolbars, icon buttons and close buttons: `ghost`. Data-losing actions: `destructive`, behind a confirm dialog.
 - Never add background classes to a button (`bg-secondary`, `bg-muted`, `bg-red-500`). The variant carries colour, hover and dark mode; a one-off class breaks the theme the day it changes. No variant fits: ask for one in the kit.
 - Icon-only buttons: `size="icon-sm"` (or `icon`), an `aria-label` or `sr-only` text, and a `Tooltip` if the icon is not obvious.
 - **Close buttons** (X in a dialog, sheet or banner): `<Button variant="ghost" size="icon-sm">`, no background. `DialogContent` and `SheetContent` already render one; write your own only for banners and custom panels.
-- Compose with `render`, not `asChild`: `<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>`.
+- Compose with `render`, not `asChild`: `<DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>`.
 
 **Dialogs and sheets**
 
@@ -68,7 +68,8 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 - An app's main CSS is the kit import plus brand colours at most. Do not override surfaces (`--background`, `--card`, `--sidebar`), sizes or `[data-slot=…]` internals in an app; a change every app needs goes in the kit.
 
 - Theme tokens only: `bg-card`, `text-muted-foreground`, `border-border`. Never hex or palette colours (`text-gray-500`): they ignore dark mode and custom themes.
-- `rounded-*` utilities, never `rounded-[10px]`: they scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`), never `h-[38px]`: the scale follows the density preset.
+- Layers differ by fill (`background`, `card`, `input`, `secondary`), not by borders: never outline a card, menu or dialog. Icons: `@pp-techs/bb-ui/icons`.
+- `rounded-*` utilities, never `rounded-[10px]`: `sm` checkbox and kbd, `md` controls, `lg` floating layers, `xl` cards and dialogs. They scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`), never `h-[38px]`: the scale follows the density preset.
 - Keyboard works everywhere and the focus ring stays. Base UI components already handle focus trapping and arrow keys; do not rebuild them from `div`s. Contrast 4.5:1 text, 3:1 large text and icons.
 
 **Texts**
@@ -77,7 +78,7 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 ## Theme and dark mode (short)
 
-All colour, radius and font choices are CSS variables from `globals.css`. To restyle, override them after the import (`:root {}` and `.dark {}`), in `oklch`; change `--primary`, `--ring` and `--sidebar-primary` together; keep contrast in both modes. `--radius` rounds the whole kit. Density: `data-density="compact" | "default" | "large"` on `<html>` scales all spacing and text (the app stores the choice and sets the attribute). The kit has the variables but **no colour theme picker or presets yet**: for several themes, set the variables on `<html>` from JavaScript (pp-agent's `theme-provider.tsx` and `theme-presets.ts` show how). Details: `references/theming.md`.
+All colour, radius and font choices are CSS variables from `globals.css`. To restyle, override them after the import (`:root {}` and `.dark {}`), in `oklch`; change `--primary`, `--primary-foreground` and `--ring` together (hover, link and accent colours follow); keep contrast in both modes. `--radius` rounds the whole kit. Density: `data-density="compact" | "default" | "large"` on `<html>` scales all spacing and text (the app stores the choice and sets the attribute). The kit has the variables but **no colour theme picker or presets yet**: for several themes, set the variables on `<html>` from JavaScript (pp-agent's `theme-provider.tsx` and `theme-presets.ts` show how). Details: `references/theming.md`.
 
 ## Review checklist for UI changes
 

@@ -78,7 +78,7 @@ export function P({ children }: { children: ReactNode }) {
 /** Inline code in a guide paragraph. */
 export function C({ children }: { children: ReactNode }) {
   return (
-    <code className="rounded-md bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
+    <code className="rounded-sm bg-muted px-1.5 py-0.5 font-mono text-[0.85em] text-foreground">
       {children}
     </code>
   );
@@ -108,7 +108,7 @@ export function GuidePage({
 /** A small table for symptoms, tokens and the like. */
 export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="min-w-0 overflow-x-auto rounded-2xl border">
+    <div className="min-w-0 overflow-x-auto rounded-lg bg-card">
       <table className="w-full text-left text-sm">
         <thead className="bg-muted/50 text-muted-foreground">
           <tr>

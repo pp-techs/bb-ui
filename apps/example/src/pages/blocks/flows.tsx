@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { EllipsisIcon, FolderIcon, PlusIcon, Trash2Icon } from "lucide-react";
+import { FolderIcon, MoreHorizontalIcon, PlusIcon, TrashIcon } from "@pp-techs/bb-ui/icons";
 import { toast } from "sonner";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
@@ -157,14 +157,14 @@ export function FlowsPage() {
                       />
                     }
                   >
-                    <EllipsisIcon />
+                    <MoreHorizontalIcon />
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end">
                     <DropdownMenuItem>Open</DropdownMenuItem>
                     <DropdownMenuItem>Rename</DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem variant="destructive" onClick={() => askToDelete(project)}>
-                      <Trash2Icon />
+                      <TrashIcon />
                       Delete
                     </DropdownMenuItem>
                   </DropdownMenuContent>
@@ -226,7 +226,7 @@ export function FlowsPage() {
               <Button type="submit" disabled={!name.trim()}>
                 Create project
               </Button>
-              <SheetClose render={<Button type="button" variant="outline" />}>Cancel</SheetClose>
+              <SheetClose render={<Button type="button" variant="secondary" />}>Cancel</SheetClose>
             </SheetFooter>
           </form>
         </SheetContent>

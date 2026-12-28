@@ -115,8 +115,7 @@ export GITHUB_TOKEN=$(gh auth token)
         />
         <P>
           Skip <C>tailwindcss</C> and <C>@tailwindcss/vite</C> if the app has them. React and React
-          DOM are peer dependencies. Icons come from <C>lucide-react</C>, which the kit depends on;
-          install it yourself too if your own code imports icons.
+          DOM are peer dependencies. Icons come with the kit, from <C>@pp-techs/bb-ui/icons</C>.
         </P>
         <P>
           Pin a real range such as <C>^0.2.1</C>, not <C>latest</C>. If your pnpm has a release-age

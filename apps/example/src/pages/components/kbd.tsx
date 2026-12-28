@@ -1,4 +1,3 @@
-import { CommandIcon } from "lucide-react";
 import { Kbd, KbdGroup } from "@pp-techs/bb-ui/components/kbd";
 
 import { DemoSection } from "../../components/demo-section";
@@ -8,9 +7,7 @@ export function KbdPage() {
     <DemoSection title="Kbd" description="A key cap for showing a keyboard shortcut.">
       <Kbd>Esc</Kbd>
       <KbdGroup>
-        <Kbd>
-          <CommandIcon />
-        </Kbd>
+        <Kbd>⌘</Kbd>
         <Kbd>B</Kbd>
       </KbdGroup>
       <KbdGroup>

@@ -4,29 +4,38 @@ All colour, shape and type decisions are CSS variables in `@pp-techs/bb-ui/globa
 
 ## The default theme
 
-One theme ships, with a light and a `.dark` variant. It is the layout of Claude's palette in a barely cool grey (hue 247), with a blue primary (`#2980b9`) as the one colour that stands out.
+One theme ships, with a light and a `.dark` variant. Its source is the Figma file "BB UI": a variable there has the same name and value here, and [design/design-map.md](design/design-map.md) lists the pairs. Change the design first, then the code ([contributing.md](contributing.md#change-the-theme)). It is a barely cool grey with a blue primary (`#0573b1`) as the one colour that stands out.
+
+There are two layers. Base colours (`--blue-600`, `--gray-200`…) are generated from Figma into `tokens.generated.css`. The tokens below say what a colour is for and point at them. Components, and apps, use only the second layer.
 
 Colour tokens (each also has a `-foreground` text colour where it is a surface):
 
-| Token                       | Used for                                                          |
-| --------------------------- | ----------------------------------------------------------------- |
-| `background` / `foreground` | The page and its text.                                            |
-| `card`, `popover`           | Raised surfaces; `popover` also backs dialogs, menus and sheets.  |
-| `primary`                   | The main action and focus accents.                                |
-| `secondary`                 | Quiet filled controls and chat bubbles.                           |
-| `muted`, `muted-foreground` | Subtle surfaces and secondary text.                               |
-| `accent`                    | Hover and selected rows in menus and lists.                       |
-| `destructive`               | Dangerous actions and errors.                                     |
-| `success`, `warning`        | Statuses (paid, approved / pending, expiring); text-safe colours. |
-| `border`, `input`, `ring`   | Hairlines, field outlines and fills, focus ring.                  |
-| `chart-1` … `chart-5`       | Data colours.                                                     |
-| `sidebar` and `sidebar-*`   | The sidebar's own surface, text, accent, border and ring.         |
+| Token                                                                   | Used for                                                            |
+| ----------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `background` / `foreground`                                             | The page and its text.                                              |
+| `card`                                                                  | A surface on the page, one shade from it. Cards have no border.     |
+| `popover`                                                               | Floating layers: menus, popovers, dialogs, sheets, toasts.          |
+| `primary`, `primary-hover`                                              | The main action.                                                    |
+| `secondary`, `secondary-hover`                                          | Quiet buttons and chat bubbles.                                     |
+| `muted`, `muted-foreground`                                             | The track of tabs and toggle groups; secondary text.                |
+| `raised`                                                                | The picked item in such a track.                                    |
+| `accent`                                                                | Hover and selected rows in menus and lists.                         |
+| `input`                                                                 | The fill of a field.                                                |
+| `control`                                                               | The edge of an empty checkbox or radio, a switch that is off (3:1). |
+| `destructive`, `success`, `warning`, `info`                             | Statuses, as text and icons.                                        |
+| `destructive-subtle`, `success-subtle`, `warning-subtle`, `info-subtle` | The fill behind a status.                                           |
+| `link`, `icon-accent`                                                   | Links; the coloured detail of PP icons.                             |
+| `border`                                                                | Hairlines between rows.                                             |
+| `ring`, `ring-soft`                                                     | The thin focus border and its halo.                                 |
+| `overlay`                                                               | What dims the page behind a dialog.                                 |
+| `chart-1` … `chart-5`                                                   | Data colours.                                                       |
+| `sidebar` and `sidebar-*`                                               | The sidebar's own surface, text, accent, border and ring.           |
 
-Colours are `oklch(...)` values. Keep the same colour space when you change one so light and dark stay comparable.
+`primary-hover`, `link`, `icon-accent` and the sidebar's primary follow `--primary`; `ring-soft` and the sidebar's ring follow `--ring`. A brand that changes those two (and `--primary-foreground`) gets the rest.
 
 ## Radius
 
-`--radius` is the base corner size (default `0.3125rem`). The components use multiples of it (`rounded-md` is 0.8x, `rounded-xl` 1.4x, `rounded-4xl` 2.6x), so one number rounds the whole kit: `0` gives square corners, `0.75rem` very round ones.
+`--radius` is the corner of a button or field (default `0.5rem`). The others are multiples of it: `rounded-sm` 0.5x (4px), `rounded-md` 1x (8px), `rounded-lg` 1.5x (12px), `rounded-xl` 2x (16px), and nothing is rounder than `xl`. `--radius-inner` (6px) is for an item inside a padded track. One number rounds the whole kit: `0` gives square corners.
 
 ## Fonts and text size
 
@@ -42,16 +51,17 @@ Set them on `:root` (or on `<html>` from JavaScript, which is how an app can off
 
 ## Density
 
-Three presets scale the whole kit at once: `data-density="compact"`, `"default"` (the same as none) or `"large"`, set on `<html>`.
+Four presets change the whole kit at once: `data-density="dense"`, `"compact"`, `"default"` (the same as none) or `"large"`, set on `<html>`. `dense` keeps the spacing and makes the text one step smaller, for screens full of rows such as a file manager.
 
-| `data-density`      | Spacing | Text    | A default button      |
-| ------------------- | ------- | ------- | --------------------- |
-| `compact`           | 0.875×  | 0.9375× | 28px high, 13px text  |
-| `default` (or none) | 1×      | 1×      | 32px high, 14px text  |
-| `large`             | 1.125×  | 1.0625× | 36px high, ~15px text |
+| `data-density`      | Spacing | Text                 | A default button      |
+| ------------------- | ------- | -------------------- | --------------------- |
+| `dense`             | 1×      | 12px instead of 14px | 32px high, 12px text  |
+| `compact`           | 0.875×  | 0.9375×              | 28px high, 13px text  |
+| `default` (or none) | 1×      | 1×                   | 32px high, 14px text  |
+| `large`             | 1.125×  | 1.0625×              | 36px high, ~15px text |
 
 ```ts
-document.documentElement.dataset.density = "compact"; // "default" | "large"
+document.documentElement.dataset.density = "compact"; // "dense" | "default" | "large"
 ```
 
 How it works: Tailwind's `--spacing` is `0.25rem * var(--density-spacing)` and every text size is also multiplied by `var(--density-text)`, so every spacing utility (`h-9`, `px-3`, `gap-2`, `size-4`) and every `text-*` follows. `--font-scale` (the person's text size) still applies on top, so a density preset and a "bigger text" setting combine. Sizes in `rem` that are not on the spacing scale (sidebar width, `max-w-*` containers, `--radius`) stay as they are.
@@ -75,7 +85,7 @@ Override the variables after the import. Anything you leave out keeps the defaul
   --primary: oklch(0.55 0.2 150);
   --primary-foreground: oklch(0.985 0 0);
   --ring: oklch(0.55 0.2 150);
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 .dark {
@@ -86,7 +96,7 @@ Override the variables after the import. Anything you leave out keeps the defaul
 
 Rules that keep it readable:
 
-- Change `primary`, `ring` and `sidebar-primary` together; the focus ring and the main button should agree.
+- Change `primary` and `ring` together; the focus ring and the main button should agree.
 - Keep text on a surface at 4.5:1 contrast (3:1 for large text and icons). Check every `*-foreground` you change, in both modes.
 - Dark `secondary` is deliberately a lifted grey, not near-white, because chat bubbles and filled controls use it.
 - Do not edit the package's CSS or components in an app. If the default has to change for everyone, change it in this repository ([contributing.md](contributing.md)).

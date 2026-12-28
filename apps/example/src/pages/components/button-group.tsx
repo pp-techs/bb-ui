@@ -1,4 +1,4 @@
-import { ChevronDownIcon, MinusIcon, PlusIcon } from "lucide-react";
+import { ChevronDownIcon, MinusIcon, PlusIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   ButtonGroup,
@@ -13,17 +13,19 @@ export function ButtonGroupPage() {
     <>
       <DemoSection
         title="Button group"
-        description="Joins related buttons into one control with shared borders."
+        description="Joins related buttons into one control with a thin gap between them (`ButtonGroupSeparator`)."
       >
         <ButtonGroup>
-          <Button variant="outline">Archive</Button>
-          <Button variant="outline">Report</Button>
-          <Button variant="outline">Snooze</Button>
+          <Button variant="secondary">Archive</Button>
+          <ButtonGroupSeparator />
+          <Button variant="secondary">Report</Button>
+          <ButtonGroupSeparator />
+          <Button variant="secondary">Snooze</Button>
         </ButtonGroup>
         <ButtonGroup>
-          <Button variant="outline">Save</Button>
+          <Button variant="secondary">Save</Button>
           <ButtonGroupSeparator />
-          <Button variant="outline" size="icon" aria-label="More options">
+          <Button variant="secondary" size="icon" aria-label="More options">
             <ChevronDownIcon />
           </Button>
         </ButtonGroup>
@@ -34,17 +36,21 @@ export function ButtonGroupPage() {
       >
         <ButtonGroup>
           <ButtonGroupText>Quantity</ButtonGroupText>
-          <Button variant="outline" size="icon" aria-label="Decrease">
+          <ButtonGroupSeparator />
+          <Button variant="secondary" size="icon" aria-label="Decrease">
             <MinusIcon />
           </Button>
-          <Button variant="outline" size="icon" aria-label="Increase">
+          <ButtonGroupSeparator />
+          <Button variant="secondary" size="icon" aria-label="Increase">
             <PlusIcon />
           </Button>
         </ButtonGroup>
         <ButtonGroup orientation="vertical">
-          <Button variant="outline">Top</Button>
-          <Button variant="outline">Middle</Button>
-          <Button variant="outline">Bottom</Button>
+          <Button variant="secondary">Top</Button>
+          <ButtonGroupSeparator orientation="horizontal" />
+          <Button variant="secondary">Middle</Button>
+          <ButtonGroupSeparator orientation="horizontal" />
+          <Button variant="secondary">Bottom</Button>
         </ButtonGroup>
       </DemoSection>
     </>

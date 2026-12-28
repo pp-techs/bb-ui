@@ -16,28 +16,28 @@ export function SonnerPage() {
       description="Toasts from the `Toaster` mounted at the app root; call `toast()` from anywhere."
     >
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => toast("Event created", { description: "Friday at 9:00" })}
       >
         Default
       </Button>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() => toast.success("Saved", { description: "Your changes are live." })}
       >
         Success
       </Button>
-      <Button variant="outline" onClick={() => toast.info("A new version is available")}>
+      <Button variant="secondary" onClick={() => toast.info("A new version is available")}>
         Info
       </Button>
-      <Button variant="outline" onClick={() => toast.warning("Storage is almost full")}>
+      <Button variant="secondary" onClick={() => toast.warning("Storage is almost full")}>
         Warning
       </Button>
-      <Button variant="outline" onClick={() => toast.error("Could not reach the server")}>
+      <Button variant="secondary" onClick={() => toast.error("Could not reach the server")}>
         Error
       </Button>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast("File deleted", {
             action: { label: "Undo", onClick: () => toast.success("Restored") },
@@ -47,7 +47,7 @@ export function SonnerPage() {
         With an action
       </Button>
       <Button
-        variant="outline"
+        variant="secondary"
         onClick={() =>
           toast.promise(fakeSave(), {
             loading: "Saving...",

@@ -1,5 +1,5 @@
 import * as React from "react";
-import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronLeftIcon, ChevronRightIcon } from "../icons";
 import { DayPicker, getDefaultClassNames, type DayButton } from "react-day-picker";
 import { cn } from "cn";
 
@@ -47,20 +47,20 @@ function Calendar({
           defaults.dropdowns,
         ),
         dropdown_root: cn(
-          "relative rounded-xl border border-input has-focus:border-ring has-focus:ring-3 has-focus:ring-ring/30",
+          "relative rounded-md border border-transparent bg-input has-focus:border-ring has-focus:ring-3 has-focus:ring-ring-soft",
           defaults.dropdown_root,
         ),
         dropdown: cn("absolute inset-0 cursor-pointer bg-popover opacity-0", defaults.dropdown),
         caption_label: cn(
           "text-sm font-medium select-none",
           captionLayout !== "label" &&
-            "flex h-8 items-center gap-1 rounded-xl pr-1 pl-2 [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+            "flex h-8 items-center gap-1 rounded-md pr-1 pl-2 [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
           defaults.caption_label,
         ),
         month_grid: cn("w-full border-collapse", defaults.month_grid),
         weekdays: cn("flex", defaults.weekdays),
         weekday: cn(
-          "flex-1 rounded-md text-[0.8rem] font-normal text-muted-foreground select-none",
+          "flex-1 rounded-sm text-[0.8rem] font-normal text-muted-foreground select-none",
           defaults.weekday,
         ),
         week: cn("mt-1 flex w-full", defaults.week),
@@ -68,7 +68,7 @@ function Calendar({
           "group/day relative aspect-square h-full w-full p-0 text-center select-none",
           defaults.day,
         ),
-        today: cn("rounded-xl bg-muted text-foreground", defaults.today),
+        today: cn("rounded-md bg-muted text-foreground", defaults.today),
         outside: cn("text-muted-foreground aria-selected:text-muted-foreground", defaults.outside),
         disabled: cn("text-muted-foreground opacity-50", defaults.disabled),
         hidden: cn("invisible", defaults.hidden),
@@ -111,7 +111,7 @@ function CalendarDayButton({
       data-day={day.date.toLocaleDateString()}
       data-selected={modifiers.selected ? "true" : undefined}
       className={cn(
-        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-xl leading-none font-normal data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground",
+        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-md leading-none font-normal data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground",
         className,
       )}
       {...props}

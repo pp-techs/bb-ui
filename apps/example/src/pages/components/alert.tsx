@@ -1,4 +1,9 @@
-import { InfoIcon, TriangleAlertIcon } from "lucide-react";
+import {
+  AlertCircleIcon,
+  AlertTriangleIcon,
+  CheckCircleIcon,
+  InfoIcon,
+} from "@pp-techs/bb-ui/icons";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@pp-techs/bb-ui/components/alert";
 import { Button } from "@pp-techs/bb-ui/components/button";
 
@@ -8,7 +13,7 @@ export function AlertPage() {
   return (
     <DemoSection
       title="Alert"
-      description="A callout for a message that stays on the page, in a default and a destructive style."
+      description="A callout for a message that stays on the page, in a neutral style and four statuses."
       className="flex-col items-stretch"
     >
       <Alert>
@@ -18,12 +23,32 @@ export function AlertPage() {
           Your workspace moves to the new billing plan on 1 March.
         </AlertDescription>
       </Alert>
+      <Alert variant="info">
+        <InfoIcon />
+        <AlertTitle>A new version is ready</AlertTitle>
+        <AlertDescription>Reload the page to use it.</AlertDescription>
+      </Alert>
+      <Alert variant="success">
+        <CheckCircleIcon />
+        <AlertTitle>The domain is connected</AlertTitle>
+        <AlertDescription>People can open the site at its own address now.</AlertDescription>
+      </Alert>
+      <Alert variant="warning">
+        <AlertTriangleIcon />
+        <AlertTitle>Less than 20% of the budget is left</AlertTitle>
+        <AlertDescription>Top up so everyone can keep working.</AlertDescription>
+        <AlertAction>
+          <Button size="sm" variant="outline">
+            Top up
+          </Button>
+        </AlertAction>
+      </Alert>
       <Alert variant="destructive">
-        <TriangleAlertIcon />
+        <AlertCircleIcon />
         <AlertTitle>Payment failed</AlertTitle>
         <AlertDescription>We could not charge the card ending in 4242.</AlertDescription>
         <AlertAction>
-          <Button size="xs" variant="outline">
+          <Button size="sm" variant="outline">
             Update card
           </Button>
         </AlertAction>

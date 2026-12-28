@@ -5,7 +5,7 @@ Rules for screens built with the kit. They exist so that products from different
 ## Buttons
 
 - **One main action per view.** `default` is the single thing we want people to do next. Two filled buttons side by side make people stop and read.
-- **Quiet actions** use `secondary` (filled) or `outline`. **Toolbars, icon buttons and close buttons** use `ghost`: they stay out of the way until hovered.
+- **Quiet actions** use `secondary`. A **filter** or a button that opens a list is `ghost` with a chevron. `outline` is only for a button on a coloured surface such as an `Alert`. **Toolbars, icon buttons and close buttons** use `ghost`: they stay out of the way until hovered.
 - **Destructive** (`destructive`) is for actions that lose data. Pair it with a confirm dialog; never make it the default focus of that dialog.
 - **Never add your own background classes** (`bg-secondary`, `bg-muted`, `bg-red-500`) to a button. The variants already carry the colour and its hover and dark-mode pair; a one-off class breaks the theme the day someone changes it. If no variant fits, ask for a new variant in this repository.
 - **Icon-only buttons need a name.** Use `size="icon-sm"` (or `icon`) and an `aria-label` or a `sr-only` text, plus a `Tooltip` when the icon is not obvious.
@@ -41,10 +41,16 @@ Rules for screens built with the kit. They exist so that products from different
 - A state that stays (a connection is down, a trial ended): `Alert` in the page, not a toast that disappears.
 - Never rely on colour alone to say "error" or "success": pair it with an icon or words.
 
+## Surfaces
+
+- Layers differ by fill, not by a line around them: `background`, then `card`, then `input`, then `secondary`. Do not add a border to a card, menu, dialog or toast; hairlines are for the rows of a list or table.
+- One corner per kind of thing: `rounded-sm` checkbox and kbd, `rounded-md` controls and menu rows, `rounded-lg` floating layers and alerts, `rounded-xl` cards and dialogs. Something nested in a padded box takes the outer corner minus the padding.
+- Focus is a thin `ring` border with a 3px `ring-soft` halo on the same corner. Use `focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring-soft` in your own controls.
+
 ## Layout and spacing
 
 - Console apps use `AppShell` and start each page with `PageHeader`. Do not write your own shell, top bar or page title: the shared ones keep every product at the same compact density.
-- An app's CSS changes brand colours at most (`--primary`, `--ring`, `--sidebar-primary`). Do not override surfaces, sizes or component internals (`[data-slot=…]`) in an app; a change that every app needs belongs in the kit.
+- An app's CSS changes brand colours at most (`--primary`, `--primary-foreground`, `--ring`). Do not override surfaces, sizes or component internals (`[data-slot=…]`) in an app; a change that every app needs belongs in the kit.
 - Use the Tailwind scale; stay on `gap-2`, `gap-3`, `gap-4`, `gap-6` inside a view and `p-4` / `p-6` for surfaces, so screens line up with the components. Scale values also follow the density preset (`data-density`); `px` and arbitrary sizes (`h-[38px]`) do not, so they break compact and large.
 - Use `rounded-*` utilities, never fixed pixel radii. They scale with `--radius`, so a theme can round the whole product at once.
 - Use theme colours (`bg-card`, `text-muted-foreground`, `border-border`), never hex or Tailwind palette colours (`text-gray-500`). Theme colours follow dark mode and custom themes; palette colours do not.
@@ -79,5 +85,5 @@ Rules for screens built with the kit. They exist so that products from different
 | Theme tokens: `bg-card`, `text-foreground`      | `bg-[#fafafa]`, `text-gray-700`                          |
 | `Field` + `FieldError` for forms                | A `div` with a red `span`                                |
 | `Item` rows, `Empty` for no data                | Hand-built list rows, a blank panel                      |
-| `rounded-xl` and friends                        | `rounded-[10px]`                                         |
+| `rounded-md` and friends                        | `rounded-[10px]`                                         |
 | Import `@pp-techs/bb-ui/components/button`      | Copy a component file into the app and edit it           |

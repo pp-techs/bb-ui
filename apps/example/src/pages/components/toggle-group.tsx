@@ -6,6 +6,7 @@ import {
   ItalicIcon,
   UnderlineIcon,
 } from "lucide-react";
+import { DashboardIcon, ListIcon } from "@pp-techs/bb-ui/icons";
 import { ToggleGroup, ToggleGroupItem } from "@pp-techs/bb-ui/components/toggle-group";
 
 import { DemoSection } from "../../components/demo-section";
@@ -15,6 +16,24 @@ export function ToggleGroupPage() {
     <>
       <DemoSection
         title="Toggle group"
+        description="Picks one of a few views. The picked item is a raised surface inside one filled track."
+      >
+        <ToggleGroup defaultValue={["list"]}>
+          <ToggleGroupItem value="list">
+            <ListIcon /> List
+          </ToggleGroupItem>
+          <ToggleGroupItem value="grid">
+            <DashboardIcon /> Grid
+          </ToggleGroupItem>
+        </ToggleGroup>
+        <ToggleGroup size="sm" defaultValue={["day"]}>
+          <ToggleGroupItem value="day">Day</ToggleGroupItem>
+          <ToggleGroupItem value="week">Week</ToggleGroupItem>
+          <ToggleGroupItem value="month">Month</ToggleGroupItem>
+        </ToggleGroup>
+      </DemoSection>
+      <DemoSection
+        title="Outline toggle group"
         description="Several toggles that act together: `multiple` allows more than one pressed at a time."
       >
         <ToggleGroup multiple variant="outline" defaultValue={["bold"]}>

@@ -53,7 +53,7 @@ export function RadioGroupPage() {
               key={item.value}
               value={item.value}
               className={cn(
-                "flex flex-col gap-1 rounded-2xl border bg-background p-4 text-left",
+                "flex flex-col gap-1 rounded-lg border border-transparent bg-input p-4 text-left",
                 "data-checked:border-primary data-checked:bg-primary/5",
               )}
             >

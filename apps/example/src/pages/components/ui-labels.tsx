@@ -30,7 +30,7 @@ function CurrentLabels() {
       <Spinner />
       <span className="text-sm text-muted-foreground">Spinner reads: "{labels.loading}"</span>
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>Open a dialog</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>Open a dialog</DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Close button label</DialogTitle>

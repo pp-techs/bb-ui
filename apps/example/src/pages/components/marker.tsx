@@ -1,4 +1,4 @@
-import { CheckIcon, GitCommitHorizontalIcon } from "lucide-react";
+import { CheckIcon, WorkflowIcon } from "@pp-techs/bb-ui/icons";
 import { Marker, MarkerContent, MarkerIcon } from "@pp-techs/bb-ui/components/marker";
 
 import { DemoSection } from "../../components/demo-section";
@@ -21,7 +21,7 @@ export function MarkerPage() {
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
-          <GitCommitHorizontalIcon />
+          <WorkflowIcon />
         </MarkerIcon>
         <MarkerContent>
           Deployed <a href="#/marker">build 482</a> to production

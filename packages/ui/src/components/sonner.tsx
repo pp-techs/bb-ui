@@ -1,12 +1,6 @@
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import {
-  CircleCheckIcon,
-  InfoIcon,
-  TriangleAlertIcon,
-  OctagonXIcon,
-  Loader2Icon,
-} from "lucide-react";
+import { CheckCircleIcon, InfoIcon, AlertTriangleIcon, XCircleIcon, LoaderIcon } from "../icons";
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme();
@@ -19,23 +13,23 @@ const Toaster = ({ ...props }: ToasterProps) => {
       offset={{ top: "calc(env(safe-area-inset-top) + 24px)" }}
       mobileOffset={{ top: "calc(env(safe-area-inset-top) + 16px)" }}
       icons={{
-        success: <CircleCheckIcon className="size-4" />,
-        info: <InfoIcon className="size-4" />,
-        warning: <TriangleAlertIcon className="size-4" />,
-        error: <OctagonXIcon className="size-4" />,
-        loading: <Loader2Icon className="size-4 animate-spin" />,
+        success: <CheckCircleIcon className="size-4 text-success" />,
+        info: <InfoIcon className="size-4 text-info" />,
+        warning: <AlertTriangleIcon className="size-4 text-warning" />,
+        error: <XCircleIcon className="size-4 text-destructive" />,
+        loading: <LoaderIcon className="size-4 animate-spin text-muted-foreground" />,
       }}
       style={
         {
           "--normal-bg": "var(--popover)",
           "--normal-text": "var(--popover-foreground)",
-          "--normal-border": "var(--border)",
-          "--border-radius": "var(--radius)",
+          "--normal-border": "transparent",
+          "--border-radius": "calc(var(--radius) * 1.5)",
         } as React.CSSProperties
       }
       toastOptions={{
         classNames: {
-          toast: "cn-toast",
+          toast: "cn-toast shadow-md!",
         },
       }}
       {...props}

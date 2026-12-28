@@ -36,7 +36,7 @@ export function ModalsPage() {
     >
       <p className="text-sm text-muted-foreground">Project: {name}</p>
       <div className="flex flex-wrap gap-2">
-        <Button variant="outline" onClick={edit}>
+        <Button variant="secondary" onClick={edit}>
           Rename (sheet)
         </Button>
         <Button variant="destructive" onClick={remove}>

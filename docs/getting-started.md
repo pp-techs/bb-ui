@@ -31,7 +31,7 @@ vp add @pp-techs/bb-ui        # or: pnpm add / npm install / yarn add / bun add
 vp add -D tailwindcss @tailwindcss/vite   # skip what the app already has
 ```
 
-React, React DOM and Tailwind are peer dependencies. Icons come from `lucide-react`, which the kit depends on; install it yourself if the app imports icons too.
+React, React DOM and Tailwind are peer dependencies. Icons come with the kit: `@pp-techs/bb-ui/icons`.
 
 ## 3. Load the theme
 
@@ -43,7 +43,7 @@ In the app's main CSS file, once:
 
 This brings Tailwind, `tw-animate-css`, the design tokens (light and `.dark`), the fonts (Geist, Geist Mono, Source Serif 4) and a rule that makes Tailwind see the classes the components use. The app's own files are found by Tailwind as usual. If the app keeps class names in files outside its source folder, add an `@source` for them.
 
-Optional: `data-density="compact"` or `"large"` on `<html>` makes the whole kit denser or roomier ([theming.md](theming.md#density)).
+Optional: `data-density="dense"`, `"compact"` or `"large"` on `<html>` makes the whole kit denser or roomier ([theming.md](theming.md#density)).
 
 ## 4. Use a component
 

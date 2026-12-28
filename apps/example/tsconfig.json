@@ -10,6 +10,7 @@
     "strict": true,
     "noEmit": true,
     "paths": {
+      "@pp-techs/bb-ui/icons": ["../../packages/ui/src/icons/index.tsx"],
       "@pp-techs/bb-ui/components/*": ["../../packages/ui/src/components/*"],
       "@pp-techs/bb-ui/lib/*": ["../../packages/ui/src/lib/*"],
       "@pp-techs/bb-ui/hooks/*": ["../../packages/ui/src/hooks/*"]

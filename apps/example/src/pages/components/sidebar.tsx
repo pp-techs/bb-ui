@@ -1,4 +1,4 @@
-import { PanelLeftIcon } from "lucide-react";
+import { SidebarIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { Kbd, KbdGroup } from "@pp-techs/bb-ui/components/kbd";
@@ -23,11 +23,11 @@ function SidebarState() {
       </div>
       <div className="flex basis-full flex-wrap items-center gap-3">
         <SidebarTrigger />
-        <Button variant="outline" onClick={toggleSidebar}>
-          <PanelLeftIcon data-icon="inline-start" />
+        <Button variant="secondary" onClick={toggleSidebar}>
+          <SidebarIcon data-icon="inline-start" />
           Toggle
         </Button>
-        <Button variant="outline" onClick={() => setOpen(!open)} disabled={isMobile}>
+        <Button variant="secondary" onClick={() => setOpen(!open)} disabled={isMobile}>
           {open ? "Collapse" : "Expand"}
         </Button>
         <KbdGroup>

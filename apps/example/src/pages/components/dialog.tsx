@@ -20,7 +20,7 @@ export function DialogPage() {
       description="A modal window with a header, a body and a footer; the corner close button is built in."
     >
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>Edit profile</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>Edit profile</DialogTrigger>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>Edit profile</DialogTitle>
@@ -36,7 +36,9 @@ export function DialogPage() {
         </DialogContent>
       </Dialog>
       <Dialog>
-        <DialogTrigger render={<Button variant="outline" />}>Without a close button</DialogTrigger>
+        <DialogTrigger render={<Button variant="secondary" />}>
+          Without a close button
+        </DialogTrigger>
         <DialogContent showCloseButton={false}>
           <DialogHeader>
             <DialogTitle>Read this first</DialogTitle>

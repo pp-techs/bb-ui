@@ -1,5 +1,5 @@
 import { cn } from "cn";
-import { Loader2Icon } from "lucide-react";
+import { LoaderIcon } from "../icons";
 
 import { useUiLabels } from "./ui-labels";
 
@@ -13,7 +13,7 @@ function Spinner({
 }) {
   const labels = useUiLabels();
   return (
-    <Loader2Icon
+    <LoaderIcon
       data-slot="spinner"
       role="status"
       aria-label={label ?? labels.loading}

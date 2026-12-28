@@ -88,14 +88,20 @@ Every PP console app (Cloud Console, PP Base, PP Finance, AI Router) uses the sa
 
 ## Variants you will use most
 
-**Badge** `variant`: `default`, `secondary`, `destructive`, `success`, `warning`, `outline`, `ghost`, `link`. Statuses use `success` (paid, approved, healthy), `warning` (pending, expiring), `destructive` (failed, overdue) and `secondary` (neutral).
+**Badge** `variant`: `default`, `secondary`, `destructive`, `success`, `warning`, `info`, `outline`, `ghost`, `link`. Statuses use `success` (paid, approved, healthy), `warning` (pending, expiring), `destructive` (failed, overdue) and `secondary` (neutral).
 
-**Button** `variant`: `default` (main action), `secondary` (quiet filled), `outline`, `ghost` (toolbar and close buttons), `destructive`, `link`. `size`: `xs`, `sm`, `default`, `lg`, and square `icon-xs`, `icon-sm`, `icon`, `icon-lg` for icon-only buttons.
+**Button** `variant`: `default` (main action), `secondary` (quiet), `ghost` (toolbars, close buttons, filters that open a list), `outline` (only on a coloured surface such as an alert), `destructive`, `link`. `size`: `sm` (28px), `default` (32px), `lg` (40px), and square `icon-xs`, `icon-sm`, `icon`, `icon-lg` for icon-only buttons.
+
+**Alert** `variant`: `default`, `info`, `success`, `warning`, `destructive`. Do not colour a `Card` to warn people.
+
+**ToggleGroup** is one filled track with a raised item; `variant="outline"` gives separate buttons.
+
+**Icons** come from `@pp-techs/bb-ui/icons` (`import { UserPlusIcon } from "@pp-techs/bb-ui/icons"`): 126 icons with one detail in the accent colour. On filled buttons, badges, alerts and in `text-destructive`, `text-success` and similar classes the icon becomes one colour by itself; on a coloured surface of your own add `[--icon-accent:currentColor]`. The Icons page of the example app lists them.
 
 **Composition with `render`.** Base UI components take a `render` prop to change the element they draw, instead of shadcn's `asChild`:
 
 ```tsx
-<DialogTrigger render={<Button variant="outline" />}>Open</DialogTrigger>
+<DialogTrigger render={<Button variant="secondary" />}>Open</DialogTrigger>
 <Button render={<a href="/docs" />}>Docs</Button>
 ```
 

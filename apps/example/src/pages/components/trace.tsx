@@ -1,4 +1,4 @@
-import { CheckIcon, CircleDashedIcon, Loader2Icon, XIcon } from "lucide-react";
+import { CheckIcon, ClockIcon, LoaderIcon, XIcon } from "@pp-techs/bb-ui/icons";
 import {
   Trace,
   TraceDescription,
@@ -26,7 +26,7 @@ export function TracePage() {
         </TraceLine>
         <TraceLine status="running">
           <TraceIcon>
-            <Loader2Icon className="animate-spin" />
+            <LoaderIcon className="animate-spin" />
           </TraceIcon>
           <TraceTitle>Run the test suite</TraceTitle>
         </TraceLine>
@@ -39,7 +39,7 @@ export function TracePage() {
         </TraceLine>
         <TraceLine status="pending">
           <TraceIcon>
-            <CircleDashedIcon />
+            <ClockIcon />
           </TraceIcon>
           <TraceTitle>Open a pull request</TraceTitle>
         </TraceLine>

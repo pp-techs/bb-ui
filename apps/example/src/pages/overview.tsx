@@ -1,4 +1,4 @@
-import { ArrowRightIcon } from "lucide-react";
+import { ArrowRightIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { Field, FieldLabel } from "@pp-techs/bb-ui/components/field";
@@ -26,12 +26,12 @@ export function OverviewPage() {
         description="The same controls at each preset, side by side. Each column sets data-density on itself; the rows button in the header sets it for the whole site."
         className="items-stretch"
       >
-        <div className="grid w-full items-start gap-4 sm:grid-cols-3">
+        <div className="grid w-full items-start gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {densityOptions.map((option) => (
             <div
               key={option.value}
               data-density={option.value}
-              className="flex min-w-0 flex-col gap-3 rounded-xl border p-4"
+              className="flex min-w-0 flex-col gap-3 rounded-xl bg-card p-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium">{option.label}</span>
@@ -47,7 +47,7 @@ export function OverviewPage() {
               </Field>
               <div className="flex gap-2">
                 <Button>Save</Button>
-                <Button variant="outline">Cancel</Button>
+                <Button variant="secondary">Cancel</Button>
               </div>
             </div>
           ))}

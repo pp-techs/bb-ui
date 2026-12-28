@@ -9,7 +9,7 @@ type DemoSectionProps = {
   className?: string;
 };
 
-/** A titled frame around one live demo: heading, one-line description, then the demo itself. */
+/** One live demo on the page itself, so its surfaces look as they do in an app: heading, one-line description, then the demo itself. */
 export function DemoSection({ title, description, children, className }: DemoSectionProps) {
   return (
     <section className="flex min-w-0 flex-col gap-3">
@@ -18,10 +18,7 @@ export function DemoSection({ title, description, children, className }: DemoSec
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
       <div
-        className={cn(
-          "flex min-w-0 flex-wrap items-center gap-3 rounded-2xl border bg-card p-6 text-card-foreground",
-          className,
-        )}
+        className={cn("flex min-w-0 flex-wrap items-center gap-3 border-t pt-6 pb-4", className)}
       >
         {children}
       </div>

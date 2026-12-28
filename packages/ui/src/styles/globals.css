@@ -5,6 +5,7 @@
 @import "@fontsource-variable/geist-mono";
 @import "@fontsource-variable/source-serif-4/opsz.css";
 @import "@fontsource-variable/source-serif-4/opsz-italic.css";
+@import "./tokens.generated.css";
 
 @custom-variant dark (&:is(.dark *));
 /* Class names used by the components: the built files when installed from the registry, the
@@ -30,31 +31,56 @@
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
+  --color-ring-soft: var(--ring-soft);
+  --color-control: var(--control);
+  --color-raised: var(--raised);
+  --color-overlay: var(--overlay);
+  --color-link: var(--link);
   --color-destructive: var(--destructive);
+  --color-destructive-subtle: var(--destructive-subtle);
+  --color-destructive-subtle-hover: var(--destructive-subtle-hover);
   --color-success: var(--success);
+  --color-success-subtle: var(--success-subtle);
   --color-warning: var(--warning);
+  --color-warning-subtle: var(--warning-subtle);
+  --color-info: var(--info);
+  --color-info-subtle: var(--info-subtle);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
   --color-foreground: var(--foreground);
   --color-background: var(--background);
-  --radius-xs: calc(var(--radius) * 0.4);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+  /*
+   * One corner per kind of thing: sm checkbox and kbd, md controls and menu rows, lg floating layers
+   * and alerts, xl cards and dialogs. Nothing is rounder than xl. Something nested in a padded box
+   * takes the outer corner minus the padding (`--radius-inner` inside tabs and toggle groups).
+   */
+  --radius-xs: calc(var(--radius) * 0.25);
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2);
+  --radius-4xl: calc(var(--radius) * 2);
+  /*
+   * sm: the switch knob. md: menus, popovers, toasts. lg: dialogs and the command palette. Floating
+   * layers have no border, so no shadow layer is tighter than 16px: a tight one reads as an outline.
+   */
+  --shadow-sm: 0 1px 2px 0 rgb(15 18 21 / 0.08);
+  --shadow-md: 0 0 16px 0 rgb(15 18 21 / 0.05), 0 8px 32px -4px rgb(15 18 21 / 0.12);
+  --shadow-lg: 0 0 24px 0 rgb(15 18 21 / 0.06), 0 20px 64px -12px rgb(15 18 21 / 0.2);
   /* Fonts and text size come from variables people can change (Settings › General). */
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
@@ -62,12 +88,12 @@
   --container-transcript: var(--transcript-width);
   /* Every spacing utility (h-9, px-3, gap-2, size-4…) is a multiple of this, so density scales them. */
   --spacing: calc(0.25rem * var(--density-spacing, 1));
-  --text-xs: calc(0.75rem * var(--font-scale) * var(--density-text, 1));
-  --text-sm: calc(0.875rem * var(--font-scale) * var(--density-text, 1));
-  --text-base: calc(1rem * var(--font-scale) * var(--density-text, 1));
-  --text-lg: calc(1.125rem * var(--font-scale) * var(--density-text, 1));
-  --text-xl: calc(1.25rem * var(--font-scale) * var(--density-text, 1));
-  --text-2xl: calc(1.5rem * var(--font-scale) * var(--density-text, 1));
+  --text-xs: calc(var(--density-text-xs, 0.75rem) * var(--font-scale) * var(--density-text, 1));
+  --text-sm: calc(var(--density-text-sm, 0.875rem) * var(--font-scale) * var(--density-text, 1));
+  --text-base: calc(var(--density-text-base, 1rem) * var(--font-scale) * var(--density-text, 1));
+  --text-lg: calc(var(--density-text-lg, 1.125rem) * var(--font-scale) * var(--density-text, 1));
+  --text-xl: calc(var(--density-text-xl, 1.25rem) * var(--font-scale) * var(--density-text, 1));
+  --text-2xl: calc(var(--density-text-2xl, 1.5rem) * var(--font-scale) * var(--density-text, 1));
   --text-3xl: calc(1.875rem * var(--font-scale) * var(--density-text, 1));
   --text-4xl: calc(2.25rem * var(--font-scale) * var(--density-text, 1));
   --text-5xl: calc(3rem * var(--font-scale) * var(--density-text, 1));
@@ -90,7 +116,27 @@
 /*
  * Density presets: `data-density` on <html> (or on any element, for one region). They scale the
  * spacing and the text together; `--font-scale` (the person's text size) still applies on top.
+ * `dense` keeps the spacing and makes the text one step smaller (12px instead of 14px), for screens
+ * full of rows such as a file manager.
  */
+[data-density] {
+  --density-text-xs: initial;
+  --density-text-sm: initial;
+  --density-text-base: initial;
+  --density-text-lg: initial;
+  --density-text-xl: initial;
+  --density-text-2xl: initial;
+}
+[data-density="dense"] {
+  --density-spacing: 1;
+  --density-text: 1;
+  --density-text-xs: 0.6875rem;
+  --density-text-sm: 0.75rem;
+  --density-text-base: 0.875rem;
+  --density-text-lg: 1rem;
+  --density-text-xl: 1.125rem;
+  --density-text-2xl: 1.25rem;
+}
 [data-density="compact"] {
   --density-spacing: 0.875;
   --density-text: 0.9375;
@@ -106,92 +152,123 @@
 
 :root {
   /*
-   * The default theme: the layout of Claude's palette (tweakcn's "Claude") with this app's blue.
-   * The lightness of every grey is Claude's, but their warm cream is turned to a barely cool grey
-   * (hue 247, chroma at most 0.007), so the blue is the one colour that stands out. Primary, ring
-   * and charts 1 and 5 are the primary #2980b9 or a shade of it. Two departures, because this app
-   * fills with them where Claude outlines: light `--input` is the border colour (fields use it as a
-   * fill), and dark `--secondary` is a lifted grey instead of Claude's near-white (chat bubbles and
-   * close buttons). Light `--muted-foreground` is a shade darker than the preset's, as on claude.ai
-   * itself, so small grey text keeps 4.5:1 contrast.
-   * The corner rounding is Claude's 0.5rem, scaled the way every tweakcn preset is (theme-presets.ts).
+   * The default theme. Its source is the Figma file "BB UI": a variable there has the same name and
+   * value here (docs/design/design-map.md). Change it in Figma first.
    */
-  --background: oklch(0.9818 0.0019 247);
-  --foreground: oklch(0.3438 0.007 247);
-  --card: oklch(0.9818 0.0019 247);
-  --card-foreground: oklch(0.1908 0.0007 247);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2671 0.0069 247);
-  --primary: oklch(0.5759 0.119 242.28);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.9245 0.0048 247);
-  --secondary-foreground: oklch(0.4334 0.0062 247);
-  --muted: oklch(0.9341 0.0054 247);
-  --muted-foreground: oklch(0.54 0.0026 247);
-  --accent: oklch(0.9245 0.0048 247);
-  --accent-foreground: oklch(0.2671 0.0069 247);
-  --destructive: oklch(0.577 0.245 27.325);
-  /* Statuses (approved, paid, healthy / pending, expiring, late). Text-safe on the background. */
-  --success: oklch(0.49 0.12 152);
-  --warning: oklch(0.52 0.12 62);
-  --border: oklch(0.8847 0.0024 247);
-  --input: oklch(0.8847 0.0024 247);
-  --ring: oklch(0.5759 0.119 242.28);
-  --chart-1: oklch(0.5171 0.1104 242.28);
-  --chart-2: oklch(0.6898 0.1581 290.41);
-  --chart-3: oklch(0.8816 0.007 247);
-  --chart-4: oklch(0.8822 0.0403 298.18);
-  --chart-5: oklch(0.5195 0.1166 242.28);
-  --radius: 0.3125rem;
-  --sidebar: oklch(0.9663 0.0028 247);
-  --sidebar-foreground: oklch(0.359 0.0018 247);
-  --sidebar-primary: oklch(0.5759 0.119 242.28);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.9245 0.0048 247);
-  --sidebar-accent-foreground: oklch(0.325 0 0);
-  --sidebar-border: oklch(0.9401 0 0);
-  --sidebar-ring: oklch(0.5759 0.119 242.28);
+  /* Surfaces. Layers differ by fill, not by a line around them: background, card, input, secondary.
+     `raised` is the picked item of tabs and toggle groups. */
+  --background: var(--gray-0);
+  --foreground: var(--gray-900);
+  --card: var(--gray-100);
+  --card-foreground: var(--gray-900);
+  --popover: var(--gray-0);
+  --popover-foreground: var(--gray-900);
+  --muted: var(--gray-200);
+  --muted-foreground: var(--gray-600);
+  --accent: var(--gray-200);
+  --accent-foreground: var(--gray-900);
+  --raised: var(--background);
+  --overlay: var(--gray-950);
+  /* Actions. The hover, link and icon accent colours follow `--primary` and `--ring`, so a product
+     that changes its brand colour changes only those two (and `--primary-foreground`). */
+  --primary: var(--blue-600);
+  --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
+  --primary-foreground: var(--gray-0);
+  --secondary: var(--gray-250);
+  --secondary-hover: color-mix(in oklab, var(--secondary), black 3%);
+  --secondary-foreground: var(--gray-900);
+  --link: var(--primary-hover);
+  --icon-accent: var(--primary);
+  /* Statuses. The colour is for text and icons, `-subtle` is the fill behind it. */
+  --destructive: var(--red-700);
+  --destructive-subtle: var(--red-100);
+  --destructive-subtle-hover: var(--red-200);
+  --success: var(--green-700);
+  --success-subtle: var(--green-100);
+  --warning: var(--amber-700);
+  --warning-subtle: var(--amber-100);
+  --info: var(--blue-700);
+  --info-subtle: var(--blue-100);
+  /* Lines. `input` is the fill of a field; `control` is the edge of an empty checkbox or radio and the
+     track of a switch that is off (3:1). `ring-soft` is the halo around the thin focus border. */
+  --border: var(--gray-200);
+  --input: var(--gray-200);
+  --control: var(--gray-500);
+  --ring: var(--blue-500);
+  --ring-soft: color-mix(in srgb, var(--ring) 25%, transparent);
+  /* Charts. */
+  --chart-1: var(--blue-600);
+  --chart-2: var(--violet-500);
+  --chart-3: var(--green-500);
+  --chart-4: var(--amber-500);
+  --chart-5: var(--red-500);
+  /* Sidebar. */
+  --sidebar: var(--gray-100);
+  --sidebar-foreground: var(--gray-700);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--gray-250);
+  --sidebar-accent-foreground: var(--gray-900);
+  --sidebar-border: var(--gray-200);
+  --sidebar-ring: var(--ring);
+  /* Corners: md is the base, the others are multiples of it. */
+  --radius: 0.5rem;
+  --radius-inner: calc(var(--radius) * 0.75);
 }
 
 .dark {
-  --background: oklch(0.2679 0.0013 247);
-  --foreground: oklch(0.8074 0.005 247);
-  --card: oklch(0.2679 0.0013 247);
-  --card-foreground: oklch(0.9818 0.0019 247);
-  --popover: oklch(0.3085 0.0012 247);
-  --popover-foreground: oklch(0.9211 0.0014 247);
-  --primary: oklch(0.5759 0.119 242.28);
-  --primary-foreground: oklch(0.985 0 0);
-  --secondary: oklch(0.34 0.0021 247);
-  --secondary-foreground: oklch(0.9211 0.0014 247);
-  --muted: oklch(0.2213 0.0013 247);
-  --muted-foreground: oklch(0.7713 0.0059 247);
-  --accent: oklch(0.213 0.0027 247);
-  --accent-foreground: oklch(0.9663 0.0028 247);
-  --destructive: oklch(0.704 0.191 22.216);
-  --success: oklch(0.76 0.14 155);
-  --warning: oklch(0.81 0.13 80);
-  --border: oklch(0.3618 0.0035 247);
-  --input: oklch(0.4336 0.004 247);
-  --ring: oklch(0.5759 0.119 242.28);
-  --chart-1: oklch(0.5171 0.1104 242.28);
-  --chart-2: oklch(0.6898 0.1581 290.41);
-  --chart-3: oklch(0.213 0.0027 247);
-  --chart-4: oklch(0.3074 0.0516 289.32);
-  --chart-5: oklch(0.5195 0.1166 242.28);
-  --sidebar: oklch(0.2357 0.0008 247);
-  --sidebar-foreground: oklch(0.8074 0.005 247);
-  --sidebar-primary: oklch(0.325 0 0);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.168 0.0007 247);
-  --sidebar-accent-foreground: oklch(0.8074 0.005 247);
-  --sidebar-border: oklch(0.3618 0.0035 247);
-  --sidebar-ring: oklch(0.5759 0.119 242.28);
+  --background: var(--gray-900);
+  --foreground: var(--gray-100);
+  --card: var(--gray-850);
+  --card-foreground: var(--gray-100);
+  --popover: var(--gray-825);
+  --popover-foreground: var(--gray-100);
+  --muted: var(--gray-800);
+  --muted-foreground: var(--gray-400);
+  --accent: var(--gray-750);
+  --accent-foreground: var(--gray-100);
+  --raised: var(--secondary);
+  --overlay: var(--gray-950);
+  --primary: var(--blue-600);
+  --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
+  --primary-foreground: var(--gray-0);
+  --secondary: var(--gray-700);
+  --secondary-hover: color-mix(in oklab, var(--secondary), white 6%);
+  --secondary-foreground: var(--gray-100);
+  --link: color-mix(in oklch, var(--ring), white 35%);
+  --icon-accent: var(--ring);
+  --destructive: var(--red-300);
+  --destructive-subtle: var(--red-950);
+  --destructive-subtle-hover: var(--red-900);
+  --success: var(--green-300);
+  --success-subtle: var(--green-950);
+  --warning: var(--amber-300);
+  --warning-subtle: var(--amber-950);
+  --info: var(--blue-300);
+  --info-subtle: var(--blue-950);
+  --border: var(--gray-750);
+  --input: var(--gray-750);
+  --control: var(--gray-500);
+  --ring: var(--blue-400);
+  --ring-soft: color-mix(in srgb, var(--ring) 25%, transparent);
+  --chart-1: var(--blue-500);
+  --chart-2: var(--violet-400);
+  --chart-3: var(--green-400);
+  --chart-4: var(--amber-400);
+  --chart-5: var(--red-400);
+  --sidebar: var(--gray-950);
+  --sidebar-foreground: var(--gray-300);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: var(--primary-foreground);
+  --sidebar-accent: var(--gray-800);
+  --sidebar-accent-foreground: var(--gray-100);
+  --sidebar-border: var(--gray-800);
+  --sidebar-ring: var(--ring);
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border outline-ring;
   }
   /* Thin, theme-aware scrollbars everywhere. Utilities (`no-scrollbar`, `scrollbar-*`) still override. */
   * {
@@ -200,5 +277,19 @@
   }
   body {
     @apply bg-background text-foreground;
+  }
+  /* PP icons have one detail in the accent colour. In coloured text the whole icon is one colour. */
+  :where(
+    .text-current,
+    .text-primary,
+    .text-primary-foreground,
+    .text-background,
+    .text-destructive,
+    .text-success,
+    .text-warning,
+    .text-info,
+    .text-link
+  ) {
+    --icon-accent: currentColor;
   }
 }

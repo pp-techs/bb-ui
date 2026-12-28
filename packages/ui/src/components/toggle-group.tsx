@@ -6,6 +6,13 @@ import { cn } from "cn";
 
 import { toggleVariants } from "./toggle";
 
+/** Item sizes inside the track: the group is as high as a button of the same size. */
+const segmentSizes = {
+  default: "h-7 min-w-7",
+  sm: "h-6 min-w-6 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+  lg: "h-9 min-w-9",
+};
+
 const ToggleGroupContext = React.createContext<
   VariantProps<typeof toggleVariants> & {
     spacing?: number;
@@ -14,7 +21,7 @@ const ToggleGroupContext = React.createContext<
 >({
   size: "default",
   variant: "default",
-  spacing: 2,
+  spacing: 0,
   orientation: "horizontal",
 });
 
@@ -22,7 +29,7 @@ function ToggleGroup({
   className,
   variant,
   size,
-  spacing = 2,
+  spacing = variant === "outline" ? 2 : 0,
   orientation = "horizontal",
   children,
   ...props
@@ -34,13 +41,13 @@ function ToggleGroup({
   return (
     <ToggleGroupPrimitive
       data-slot="toggle-group"
-      data-variant={variant}
-      data-size={size}
+      data-variant={variant ?? "default"}
+      data-size={size ?? "default"}
       data-spacing={spacing}
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[spacing=0]:data-[variant=outline]:rounded-2xl data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[variant=default]:rounded-md data-[variant=default]:bg-muted data-[variant=default]:p-0.5 data-[spacing=0]:data-[variant=outline]:rounded-md data-vertical:flex-col data-vertical:items-stretch",
         className,
       )}
       {...props}
@@ -60,19 +67,28 @@ function ToggleGroupItem({
   ...props
 }: TogglePrimitive.Props & VariantProps<typeof toggleVariants>) {
   const context = React.use(ToggleGroupContext);
+  const outline = (context.variant || variant) === "outline";
+  const itemSize = context.size || size || "default";
 
   return (
     <TogglePrimitive
       data-slot="toggle-group-item"
       data-variant={context.variant || variant}
-      data-size={context.size || size}
+      data-size={itemSize}
       data-spacing={context.spacing}
       className={cn(
-        "shrink-0 group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:shadow-none focus:z-10 focus-visible:z-10 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:first:rounded-l-2xl group-data-vertical/toggle-group:data-[spacing=0]:first:rounded-t-2xl group-data-horizontal/toggle-group:data-[spacing=0]:last:rounded-r-2xl group-data-vertical/toggle-group:data-[spacing=0]:last:rounded-b-2xl data-[state=on]:bg-muted group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        "shrink-0 focus:z-10 focus-visible:z-10",
         toggleVariants({
           variant: context.variant || variant,
-          size: context.size || size,
+          size: itemSize,
         }),
+        outline &&
+          "group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:rounded-l-md group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:rounded-t-md group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:last:rounded-r-md group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:last:rounded-b-md group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
+        // The segmented look: one filled track, the picked item is a raised surface inside it.
+        !outline && [
+          "rounded-(--radius-inner) px-2 text-muted-foreground aria-pressed:bg-raised aria-pressed:text-foreground",
+          segmentSizes[itemSize],
+        ],
         className,
       )}
       {...props}
