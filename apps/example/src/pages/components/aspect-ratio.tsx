@@ -17,7 +17,7 @@ export function AspectRatioPage() {
         <AspectRatio
           key={item.label}
           ratio={item.ratio}
-          className={`${item.width} flex items-center justify-center rounded-2xl bg-muted text-sm text-muted-foreground`}
+          className={`${item.width} flex items-center justify-center rounded-lg bg-muted text-sm text-muted-foreground`}
         >
           {item.label}
         </AspectRatio>

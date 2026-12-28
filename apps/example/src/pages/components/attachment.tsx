@@ -1,4 +1,10 @@
-import { AlertCircleIcon, DownloadIcon, FileTextIcon, ImageIcon, XIcon } from "lucide-react";
+import {
+  AlertCircleIcon,
+  DownloadIcon,
+  FileTextIcon,
+  ImageIcon,
+  XIcon,
+} from "@pp-techs/bb-ui/icons";
 import {
   Attachment,
   AttachmentAction,

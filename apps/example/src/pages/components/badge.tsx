@@ -1,4 +1,4 @@
-import { CheckIcon } from "lucide-react";
+import { CheckIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 
 import { DemoSection } from "../../components/demo-section";
@@ -8,13 +8,14 @@ export function BadgePage() {
     <>
       <DemoSection
         title="Badge"
-        description="A small label for a status or a count, in eight variants. `success` and `warning` are for statuses: paid, approved / pending, expiring."
+        description="A small label for a status or a count, in nine variants. `success`, `warning`, `destructive` and `info` are for statuses: paid, expiring, failed, in progress."
       >
         <Badge>Default</Badge>
         <Badge variant="secondary">Secondary</Badge>
         <Badge variant="destructive">Destructive</Badge>
         <Badge variant="success">Success</Badge>
         <Badge variant="warning">Warning</Badge>
+        <Badge variant="info">Info</Badge>
         <Badge variant="outline">Outline</Badge>
         <Badge variant="ghost">Ghost</Badge>
         <Badge variant="link">Link</Badge>

@@ -1,11 +1,11 @@
-import { ArrowRightIcon, MailIcon, PlusIcon } from "lucide-react";
+import { ArrowRightIcon, MailIcon, PlusIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { Spinner } from "@pp-techs/bb-ui/components/spinner";
 
 import { DemoSection } from "../../components/demo-section";
 
 const variants = ["default", "secondary", "outline", "ghost", "destructive", "link"] as const;
-const sizes = ["xs", "sm", "default", "lg"] as const;
+const sizes = ["sm", "default", "lg"] as const;
 const iconSizes = ["icon-xs", "icon-sm", "icon", "icon-lg"] as const;
 
 export function ButtonPage() {
@@ -25,7 +25,10 @@ export function ButtonPage() {
           ))}
         </div>
       </DemoSection>
-      <DemoSection title="Button sizes" description="Four text sizes and four square icon sizes.">
+      <DemoSection
+        title="Button sizes"
+        description="Three text sizes (28, 32 and 40px) and four square icon sizes."
+      >
         {sizes.map((size) => (
           <Button key={size} size={size}>
             {size}
@@ -33,7 +36,7 @@ export function ButtonPage() {
         ))}
         <div className="flex basis-full flex-wrap items-center gap-3">
           {iconSizes.map((size) => (
-            <Button key={size} size={size} variant="outline" aria-label={size}>
+            <Button key={size} size={size} variant="secondary" aria-label={size}>
               <PlusIcon />
             </Button>
           ))}
@@ -47,7 +50,7 @@ export function ButtonPage() {
           <MailIcon data-icon="inline-start" />
           Send email
         </Button>
-        <Button variant="outline">
+        <Button variant="secondary">
           Continue
           <ArrowRightIcon data-icon="inline-end" />
         </Button>
@@ -55,7 +58,7 @@ export function ButtonPage() {
           <Spinner data-icon="inline-start" />
           Saving
         </Button>
-        <Button variant="outline" aria-invalid>
+        <Button variant="secondary" aria-invalid>
           Invalid
         </Button>
       </DemoSection>

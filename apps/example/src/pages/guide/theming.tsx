@@ -8,7 +8,8 @@ const tokens: [string, string][] = [
   ["muted, muted-foreground", "Subtle surfaces and secondary text."],
   ["accent", "Hover and selected rows in menus and lists."],
   ["destructive", "Dangerous actions and errors."],
-  ["border, input, ring", "Hairlines, field outlines, focus ring."],
+  ["border, input, ring", "Hairlines, the fill of a field, the focus border."],
+  ["success, warning, info", "Statuses as text and icons; *-subtle is the fill behind them."],
   ["chart-1 … chart-5", "Data colours."],
   ["sidebar, sidebar-*", "The sidebar's own surface, text, accent, border and ring."],
 ];
@@ -17,13 +18,13 @@ export function ThemingPage() {
   return (
     <GuidePage
       title="Theming and rules"
-      lead="All colour, shape and type decisions are CSS variables in globals.css. Components read them through Tailwind (bg-background, text-muted-foreground, rounded-xl), so changing a variable restyles every component."
+      lead="All colour, shape and type decisions are CSS variables in globals.css. Components read them through Tailwind (bg-background, text-muted-foreground, rounded-md), so changing a variable restyles every component."
     >
       <section className="flex flex-col gap-3">
         <h3 className="font-heading text-base font-medium">Tokens</h3>
         <P>
           One theme ships, with a light and a <C>.dark</C> variant: a barely cool grey with a blue
-          primary. Colours are <C>oklch(...)</C>; keep that colour space when you change one.
+          primary. The Figma file "BB UI" is its source, with the same names.
         </P>
         <GuideTable
           head={["Token", "Used for"]}
@@ -59,7 +60,7 @@ export function ThemingPage() {
   --primary: oklch(0.55 0.2 150);
   --primary-foreground: oklch(0.985 0 0);
   --ring: oklch(0.55 0.2 150);
-  --radius: 0.5rem;
+  --radius: 0.75rem;
 }
 
 .dark {
@@ -71,7 +72,10 @@ export function ThemingPage() {
         <GuideTable
           head={["Variable", "Controls"]}
           rows={[
-            [<C key="r">--radius</C>, "Base corner size. 0 is square, 0.75rem is very round."],
+            [
+              <C key="r">--radius</C>,
+              "The corner of a button (0.5rem). The others are multiples of it; 0 is square.",
+            ],
             [<C key="f">--app-font-sans</C>, "The interface font (Geist Variable)."],
             [<C key="m">--app-font-mono</C>, "Code (Geist Mono Variable)."],
             [
@@ -84,7 +88,7 @@ export function ThemingPage() {
         />
         <ul className="flex list-disc flex-col gap-2 pl-5 text-sm leading-relaxed text-muted-foreground">
           <li>
-            Change <C>primary</C>, <C>ring</C> and <C>sidebar-primary</C> together.
+            Change <C>primary</C> and <C>ring</C> together; hover, link and accent follow.
           </li>
           <li>Keep text on a surface at 4.5:1 contrast, in both modes.</li>
           <li>
@@ -96,15 +100,16 @@ export function ThemingPage() {
       <section className="flex flex-col gap-3">
         <h3 className="font-heading text-base font-medium">Density</h3>
         <P>
-          Three presets, picked with <C>data-density</C> on <C>{"<html>"}</C> (try the rows button
-          in the header, or compare all three on the Overview page). They scale every spacing
-          utility (<C>h-9</C>, <C>px-3</C>, <C>gap-2</C>, <C>size-4</C>) and every text size, so the
-          whole kit gets denser or roomier at once. The person's text size (<C>--font-scale</C>)
-          still applies on top.
+          Four presets, picked with <C>data-density</C> on <C>{"<html>"}</C> (try the rows button in
+          the header, or compare them on the Overview page). They scale every spacing utility (
+          <C>h-9</C>, <C>px-3</C>, <C>gap-2</C>, <C>size-4</C>) and every text size, so the whole
+          kit gets denser or roomier at once. The person's text size (<C>--font-scale</C>) still
+          applies on top.
         </P>
         <GuideTable
           head={["data-density", "Spacing", "Text", "A default button"]}
           rows={[
+            [<C key="n">dense</C>, "1×", "12px instead of 14px", "32px high, 12px text"],
             [<C key="c">compact</C>, "0.875×", "0.9375×", "28px high, 13px text"],
             [<C key="d">default (or none)</C>, "1×", "1×", "32px high, 14px text"],
             [<C key="l">large</C>, "1.125×", "1.0625×", "36px high, 15px text"],
@@ -113,7 +118,7 @@ export function ThemingPage() {
         <Snippet
           title="Pick a preset"
           language="ts"
-          code={`document.documentElement.dataset.density = "compact"; // "default" | "large"`}
+          code={`document.documentElement.dataset.density = "compact"; // "dense" | "default" | "large"`}
         />
         <P>
           Set it on any element to change only that region, for example a dense table. Menus,

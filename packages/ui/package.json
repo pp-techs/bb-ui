@@ -18,6 +18,10 @@
   ],
   "exports": {
     "./globals.css": "./src/styles/globals.css",
+    "./icons": {
+      "types": "./dist/icons/index.d.mts",
+      "default": "./dist/icons/index.mjs"
+    },
     "./components/*": {
       "types": "./dist/components/*.d.mts",
       "default": "./dist/components/*.mjs"
@@ -48,7 +52,6 @@
     "cn": "catalog:",
     "embla-carousel-react": "catalog:",
     "input-otp": "catalog:",
-    "lucide-react": "catalog:",
     "next-themes": "catalog:",
     "react-day-picker": "catalog:",
     "react-resizable-panels": "catalog:",

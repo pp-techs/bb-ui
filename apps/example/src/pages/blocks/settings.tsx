@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { AtSignIcon } from "lucide-react";
+import { MailIcon } from "@pp-techs/bb-ui/icons";
 import { toast } from "sonner";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
@@ -105,7 +105,7 @@ export function SettingsPage() {
                 <FieldLabel htmlFor="settings-email">Email</FieldLabel>
                 <InputGroup>
                   <InputGroupAddon>
-                    <AtSignIcon />
+                    <MailIcon />
                   </InputGroupAddon>
                   <InputGroupInput
                     id="settings-email"
@@ -251,7 +251,7 @@ export function SettingsPage() {
           <Button type="submit">Save changes</Button>
           <Button
             type="button"
-            variant="outline"
+            variant="secondary"
             onClick={() => {
               setValues(initial);
               setErrors({});

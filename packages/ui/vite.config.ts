@@ -4,7 +4,7 @@ import { defineConfig } from "vite-plus";
 // because the message scroller needs this repo's patched copy of it.
 export default defineConfig({
   pack: {
-    entry: ["src/components/*.tsx", "src/lib/*.ts", "src/hooks/*.ts"],
+    entry: ["src/components/*.tsx", "src/icons/index.tsx", "src/lib/*.ts", "src/hooks/*.ts"],
     format: "esm",
     dts: true,
     clean: true,

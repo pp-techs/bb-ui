@@ -1,4 +1,4 @@
-import { InboxIcon, PlusIcon } from "lucide-react";
+import { InboxIcon, PlusIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Empty,

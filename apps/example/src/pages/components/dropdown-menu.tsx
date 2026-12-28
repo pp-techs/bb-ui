@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCardIcon, LogOutIcon, SettingsIcon, UserIcon } from "lucide-react";
+import { CreditCardIcon, LogOutIcon, SettingsIcon, UserIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   DropdownMenu,
@@ -30,7 +30,7 @@ export function DropdownMenuPage() {
       description="A menu of actions with groups, shortcuts, a submenu, checkbox items and radio items."
     >
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>Open menu</DropdownMenuTrigger>
+        <DropdownMenuTrigger render={<Button variant="secondary" />}>Open menu</DropdownMenuTrigger>
         <DropdownMenuContent className="w-56">
           <DropdownMenuGroup>
             <DropdownMenuLabel>My account</DropdownMenuLabel>
@@ -65,7 +65,7 @@ export function DropdownMenuPage() {
       </DropdownMenu>
 
       <DropdownMenu>
-        <DropdownMenuTrigger render={<Button variant="outline" />}>
+        <DropdownMenuTrigger render={<Button variant="secondary" />}>
           Checkbox and radio
         </DropdownMenuTrigger>
         <DropdownMenuContent className="w-56">

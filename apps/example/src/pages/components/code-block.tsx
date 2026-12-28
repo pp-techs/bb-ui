@@ -1,4 +1,4 @@
-import { FileCodeIcon } from "lucide-react";
+import { FileCodeIcon } from "@pp-techs/bb-ui/icons";
 import {
   CodeBlock,
   CodeBlockActions,

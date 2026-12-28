@@ -1,4 +1,4 @@
-import { BellIcon, ChevronRightIcon, ShieldCheckIcon } from "lucide-react";
+import { BellIcon, ChevronRightIcon, ShieldCheckIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
@@ -31,7 +31,7 @@ export function ItemPage() {
             <ItemDescription>No border, no background.</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button size="sm" variant="outline">
+            <Button size="sm" variant="secondary">
               Review
             </Button>
           </ItemActions>

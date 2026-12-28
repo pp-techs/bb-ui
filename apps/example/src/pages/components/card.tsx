@@ -1,4 +1,4 @@
-import { MoreHorizontalIcon } from "lucide-react";
+import { MoreHorizontalIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Card,
@@ -35,7 +35,7 @@ export function CardPage() {
           </CardContent>
           <CardFooter className="gap-2">
             <Button>Open</Button>
-            <Button variant="outline">Share</Button>
+            <Button variant="secondary">Share</Button>
           </CardFooter>
         </Card>
       </DemoSection>
@@ -50,7 +50,7 @@ export function CardPage() {
             <CardDescription>6.2 GB of 10 GB used.</CardDescription>
           </CardHeader>
           <CardFooter>
-            <Button size="sm" variant="outline">
+            <Button size="sm" variant="secondary">
               Upgrade
             </Button>
           </CardFooter>

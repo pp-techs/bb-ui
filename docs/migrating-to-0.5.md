@@ -1,0 +1,60 @@
+# Moving an app to 0.5
+
+0.5 takes its look from the Figma file "BB UI". Most of it arrives by itself. Four things need a look in each app.
+
+## 1. Corner classes mean something else
+
+The names now equal the ones in Figma. If the app writes `rounded-*` itself, replace the class, all in one pass (`rounded-xl` appears on both sides):
+
+| Before 0.5                              | Now                 | For                                       |
+| --------------------------------------- | ------------------- | ----------------------------------------- |
+| `rounded-md` (4px), `rounded-lg` (5px)  | `rounded-sm` (4px)  | Checkbox, kbd, something inside a control |
+| `rounded-xl` (7px), `rounded-2xl` (9px) | `rounded-md` (8px)  | Buttons, fields, menu rows                |
+| `rounded-3xl` (11px)                    | `rounded-lg` (12px) | Menus, popovers, alerts, panels           |
+| `rounded-4xl` (13px)                    | `rounded-xl` (16px) | Cards, dialogs                            |
+
+Nothing is rounder than 16px now: `2xl`, `3xl` and `4xl` are the same as `xl`. An app that sets `--radius` sets the corner of a button (it was 0.3125rem, now 0.5rem).
+
+## 2. The extra-small button is gone
+
+`<Button size="xs">` is a type error: use `size="sm"` (28px). `size="lg"` is 40px, was 36px. `icon-xs` (24px) stays, for dense toolbars. `InputGroupButton` keeps its own `xs`.
+
+## 3. Quiet buttons are filled
+
+- Cancel and other quiet actions: `secondary`. `DialogFooter` and `AlertDialogCancel` do this by themselves.
+- A filter or a button that opens a list: `ghost` with a chevron.
+- `outline`: only on a coloured surface such as an `Alert`.
+- `ToggleGroup` without a `variant` is now one filled track with a raised item. Pass `variant="outline"` to keep separate buttons.
+
+Cards, menus, dialogs and toasts have no border. Take away borders the app adds to match them. A `Card` is a shade darker than the page, so a box inside a card needs `bg-input` or `bg-background`, not `bg-card`.
+
+An app that adds its own padding inside `AppShellSidebar` can take it away: the header, groups and footer no longer add 8px on top of the sidebar's own.
+
+## 4. Icons
+
+The kit no longer installs `lucide-react`. An app that imports it must list it in its own `package.json`. Replace what has a PP icon with `@pp-techs/bb-ui/icons`; the names are the Figma ones:
+
+| lucide-react                             | `@pp-techs/bb-ui/icons` |
+| ---------------------------------------- | ----------------------- |
+| `Trash2Icon`                             | `TrashIcon`             |
+| `Loader2Icon`, `LoaderCircleIcon`        | `LoaderIcon`            |
+| `CircleCheckIcon`, `CheckCircle2Icon`    | `CheckCircleIcon`       |
+| `CircleAlertIcon`                        | `AlertCircleIcon`       |
+| `TriangleAlertIcon`                      | `AlertTriangleIcon`     |
+| `CircleXIcon`, `OctagonXIcon`            | `XCircleIcon`           |
+| `RefreshCwIcon`                          | `RefreshIcon`           |
+| `EllipsisIcon`                           | `MoreHorizontalIcon`    |
+| `PanelLeftIcon`                          | `SidebarIcon`           |
+| `LayoutDashboardIcon`, `LayoutGridIcon`  | `DashboardIcon`         |
+| `Building2Icon`                          | `BuildingIcon`          |
+| `KeyRoundIcon`                           | `KeyIcon`               |
+| `MessageSquareIcon`                      | `MessageIcon`           |
+| `SlidersHorizontalIcon`, `Settings2Icon` | `SlidersIcon`           |
+| `CircleHelpIcon`                         | `HelpIcon`              |
+| `ArrowUpDownIcon`                        | `SortIcon`              |
+
+## What an app can delete
+
+- Cards coloured red or yellow to act as a warning: use `<Alert variant="warning">` (also `info`, `success`, `destructive`).
+- CSS that shrinks the kit's text to 12px: set `data-density="dense"` on `<html>`.
+- Overrides of `--sidebar-primary` and `--sidebar-ring`: they follow `--primary` and `--ring`, and so do the hover, link and icon accent colours. A brand sets `--primary`, `--primary-foreground` and `--ring`.

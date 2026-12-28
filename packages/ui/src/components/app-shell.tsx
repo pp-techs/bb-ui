@@ -59,14 +59,11 @@ function AppShellHeader({ className, children, ...props }: React.ComponentProps<
   return (
     <header
       data-slot="app-shell-header"
-      className={cn("flex h-12 shrink-0 items-center gap-2 border-b px-4", className)}
+      className={cn("flex h-12 shrink-0 items-center gap-2 px-4", className)}
       {...props}
     >
-      <SidebarTrigger className="-ml-1" />
-      <Separator
-        orientation="vertical"
-        className="mr-1 data-vertical:h-4 data-vertical:self-center"
-      />
+      <SidebarTrigger />
+      <Separator orientation="vertical" className="data-vertical:h-4 data-vertical:self-center" />
       {children}
     </header>
   );
@@ -77,7 +74,7 @@ function AppShellHeaderActions({ className, ...props }: React.ComponentProps<"di
   return (
     <div
       data-slot="app-shell-header-actions"
-      className={cn("ml-auto flex shrink-0 items-center gap-2", className)}
+      className={cn("ml-auto flex shrink-0 items-center gap-1", className)}
       {...props}
     />
   );

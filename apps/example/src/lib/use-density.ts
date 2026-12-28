@@ -1,8 +1,9 @@
 import { useSyncExternalStore } from "react";
 
-export type Density = "compact" | "default" | "large";
+export type Density = "dense" | "compact" | "default" | "large";
 
 export const densityOptions: { value: Density; label: string; description: string }[] = [
+  { value: "dense", label: "Dense", description: "Same spacing, 12px text for long lists." },
   { value: "compact", label: "Compact", description: "Fit more on one screen." },
   { value: "default", label: "Default", description: "The kit's standard spacing." },
   { value: "large", label: "Large", description: "More room and bigger text." },
@@ -11,14 +12,17 @@ export const densityOptions: { value: Density; label: string; description: strin
 const STORAGE_KEY = "bb-ui-example-density";
 const listeners = new Set<() => void>();
 
+const isDensity = (value: unknown): value is Density =>
+  densityOptions.some((option) => option.value === value);
+
 function readSaved(): Density {
   const saved = localStorage.getItem(STORAGE_KEY);
-  return saved === "compact" || saved === "large" ? saved : "default";
+  return isDensity(saved) ? saved : "default";
 }
 
 function current(): Density {
   const value = document.documentElement.dataset.density;
-  return value === "compact" || value === "large" ? value : "default";
+  return isDensity(value) ? value : "default";
 }
 
 /** Puts the saved density on <html> before the first render, so the page does not jump. */

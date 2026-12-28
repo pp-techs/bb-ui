@@ -1,4 +1,4 @@
-import { Rows2Icon, Rows3Icon, Rows4Icon } from "lucide-react";
+import { ListIcon, MenuIcon, SquareIcon, TypeIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   DropdownMenu,
@@ -12,9 +12,9 @@ import {
 
 import { densityOptions, useDensity, type Density } from "../lib/use-density";
 
-const icons = { compact: Rows4Icon, default: Rows3Icon, large: Rows2Icon };
+const icons = { dense: TypeIcon, compact: MenuIcon, default: ListIcon, large: SquareIcon };
 
-/** Compact, default or large for the whole site: `data-density` on <html>, saved in localStorage. */
+/** Dense, compact, default or large for the whole site: `data-density` on <html>, saved in localStorage. */
 export function DensityToggle() {
   const [density, setDensity] = useDensity();
   const Icon = icons[density];

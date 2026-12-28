@@ -6,8 +6,8 @@ import {
   ImageIcon,
   PaperclipIcon,
   SendIcon,
-  ThumbsUpIcon,
-} from "lucide-react";
+  StarIcon,
+} from "@pp-techs/bb-ui/icons";
 import {
   Attachment,
   AttachmentAction,
@@ -137,7 +137,7 @@ export function ChatPage() {
                           <BubbleContent>{message.text}</BubbleContent>
                           {message.liked && (
                             <BubbleReactions align="start">
-                              <ThumbsUpIcon className="size-3" />
+                              <StarIcon className="size-3" />
                             </BubbleReactions>
                           )}
                         </Bubble>

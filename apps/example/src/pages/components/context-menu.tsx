@@ -28,7 +28,7 @@ export function ContextMenuPage() {
       description="A menu that opens on right click (or a long press on touch screens)."
     >
       <ContextMenu>
-        <ContextMenuTrigger className="flex h-40 w-72 items-center justify-center rounded-2xl border border-dashed text-sm text-muted-foreground">
+        <ContextMenuTrigger className="flex h-40 w-72 items-center justify-center rounded-lg border border-dashed border-control text-sm text-muted-foreground">
           Right click here
         </ContextMenuTrigger>
         <ContextMenuContent className="w-56">

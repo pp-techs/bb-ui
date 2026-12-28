@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckIcon, CopyIcon, SearchIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, SearchIcon } from "@pp-techs/bb-ui/icons";
 import { Kbd } from "@pp-techs/bb-ui/components/kbd";
 import {
   InputGroup,

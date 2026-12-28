@@ -16,10 +16,12 @@ Needs Node 24 and the Vite+ CLI (`vp`). The package builds with `vp pack` (tsdow
 ```
 packages/ui/src/components   one file per component
 packages/ui/src/lib          cn, clipboard
+packages/ui/icons            the PP icons as SVG, exported from Figma
+packages/ui/src/icons        the same icons as components (generated)
 packages/ui/src/hooks        use-mobile
 packages/ui/src/styles       globals.css: tokens, fonts, Tailwind setup
 apps/example                 every component and block, running
-docs/                        this documentation
+docs/                        this documentation; docs/design is the capture of the Figma file
 skills/bb-ui                 the agent skill
 patches/                     a patch to @shadcn/react, bundled into the build
 ```
@@ -42,13 +44,17 @@ cd packages/ui
 pnpm dlx shadcn@latest add <name>
 ```
 
-The CLI writes into `src/components` (`components.json`, style `base-rhea`). Then: switch its imports to relative paths, format with `vp check --fix`, check [shadcn-differences.md](shadcn-differences.md) in case you overwrote a customised component, add its page in the example app and a nav entry in `apps/example/src/nav.ts`, and add a changeset.
+The CLI writes into `src/components` (`components.json`, style `base-rhea`). Then: switch its imports to relative paths and its icons to `../icons`, bring borders, corners and focus in line with [ui-guidelines.md](ui-guidelines.md#surfaces), format with `vp check --fix`, check [shadcn-differences.md](shadcn-differences.md) in case you overwrote a customised component, add its page in the example app and a nav entry in `apps/example/src/nav.ts`, and add a changeset.
 
 Components that are not from shadcn (chat blocks) follow the same shape: parts named `Parent` + `Part`, `data-slot` on every part, `className` merged with `cn`, props spread last.
 
 ## Change the theme
 
-Edit the variables in `src/styles/globals.css`. Light and dark change together: check contrast of every changed `*-foreground` in both. A change to the default theme restyles every product, so it is a `minor` or `major` change with a clear changeset.
+The Figma file "BB UI" is the source: change the variable there first, then the code. `docs/design/` holds the last capture: `design-map.md` says which Figma name is which code name, `tokens.dtcg.json` the values, `design-kit.md` the anatomy (not committed: it is a dump of the whole file). All three are written by the `/djp-figma:figma-ds-map` skill.
+
+- A base colour (`blue/600`): refresh `tokens.dtcg.json`, then `vp run build-tokens` rewrites `src/styles/tokens.generated.css`.
+- An icon: put its SVG from Figma in `packages/ui/icons` (24 × 24, filled paths, the accent as `var(--icon-accent)`) and run `vp run build-icons`.
+- What a colour is for: edit the variables in `src/styles/globals.css`. Light and dark change together: check contrast of every changed `*-foreground` in both. A change to the default theme restyles every product, so it is a `minor` or `major` change with a clear changeset.
 
 ## Upgrading shadcn or Base UI
 

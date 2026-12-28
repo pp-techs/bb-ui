@@ -19,7 +19,7 @@ export function PopoverPage() {
       description="A floating panel anchored to its trigger; it can hold a small form."
     >
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Dimensions</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Dimensions</PopoverTrigger>
         <PopoverContent>
           <PopoverHeader>
             <PopoverTitle>Dimensions</PopoverTitle>
@@ -40,7 +40,7 @@ export function PopoverPage() {
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger render={<Button variant="outline" />}>Open on the right</PopoverTrigger>
+        <PopoverTrigger render={<Button variant="secondary" />}>Open on the right</PopoverTrigger>
         <PopoverContent side="right" align="start">
           <PopoverHeader>
             <PopoverTitle>Placement</PopoverTitle>

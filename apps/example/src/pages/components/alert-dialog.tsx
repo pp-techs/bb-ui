@@ -1,4 +1,4 @@
-import { Trash2Icon } from "lucide-react";
+import { TrashIcon } from "@pp-techs/bb-ui/icons";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -22,7 +22,9 @@ export function AlertDialogPage() {
       description="A modal that interrupts to confirm a choice; it has no close button and ignores outside clicks."
     >
       <AlertDialog>
-        <AlertDialogTrigger render={<Button variant="outline" />}>Discard draft</AlertDialogTrigger>
+        <AlertDialogTrigger render={<Button variant="secondary" />}>
+          Discard draft
+        </AlertDialogTrigger>
         <AlertDialogContent>
           <AlertDialogHeader>
             <AlertDialogTitle>Discard this draft?</AlertDialogTitle>
@@ -43,7 +45,7 @@ export function AlertDialogPage() {
         <AlertDialogContent size="sm">
           <AlertDialogHeader>
             <AlertDialogMedia>
-              <Trash2Icon />
+              <TrashIcon />
             </AlertDialogMedia>
             <AlertDialogTitle>Delete the chat?</AlertDialogTitle>
             <AlertDialogDescription>This cannot be undone.</AlertDialogDescription>

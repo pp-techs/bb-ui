@@ -21,7 +21,7 @@ export function SheetPage() {
     <DemoSection title="Sheet" description="A panel that slides in from any edge of the screen.">
       {sides.map((side) => (
         <Sheet key={side}>
-          <SheetTrigger render={<Button variant="outline" className="capitalize" />}>
+          <SheetTrigger render={<Button variant="secondary" className="capitalize" />}>
             {side}
           </SheetTrigger>
           <SheetContent side={side}>
@@ -37,7 +37,7 @@ export function SheetPage() {
             </div>
             <SheetFooter>
               <Button>Save changes</Button>
-              <SheetClose render={<Button variant="outline" />}>Cancel</SheetClose>
+              <SheetClose render={<Button variant="secondary" />}>Cancel</SheetClose>
             </SheetFooter>
           </SheetContent>
         </Sheet>

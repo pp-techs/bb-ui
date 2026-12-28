@@ -81,7 +81,7 @@ export function QuestionnairePage() {
           </QuestionnaireActions>
         </Questionnaire>
         {submitted && (
-          <pre className="mt-4 overflow-x-auto rounded-2xl bg-muted p-3 text-xs text-muted-foreground">
+          <pre className="mt-4 overflow-x-auto rounded-lg bg-muted p-3 text-xs text-muted-foreground">
             {submitted}
           </pre>
         )}

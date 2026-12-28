@@ -1,4 +1,4 @@
-import { BotIcon, ThumbsUpIcon, UserIcon } from "lucide-react";
+import { BotIcon, StarIcon, UserIcon } from "@pp-techs/bb-ui/icons";
 import {
   Bubble,
   BubbleContent,
@@ -34,7 +34,7 @@ export function MessagePage() {
               <Bubble variant="secondary">
                 <BubbleContent>I looked at the failing test and found the cause.</BubbleContent>
                 <BubbleReactions>
-                  <ThumbsUpIcon className="size-3" />1
+                  <StarIcon className="size-3" />1
                 </BubbleReactions>
               </Bubble>
             </BubbleGroup>
