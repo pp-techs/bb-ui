@@ -1,4 +1,4 @@
-<!-- dsfp:00ig65kn -->
+<!-- dsfp:01bhmit8 -->
 <!-- djp-figma design-map v1 -->
 # Design map
 
@@ -285,7 +285,7 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | Breadcrumb | levels=* → the number of items | `Breadcrumb and its parts` | `@pp-techs/bb-ui/components/breadcrumb` |
 | Tabs List | variant=* → `variant` | `TabsList` | `@pp-techs/bb-ui/components/tabs` |
 | Tabs Trigger | variant comes from the list; active=true → the tab is the `value`; disabled → `disabled` | `TabsTrigger` | `@pp-techs/bb-ui/components/tabs` |
-| Icon/* (293) | — | `<Name>Icon`, for example `Icon/user-plus` → `UserPlusIcon` | `@pp-techs/bb-ui/icons` |
+| Icon/* (296) | — | `<Name>Icon`, for example `Icon/user-plus` → `UserPlusIcon` | `@pp-techs/bb-ui/icons` |
 
 ## Missing
 | Figma component | Decision | Note |
