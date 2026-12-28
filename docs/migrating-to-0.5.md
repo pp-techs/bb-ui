@@ -1,4 +1,4 @@
-# Moving an app to 0.5
+# Moving an app to 0.5 and 0.6
 
 0.5 takes its look from the Figma file "BB UI". Most of it arrives by itself. Four things need a look in each app.
 
@@ -22,11 +22,12 @@ Nothing is rounder than 16px now: `2xl`, `3xl` and `4xl` are the same as `xl`. A
 ## 3. Quiet buttons are filled
 
 - Cancel and other quiet actions: `secondary`. `DialogFooter` and `AlertDialogCancel` do this by themselves.
-- A filter or a button that opens a list: `ghost` with a chevron.
-- `outline`: only on a coloured surface such as an `Alert`.
+- A button that opens a list: `ghost` with a chevron.
+- A filter of a list: `outline` with `className="border-dashed"` and a `PlusCircleIcon` in front, as before 0.5.
+- The button of an `Alert`: `secondary` inside `AlertAction`, which gives it the colour of the alert (from 0.6; `outline` before).
 - `ToggleGroup` without a `variant` is now one filled track with a raised item. Pass `variant="outline"` to keep separate buttons.
 
-Cards, menus, dialogs and toasts have no border. Take away borders the app adds to match them. A `Card` is a shade darker than the page, so a box inside a card needs `bg-input` or `bg-background`, not `bg-card`.
+Take away borders and rings the app adds to cards, menus, dialogs and toasts: the kit draws their edge. From 0.6 a `Card` is white like the page, with a hairline and a small shadow, so `bg-card` alone no longer shows a box: use `Card`, a `border`, or `bg-muted`.
 
 An app that adds its own padding inside `AppShellSidebar` can take it away: the header, groups and footer no longer add 8px on top of the sidebar's own.
 
@@ -122,6 +123,17 @@ The kit no longer installs `lucide-react`. An app that imports it must list it i
 | `UsersRoundIcon`                                                        | `UsersIcon`             |
 | `Volume2Icon`                                                           | `VolumeIcon`            |
 | `VolumeXIcon`                                                           | `VolumeOffIcon`         |
+
+## From 0.5 to 0.6
+
+0.6 is lighter and follows shadcn's "rhea" style more closely. Check these in the app:
+
+- `bg-card` without a border: it is now the colour of the page. Use `Card`, `border` or `bg-muted`.
+- `bg-input/50` and the like: `input` is already see-through, so use `bg-input`.
+- `<Slider>` with `children` (tick marks) is a type error. The slider is the plain one of shadcn; an app that wants another look makes its own.
+- `variant="outline"` on the button of an `Alert`: use `secondary` in `AlertAction`.
+- A `Card` inside a `Carousel` takes `m-1`, or its hairline is cut off.
+- `text-muted-foreground` with an opacity (`/70`): the colour itself is lighter now, so take the opacity away.
 
 ## What an app can delete
 

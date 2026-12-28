@@ -35,7 +35,7 @@ export function IconsPage() {
           {found.map(([name, Icon]) => (
             <li
               key={name}
-              className="flex min-w-0 flex-col items-center gap-2 rounded-lg bg-card px-2 py-4"
+              className="flex min-w-0 flex-col items-center gap-2 rounded-lg bg-muted/50 px-2 py-4"
             >
               <Icon className="size-6" />
               <span className="max-w-full truncate text-xs text-muted-foreground">{name}</span>

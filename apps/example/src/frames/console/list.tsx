@@ -2,11 +2,11 @@ import { useState } from "react";
 import {
   ArrowDownIcon,
   ArrowUpIcon,
-  ChevronDownIcon,
   ChevronLeftIcon,
   ChevronRightIcon,
   DownloadIcon,
   MoreHorizontalIcon,
+  PlusCircleIcon,
   SearchIcon,
   SortIcon,
   UserPlusIcon,
@@ -107,10 +107,10 @@ export function ListPage({ onOpen }: { onOpen: (id: string) => void }) {
             />
           </InputGroup>
           <DropdownMenu>
-            <DropdownMenuTrigger render={<Button variant="ghost" />}>
+            <DropdownMenuTrigger render={<Button variant="outline" className="border-dashed" />}>
+              <PlusCircleIcon data-icon="inline-start" />
               Department
               {chosen.length > 0 && <Badge variant="secondary">{chosen.length}</Badge>}
-              <ChevronDownIcon data-icon="inline-end" />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start">
               {departments.map((name) => (

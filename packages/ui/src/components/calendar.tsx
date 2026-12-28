@@ -54,7 +54,7 @@ function Calendar({
         caption_label: cn(
           "text-sm font-medium select-none",
           captionLayout !== "label" &&
-            "flex h-8 items-center gap-1 rounded-md pr-1 pl-2 [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+            "flex h-8 items-center gap-1 rounded-md pr-1 pl-2 whitespace-nowrap [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
           defaults.caption_label,
         ),
         month_grid: cn("w-full border-collapse", defaults.month_grid),
@@ -109,9 +109,10 @@ function CalendarDayButton({
       variant="ghost"
       size="icon"
       data-day={day.date.toLocaleDateString()}
-      data-selected={modifiers.selected ? "true" : undefined}
+      data-selected={modifiers.selected && !modifiers.range_middle ? "true" : undefined}
+      data-range-middle={modifiers.range_middle ? "true" : undefined}
       className={cn(
-        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-md leading-none font-normal data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground",
+        "flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 rounded-md leading-none font-normal data-[range-middle=true]:bg-accent data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground",
         className,
       )}
       {...props}

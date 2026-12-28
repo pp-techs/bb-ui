@@ -23,7 +23,7 @@ Every component is one file: `@pp-techs/bb-ui/components/<name>`. Parts are name
 | Group content on a surface              | `card`                                                                                                                          |
 | Show a person or account                | `avatar`                                                                                                                        |
 | Keep a media ratio                      | `aspect-ratio`                                                                                                                  |
-| Page through slides                     | `carousel`                                                                                                                      |
+| Page through slides                     | `carousel`; a `Card` in it takes `m-1`, or its hairline is cut off                                                              |
 | Show progress of a task                 | `progress`                                                                                                                      |
 | Show a short note, state or count       | `alert`, `badge`, `kbd`                                                                                                         |
 | Explain an icon or truncated text       | `tooltip` (short), `hover-card` (rich preview)                                                                                  |
@@ -90,9 +90,9 @@ Every PP console app (Cloud Console, PP Base, PP Finance, AI Router) uses the sa
 
 **Badge** `variant`: `default`, `secondary`, `destructive`, `success`, `warning`, `info`, `outline`, `ghost`, `link`. Statuses use `success` (paid, approved, healthy), `warning` (pending, expiring), `destructive` (failed, overdue) and `secondary` (neutral).
 
-**Button** `variant`: `default` (main action), `secondary` (quiet), `ghost` (toolbars, close buttons, filters that open a list), `outline` (only on a coloured surface such as an alert), `destructive`, `link`. `size`: `sm` (28px), `default` (32px), `lg` (40px), and square `icon-xs`, `icon-sm`, `icon`, `icon-lg` for icon-only buttons.
+**Button** `variant`: `default` (main action), `secondary` (quiet), `ghost` (toolbars, close buttons, buttons that open a list), `outline` (with `border-dashed`, the filters of a list; nothing else), `destructive`, `link`. `size`: `sm` (28px), `default` (32px), `lg` (40px), and square `icon-xs`, `icon-sm`, `icon`, `icon-lg` for icon-only buttons.
 
-**Alert** `variant`: `default`, `info`, `success`, `warning`, `destructive`. Do not colour a `Card` to warn people.
+**Alert** `variant`: `default`, `info`, `success`, `warning`, `destructive`. Do not colour a `Card` to warn people. Its button is `size="sm" variant="secondary"` in `AlertAction`, where it takes the colour of the alert.
 
 **ToggleGroup** is one filled track with a raised item; `variant="outline"` gives separate buttons.
 

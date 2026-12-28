@@ -22,7 +22,7 @@ export function CarouselPage() {
           <CarouselContent>
             {slides.map((slide) => (
               <CarouselItem key={slide}>
-                <Card>
+                <Card className="m-1">
                   <CardContent className="flex aspect-square items-center justify-center text-4xl font-semibold">
                     {slide}
                   </CardContent>
@@ -43,7 +43,7 @@ export function CarouselPage() {
           <CarouselContent>
             {slides.map((slide) => (
               <CarouselItem key={slide} className="basis-1/2">
-                <Card size="sm">
+                <Card size="sm" className="m-1">
                   <CardContent className="flex aspect-video items-center justify-center text-2xl font-semibold">
                     {slide}
                   </CardContent>
@@ -58,7 +58,7 @@ export function CarouselPage() {
           <CarouselContent className="h-40">
             {slides.map((slide) => (
               <CarouselItem key={slide} className="basis-full">
-                <Card size="sm">
+                <Card size="sm" className="m-1">
                   <CardContent className="flex h-full items-center justify-center text-2xl font-semibold">
                     {slide}
                   </CardContent>

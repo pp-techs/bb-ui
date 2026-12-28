@@ -38,7 +38,7 @@ export function AlertPage() {
         <AlertTitle>Less than 20% of the budget is left</AlertTitle>
         <AlertDescription>Top up so everyone can keep working.</AlertDescription>
         <AlertAction>
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             Top up
           </Button>
         </AlertAction>
@@ -48,7 +48,7 @@ export function AlertPage() {
         <AlertTitle>Payment failed</AlertTitle>
         <AlertDescription>We could not charge the card ending in 4242.</AlertDescription>
         <AlertAction>
-          <Button size="sm" variant="outline">
+          <Button size="sm" variant="secondary">
             Update card
           </Button>
         </AlertAction>

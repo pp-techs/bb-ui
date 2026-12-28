@@ -8,7 +8,7 @@
         },
         "inner": {
           "$type": "number",
-          "$value": 6
+          "$value": 5
         },
         "lg": {
           "$type": "number",
@@ -228,10 +228,6 @@
           "$type": "color",
           "$value": "#ffffffff"
         },
-        "50": {
-          "$type": "color",
-          "$value": "#f9fafbff"
-        },
         "100": {
           "$type": "color",
           "$value": "#f3f5f6ff"
@@ -252,9 +248,17 @@
           "$type": "color",
           "$value": "#9ea4a9ff"
         },
+        "50": {
+          "$type": "color",
+          "$value": "#f9fafbff"
+        },
         "500": {
           "$type": "color",
           "$value": "#70777dff"
+        },
+        "550": {
+          "$type": "color",
+          "$value": "#696f75ff"
         },
         "600": {
           "$type": "color",
@@ -497,6 +501,10 @@
         "$type": "color",
         "$value": "{Primitives.gray.100}"
       },
+      "hairline": {
+        "$type": "color",
+        "$value": "#f3f5f61a"
+      },
       "icon-accent": {
         "$type": "color",
         "$value": "{Primitives.blue.400}"
@@ -511,7 +519,7 @@
       },
       "input": {
         "$type": "color",
-        "$value": "{Primitives.gray.750}"
+        "$value": "#ffffff12"
       },
       "link": {
         "$type": "color",
@@ -563,7 +571,7 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{Primitives.gray.700}"
+        "$value": "{Primitives.gray.750}"
       },
       "secondary-foreground": {
         "$type": "color",
@@ -571,7 +579,7 @@
       },
       "secondary-hover": {
         "$type": "color",
-        "$value": "{Primitives.gray.650}"
+        "$value": "#3b3f44"
       },
       "sidebar": {
         "$type": "color",
@@ -660,7 +668,7 @@
         },
         "inner": {
           "$type": "number",
-          "$value": 6
+          "$value": 5
         },
         "lg": {
           "$type": "number",
@@ -880,10 +888,6 @@
           "$type": "color",
           "$value": "#ffffffff"
         },
-        "50": {
-          "$type": "color",
-          "$value": "#f9fafbff"
-        },
         "100": {
           "$type": "color",
           "$value": "#f3f5f6ff"
@@ -904,9 +908,17 @@
           "$type": "color",
           "$value": "#9ea4a9ff"
         },
+        "50": {
+          "$type": "color",
+          "$value": "#f9fafbff"
+        },
         "500": {
           "$type": "color",
           "$value": "#70777dff"
+        },
+        "550": {
+          "$type": "color",
+          "$value": "#696f75ff"
         },
         "600": {
           "$type": "color",
@@ -1087,7 +1099,7 @@
     "Semantic": {
       "accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "accent-foreground": {
         "$type": "color",
@@ -1103,7 +1115,7 @@
       },
       "card": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.0}"
       },
       "card-foreground": {
         "$type": "color",
@@ -1149,6 +1161,10 @@
         "$type": "color",
         "$value": "{Primitives.gray.900}"
       },
+      "hairline": {
+        "$type": "color",
+        "$value": "#181c200d"
+      },
       "icon-accent": {
         "$type": "color",
         "$value": "{Primitives.blue.600}"
@@ -1163,7 +1179,7 @@
       },
       "input": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "#e4e6e980"
       },
       "link": {
         "$type": "color",
@@ -1171,11 +1187,11 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "muted-foreground": {
         "$type": "color",
-        "$value": "{Primitives.gray.600}"
+        "$value": "{Primitives.gray.550}"
       },
       "overlay": {
         "$type": "color",
@@ -1215,7 +1231,7 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.100}"
       },
       "secondary-foreground": {
         "$type": "color",
@@ -1223,15 +1239,15 @@
       },
       "secondary-hover": {
         "$type": "color",
-        "$value": "{Primitives.gray.300}"
+        "$value": "#e6e9ea"
       },
       "sidebar": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.50}"
       },
       "sidebar-accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.200}"
       },
       "sidebar-accent-foreground": {
         "$type": "color",
@@ -1312,7 +1328,7 @@
         },
         "inner": {
           "$type": "number",
-          "$value": 6
+          "$value": 5
         },
         "lg": {
           "$type": "number",
@@ -1532,10 +1548,6 @@
           "$type": "color",
           "$value": "#ffffffff"
         },
-        "50": {
-          "$type": "color",
-          "$value": "#f9fafbff"
-        },
         "100": {
           "$type": "color",
           "$value": "#f3f5f6ff"
@@ -1556,9 +1568,17 @@
           "$type": "color",
           "$value": "#9ea4a9ff"
         },
+        "50": {
+          "$type": "color",
+          "$value": "#f9fafbff"
+        },
         "500": {
           "$type": "color",
           "$value": "#70777dff"
+        },
+        "550": {
+          "$type": "color",
+          "$value": "#696f75ff"
         },
         "600": {
           "$type": "color",
@@ -1739,7 +1759,7 @@
     "Semantic": {
       "accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "accent-foreground": {
         "$type": "color",
@@ -1755,7 +1775,7 @@
       },
       "card": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.0}"
       },
       "card-foreground": {
         "$type": "color",
@@ -1801,6 +1821,10 @@
         "$type": "color",
         "$value": "{Primitives.gray.900}"
       },
+      "hairline": {
+        "$type": "color",
+        "$value": "#181c200d"
+      },
       "icon-accent": {
         "$type": "color",
         "$value": "{Primitives.blue.600}"
@@ -1815,7 +1839,7 @@
       },
       "input": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "#e4e6e980"
       },
       "link": {
         "$type": "color",
@@ -1823,11 +1847,11 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "muted-foreground": {
         "$type": "color",
-        "$value": "{Primitives.gray.600}"
+        "$value": "{Primitives.gray.550}"
       },
       "overlay": {
         "$type": "color",
@@ -1867,7 +1891,7 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.100}"
       },
       "secondary-foreground": {
         "$type": "color",
@@ -1875,15 +1899,15 @@
       },
       "secondary-hover": {
         "$type": "color",
-        "$value": "{Primitives.gray.300}"
+        "$value": "#e6e9ea"
       },
       "sidebar": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.50}"
       },
       "sidebar-accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.200}"
       },
       "sidebar-accent-foreground": {
         "$type": "color",
@@ -1964,7 +1988,7 @@
         },
         "inner": {
           "$type": "number",
-          "$value": 6
+          "$value": 5
         },
         "lg": {
           "$type": "number",
@@ -2184,10 +2208,6 @@
           "$type": "color",
           "$value": "#ffffffff"
         },
-        "50": {
-          "$type": "color",
-          "$value": "#f9fafbff"
-        },
         "100": {
           "$type": "color",
           "$value": "#f3f5f6ff"
@@ -2208,9 +2228,17 @@
           "$type": "color",
           "$value": "#9ea4a9ff"
         },
+        "50": {
+          "$type": "color",
+          "$value": "#f9fafbff"
+        },
         "500": {
           "$type": "color",
           "$value": "#70777dff"
+        },
+        "550": {
+          "$type": "color",
+          "$value": "#696f75ff"
         },
         "600": {
           "$type": "color",
@@ -2391,7 +2419,7 @@
     "Semantic": {
       "accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "accent-foreground": {
         "$type": "color",
@@ -2407,7 +2435,7 @@
       },
       "card": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.0}"
       },
       "card-foreground": {
         "$type": "color",
@@ -2453,6 +2481,10 @@
         "$type": "color",
         "$value": "{Primitives.gray.900}"
       },
+      "hairline": {
+        "$type": "color",
+        "$value": "#181c200d"
+      },
       "icon-accent": {
         "$type": "color",
         "$value": "{Primitives.blue.600}"
@@ -2467,7 +2499,7 @@
       },
       "input": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "#e4e6e980"
       },
       "link": {
         "$type": "color",
@@ -2475,11 +2507,11 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "muted-foreground": {
         "$type": "color",
-        "$value": "{Primitives.gray.600}"
+        "$value": "{Primitives.gray.550}"
       },
       "overlay": {
         "$type": "color",
@@ -2519,7 +2551,7 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.100}"
       },
       "secondary-foreground": {
         "$type": "color",
@@ -2527,15 +2559,15 @@
       },
       "secondary-hover": {
         "$type": "color",
-        "$value": "{Primitives.gray.300}"
+        "$value": "#e6e9ea"
       },
       "sidebar": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.50}"
       },
       "sidebar-accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.200}"
       },
       "sidebar-accent-foreground": {
         "$type": "color",
@@ -2616,7 +2648,7 @@
         },
         "inner": {
           "$type": "number",
-          "$value": 6
+          "$value": 5
         },
         "lg": {
           "$type": "number",
@@ -2836,10 +2868,6 @@
           "$type": "color",
           "$value": "#ffffffff"
         },
-        "50": {
-          "$type": "color",
-          "$value": "#f9fafbff"
-        },
         "100": {
           "$type": "color",
           "$value": "#f3f5f6ff"
@@ -2860,9 +2888,17 @@
           "$type": "color",
           "$value": "#9ea4a9ff"
         },
+        "50": {
+          "$type": "color",
+          "$value": "#f9fafbff"
+        },
         "500": {
           "$type": "color",
           "$value": "#70777dff"
+        },
+        "550": {
+          "$type": "color",
+          "$value": "#696f75ff"
         },
         "600": {
           "$type": "color",
@@ -3043,7 +3079,7 @@
     "Semantic": {
       "accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "accent-foreground": {
         "$type": "color",
@@ -3059,7 +3095,7 @@
       },
       "card": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.0}"
       },
       "card-foreground": {
         "$type": "color",
@@ -3105,6 +3141,10 @@
         "$type": "color",
         "$value": "{Primitives.gray.900}"
       },
+      "hairline": {
+        "$type": "color",
+        "$value": "#181c200d"
+      },
       "icon-accent": {
         "$type": "color",
         "$value": "{Primitives.blue.600}"
@@ -3119,7 +3159,7 @@
       },
       "input": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "#e4e6e980"
       },
       "link": {
         "$type": "color",
@@ -3127,11 +3167,11 @@
       },
       "muted": {
         "$type": "color",
-        "$value": "{Primitives.gray.200}"
+        "$value": "{Primitives.gray.100}"
       },
       "muted-foreground": {
         "$type": "color",
-        "$value": "{Primitives.gray.600}"
+        "$value": "{Primitives.gray.550}"
       },
       "overlay": {
         "$type": "color",
@@ -3171,7 +3211,7 @@
       },
       "secondary": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.100}"
       },
       "secondary-foreground": {
         "$type": "color",
@@ -3179,15 +3219,15 @@
       },
       "secondary-hover": {
         "$type": "color",
-        "$value": "{Primitives.gray.300}"
+        "$value": "#e6e9ea"
       },
       "sidebar": {
         "$type": "color",
-        "$value": "{Primitives.gray.100}"
+        "$value": "{Primitives.gray.50}"
       },
       "sidebar-accent": {
         "$type": "color",
-        "$value": "{Primitives.gray.250}"
+        "$value": "{Primitives.gray.200}"
       },
       "sidebar-accent-foreground": {
         "$type": "color",

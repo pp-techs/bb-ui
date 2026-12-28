@@ -19,7 +19,7 @@ export function MessageScrollerPage() {
       className="flex-col items-stretch"
     >
       <MessageScrollerProvider defaultScrollPosition="end">
-        <MessageScroller className="h-64 rounded-lg bg-card">
+        <MessageScroller className="h-64 rounded-lg border">
           <MessageScrollerViewport className="px-4">
             <MessageScrollerContent className="gap-2 py-4">
               {lines.map((line) => (

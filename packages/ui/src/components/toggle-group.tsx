@@ -8,9 +8,9 @@ import { toggleVariants } from "./toggle";
 
 /** Item sizes inside the track: the group is as high as a button of the same size. */
 const segmentSizes = {
-  default: "h-7 min-w-7",
-  sm: "h-6 min-w-6 text-xs [&_svg:not([class*='size-'])]:size-3.5",
-  lg: "h-9 min-w-9",
+  default: "h-6.5 min-w-6.5",
+  sm: "h-5.5 min-w-5.5 text-xs [&_svg:not([class*='size-'])]:size-3.5",
+  lg: "h-8.5 min-w-8.5",
 };
 
 const ToggleGroupContext = React.createContext<
@@ -47,7 +47,7 @@ function ToggleGroup({
       data-orientation={orientation}
       style={{ "--gap": spacing } as React.CSSProperties}
       className={cn(
-        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[variant=default]:rounded-md data-[variant=default]:bg-muted data-[variant=default]:p-0.5 data-[spacing=0]:data-[variant=outline]:rounded-md data-vertical:flex-col data-vertical:items-stretch",
+        "group/toggle-group flex w-fit flex-row items-center gap-[--spacing(var(--gap))] data-[variant=default]:rounded-md data-[variant=default]:bg-muted data-[variant=default]:p-[3px] data-[spacing=0]:data-[variant=outline]:rounded-md data-vertical:flex-col data-vertical:items-stretch",
         className,
       )}
       {...props}
@@ -86,7 +86,7 @@ function ToggleGroupItem({
           "group-data-[spacing=0]/toggle-group:rounded-none group-data-[spacing=0]/toggle-group:px-2 group-data-[spacing=0]/toggle-group:shadow-none group-data-[spacing=0]/toggle-group:has-data-[icon=inline-end]:pr-1.5 group-data-[spacing=0]/toggle-group:has-data-[icon=inline-start]:pl-1.5 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:rounded-l-md group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:rounded-t-md group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:last:rounded-r-md group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:last:rounded-b-md group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:border-l-0 group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:border-t-0 group-data-horizontal/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-l group-data-vertical/toggle-group:data-[spacing=0]:data-[variant=outline]:first:border-t",
         // The segmented look: one filled track, the picked item is a raised surface inside it.
         !outline && [
-          "rounded-(--radius-inner) px-2 text-muted-foreground aria-pressed:bg-raised aria-pressed:text-foreground",
+          "rounded-(--radius-inner) px-2 text-muted-foreground aria-pressed:bg-raised aria-pressed:shadow-sm aria-pressed:text-foreground",
           segmentSizes[itemSize],
         ],
         className,

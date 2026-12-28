@@ -11,7 +11,7 @@ export function CalendarPage() {
       description="A month grid built on react-day-picker; pick a day or move through months."
       className="flex-col items-start"
     >
-      <div className="w-full max-w-72 rounded-xl bg-card p-3">
+      <div className="w-full max-w-72 rounded-xl border p-3">
         <Calendar mode="single" selected={date} onSelect={setDate} />
       </div>
       <p className="text-sm text-muted-foreground">
