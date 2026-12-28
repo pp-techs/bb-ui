@@ -13,7 +13,7 @@ export function ScrollAreaPage() {
         title="Scroll area"
         description="A scrollable region with a slim custom scrollbar."
       >
-        <ScrollArea className="h-56 w-56 rounded-lg bg-card">
+        <ScrollArea className="h-56 w-56 rounded-lg border">
           <div className="p-4">
             <h4 className="mb-3 text-sm font-medium">Tags</h4>
             {tags.map((tag) => (
@@ -29,7 +29,7 @@ export function ScrollAreaPage() {
         title="Horizontal scrolling"
         description="Add a horizontal `ScrollBar` for content wider than the area."
       >
-        <ScrollArea className="w-full max-w-md rounded-lg bg-card whitespace-nowrap">
+        <ScrollArea className="w-full max-w-md rounded-lg border whitespace-nowrap">
           <div className="flex w-max gap-3 p-4">
             {frames.map((frame) => (
               <div

@@ -12,32 +12,33 @@ There are two layers. Base colours (`--blue-600`, `--gray-200`…) are generated
 
 Colour tokens (each also has a `-foreground` text colour where it is a surface):
 
-| Token                                                                   | Used for                                                            |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------- |
-| `background` / `foreground`                                             | The page and its text.                                              |
-| `card`                                                                  | A surface on the page, one shade from it. Cards have no border.     |
-| `popover`                                                               | Floating layers: menus, popovers, dialogs, sheets, toasts.          |
-| `primary`, `primary-hover`                                              | The main action.                                                    |
-| `secondary`, `secondary-hover`                                          | Quiet buttons and chat bubbles.                                     |
-| `muted`, `muted-foreground`                                             | The track of tabs and toggle groups; secondary text.                |
-| `raised`                                                                | The picked item in such a track.                                    |
-| `accent`                                                                | Hover and selected rows in menus and lists.                         |
-| `input`                                                                 | The fill of a field.                                                |
-| `control`                                                               | The edge of an empty checkbox or radio, a switch that is off (3:1). |
-| `destructive`, `success`, `warning`, `info`                             | Statuses, as text and icons.                                        |
-| `destructive-subtle`, `success-subtle`, `warning-subtle`, `info-subtle` | The fill behind a status.                                           |
-| `link`, `icon-accent`                                                   | Links; the coloured detail of PP icons.                             |
-| `border`                                                                | Hairlines between rows.                                             |
-| `ring`, `ring-soft`                                                     | The thin focus border and its halo.                                 |
-| `overlay`                                                               | What dims the page behind a dialog.                                 |
-| `chart-1` … `chart-5`                                                   | Data colours.                                                       |
-| `sidebar` and `sidebar-*`                                               | The sidebar's own surface, text, accent, border and ring.           |
+| Token                                                                   | Used for                                                                                 |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| `background` / `foreground`                                             | The page and its text.                                                                   |
+| `card`                                                                  | A surface on the page: white, with a `hairline` and a small shadow.                      |
+| `popover`                                                               | Floating layers: menus, popovers, dialogs, sheets, toasts.                               |
+| `primary`, `primary-hover`                                              | The main action.                                                                         |
+| `secondary`, `secondary-hover`                                          | Quiet buttons and chat bubbles.                                                          |
+| `muted`, `muted-foreground`                                             | The track of tabs and toggle groups; secondary text.                                     |
+| `raised`                                                                | The picked item in such a track.                                                         |
+| `accent`                                                                | Hover and selected rows in menus and lists.                                              |
+| `input`                                                                 | The fill of a field: a light, see-through grey that works on any surface.                |
+| `hairline`                                                              | The edge of a card; part of `shadow-md` and `shadow-lg`, so every floating layer has it. |
+| `control`                                                               | The edge of an app's own control that must stand out (3:1). The kit's do not use it.     |
+| `destructive`, `success`, `warning`, `info`                             | Statuses, as text and icons.                                                             |
+| `destructive-subtle`, `success-subtle`, `warning-subtle`, `info-subtle` | The fill behind a status.                                                                |
+| `link`, `icon-accent`                                                   | Links; the coloured detail of PP icons.                                                  |
+| `border`                                                                | Hairlines between rows.                                                                  |
+| `ring`, `ring-soft`                                                     | The thin focus border and its halo.                                                      |
+| `overlay`                                                               | What dims the page behind a dialog.                                                      |
+| `chart-1` … `chart-5`                                                   | Data colours.                                                                            |
+| `sidebar` and `sidebar-*`                                               | The sidebar's own surface, text, accent, border and ring.                                |
 
 `primary-hover`, `link`, `icon-accent` and the sidebar's primary follow `--primary`; `ring-soft` and the sidebar's ring follow `--ring`. A brand that changes those two (and `--primary-foreground`) gets the rest.
 
 ## Radius
 
-`--radius` is the corner of a button or field (default `0.5rem`). The others are multiples of it: `rounded-sm` 0.5x (4px), `rounded-md` 1x (8px), `rounded-lg` 1.5x (12px), `rounded-xl` 2x (16px), and nothing is rounder than `xl`. `--radius-inner` (6px) is for an item inside a padded track. One number rounds the whole kit: `0` gives square corners.
+`--radius` is the corner of a button or field (default `0.5rem`). The others are multiples of it: `rounded-sm` 0.5x (4px), `rounded-md` 1x (8px), `rounded-lg` 1.5x (12px), `rounded-xl` 2x (16px), and nothing is rounder than `xl`. `--radius-inner` (5px) is for an item inside a padded track. One number rounds the whole kit: `0` gives square corners.
 
 ## Fonts and text size
 

@@ -70,7 +70,7 @@ export function CommandPage() {
         title="Command"
         description="A searchable list of actions, filtered as you type (built on cmdk)."
       >
-        <Command className="max-w-sm shadow-md">
+        <Command className="max-w-sm shadow-sm">
           <Commands />
         </Command>
       </DemoSection>

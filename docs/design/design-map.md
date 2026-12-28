@@ -70,8 +70,8 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Semantic | popover-foreground | Dark | `var(--popover-foreground)` | existing |
 | variable | Semantic | secondary | Light | `var(--secondary)` | existing |
 | variable | Semantic | secondary | Dark | `var(--secondary)` | existing |
-| variable | Semantic | secondary-hover | Light | `var(--secondary-hover)` (follows `--secondary`) | existing |
-| variable | Semantic | secondary-hover | Dark | `var(--secondary-hover)` (follows `--secondary`) | existing |
+| variable | Semantic | secondary-hover | Light | `var(--secondary-hover)` (`--secondary` with 5% `--foreground`) | existing |
+| variable | Semantic | secondary-hover | Dark | `var(--secondary-hover)` (`--secondary` with 5% `--foreground`) | existing |
 | variable | Semantic | secondary-foreground | Light | `var(--secondary-foreground)` | existing |
 | variable | Semantic | secondary-foreground | Dark | `var(--secondary-foreground)` | existing |
 | variable | Semantic | accent-foreground | Light | `var(--accent-foreground)` | existing |
@@ -104,12 +104,14 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Semantic | chart-4 | Dark | `var(--chart-4)` | existing |
 | variable | Semantic | chart-5 | Light | `var(--chart-5)` | existing |
 | variable | Semantic | chart-5 | Dark | `var(--chart-5)` | existing |
-| variable | Semantic | input | Light | `var(--input)` | existing |
-| variable | Semantic | input | Dark | `var(--input)` | existing |
+| variable | Semantic | input | Light | `var(--input)` (`--gray-200` at 50%) | existing |
+| variable | Semantic | input | Dark | `var(--input)` (`--gray-0` at 7%) | existing |
 | variable | Semantic | ring-soft | Light | `var(--ring-soft)` (`--ring` at 25%) | existing |
 | variable | Semantic | ring-soft | Dark | `var(--ring-soft)` (`--ring` at 25%) | existing |
-| variable | Semantic | raised | Light | `var(--raised)` (`--background`, dark `--secondary`) | existing |
-| variable | Semantic | raised | Dark | `var(--raised)` (`--background`, dark `--secondary`) | existing |
+| variable | Semantic | raised | Light | `var(--raised)` (`--background`, dark `--gray-700`) | existing |
+| variable | Semantic | raised | Dark | `var(--raised)` (`--background`, dark `--gray-700`) | existing |
+| variable | Semantic | hairline | Light | `var(--hairline)` (`--foreground` at 5%) | existing |
+| variable | Semantic | hairline | Dark | `var(--hairline)` (`--foreground` at 10%) | existing |
 | variable | Typography | font-size/xs | Default | `text-xs`; Dense is `data-density="dense"` | existing |
 | variable | Typography | font-size/xs | Dense | `text-xs`; Dense is `data-density="dense"` | existing |
 | variable | Typography | font-size/sm | Default | `text-sm`; Dense is `data-density="dense"` | existing |
@@ -214,6 +216,7 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Primitives | gray/300 | — | `var(--gray-300)` | generated |
 | variable | Primitives | gray/400 | — | `var(--gray-400)` | generated |
 | variable | Primitives | gray/500 | — | `var(--gray-500)` | generated |
+| variable | Primitives | gray/550 | — | `var(--gray-550)` | generated |
 | variable | Primitives | gray/600 | — | `var(--gray-600)` | generated |
 | variable | Primitives | gray/700 | — | `var(--gray-700)` | generated |
 | variable | Primitives | gray/800 | — | `var(--gray-800)` | generated |
@@ -285,6 +288,44 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | Breadcrumb | levels=* → the number of items | `Breadcrumb and its parts` | `@pp-techs/bb-ui/components/breadcrumb` |
 | Tabs List | variant=* → `variant` | `TabsList` | `@pp-techs/bb-ui/components/tabs` |
 | Tabs Trigger | variant comes from the list; active=true → the tab is the `value`; disabled → `disabled` | `TabsTrigger` | `@pp-techs/bb-ui/components/tabs` |
+| Toggle | variant=*, size=* → the same prop; pressed=true → `pressed`; state=focus → `:focus-visible`; disabled → `disabled` | `Toggle` | `@pp-techs/bb-ui/components/toggle` |
+| Button Group | orientation=* → `orientation`; type=* → its children | `ButtonGroup, ButtonGroupSeparator, ButtonGroupText` | `@pp-techs/bb-ui/components/button-group` |
+| Toggle Group Outline | `variant="outline"`; spacing=*, orientation=*, size=* → the same prop | `ToggleGroup, ToggleGroupItem` | `@pp-techs/bb-ui/components/toggle-group` |
+| Native Select | size=* → `size`; focus → `:focus-visible`; invalid → `aria-invalid`; disabled → `disabled` | `NativeSelect, NativeSelectOption` | `@pp-techs/bb-ui/components/native-select` |
+| Combobox | state=filled → `value`; focus → `:focus-visible`; invalid → `aria-invalid`; disabled → `disabled` | `Combobox, ComboboxInput` | `@pp-techs/bb-ui/components/combobox` |
+| Combobox Chips | `multiple`; state=filled → `value` | `ComboboxChips, ComboboxChip, ComboboxChipsInput` | `@pp-techs/bb-ui/components/combobox` |
+| Combobox Content | state=empty → `ComboboxEmpty` | `ComboboxContent, ComboboxList, ComboboxItem, ComboboxEmpty` | `@pp-techs/bb-ui/components/combobox` |
+| Input OTP | state=filled → `value`; invalid → `aria-invalid`; disabled → `disabled` | `InputOTP, InputOTPGroup, InputOTPSlot, InputOTPSeparator` | `@pp-techs/bb-ui/components/input-otp` |
+| Slider | type=range → an array as the value; type=vertical → `orientation="vertical"`; state=focus → `:focus-visible`; disabled → `disabled` | `Slider` | `@pp-techs/bb-ui/components/slider` |
+| Calendar | mode=* → `mode`, `captionLayout` | `Calendar` | `@pp-techs/bb-ui/components/calendar` |
+| Questionnaire | type=* → the kind of the question | `Questionnaire and its parts` | `@pp-techs/bb-ui/components/questionnaire` |
+| Input Group Addons | type=* → what is inside `InputGroupAddon` | `InputGroupAddon, InputGroupText, InputGroupButton, InputGroupTextarea` | `@pp-techs/bb-ui/components/input-group` |
+| Field Choice Card | `FieldLabel` around the `Field`; checked=true → the control is checked | `Field, FieldLabel, FieldContent, FieldTitle` | `@pp-techs/bb-ui/components/field` |
+| Sheet | side=* → `side` on `SheetContent` | `Sheet and its parts` | `@pp-techs/bb-ui/components/sheet` |
+| Drawer | direction=* → `swipeDirection` | `Drawer and its parts` | `@pp-techs/bb-ui/components/drawer` |
+| Hover Card | — | `HoverCard, HoverCardTrigger, HoverCardContent` | `@pp-techs/bb-ui/components/hover-card` |
+| Context Menu | — | `ContextMenu and its parts` | `@pp-techs/bb-ui/components/context-menu` |
+| Menubar, Menubar Content | open=true → a menu is open | `Menubar and its parts` | `@pp-techs/bb-ui/components/menubar` |
+| Dropdown Menu Option | type=checkbox, radio, submenu → the item; checked=true → `checked` or the group's `value` | `DropdownMenuCheckboxItem, DropdownMenuRadioItem, DropdownMenuSubTrigger` | `@pp-techs/bb-ui/components/dropdown-menu` |
+| Accordion Item | state=open → in `value`; disabled → `disabled` | `AccordionItem, AccordionTrigger, AccordionContent` | `@pp-techs/bb-ui/components/accordion` |
+| Collapsible | open=true → `open` | `Collapsible, CollapsibleTrigger, CollapsibleContent` | `@pp-techs/bb-ui/components/collapsible` |
+| Item | variant=*, size=* → the same prop | `Item and its parts` | `@pp-techs/bb-ui/components/item` |
+| Progress | value=* → `value` | `Progress, ProgressLabel, ProgressValue` | `@pp-techs/bb-ui/components/progress` |
+| Carousel | orientation=* → `orientation`; a `Card` in it takes `m-1` | `Carousel and its parts` | `@pp-techs/bb-ui/components/carousel` |
+| Chart | type=* → the Recharts chart inside | `ChartContainer` | `@pp-techs/bb-ui/components/chart` |
+| Code Block | type=* → its parts; lines take `variant` | `CodeBlock and its parts` | `@pp-techs/bb-ui/components/code-block` |
+| Aspect Ratio | ratio=* → `ratio` | `AspectRatio` | `@pp-techs/bb-ui/components/aspect-ratio` |
+| Scroll Area | orientation=* → `orientation` on `ScrollBar` | `ScrollArea, ScrollBar` | `@pp-techs/bb-ui/components/scroll-area` |
+| Resizable | orientation=* → `orientation` | `ResizablePanelGroup, ResizablePanel, ResizableHandle` | `@pp-techs/bb-ui/components/resizable` |
+| Avatar Badge, Avatar Group | size=* → `size` | `AvatarBadge, AvatarGroup, AvatarGroupCount` | `@pp-techs/bb-ui/components/avatar` |
+| Navigation Menu, Navigation Menu Content | open=true → an item is open | `NavigationMenu and its parts` | `@pp-techs/bb-ui/components/navigation-menu` |
+| Pagination | — | `Pagination and its parts` | `@pp-techs/bb-ui/components/pagination` |
+| Message | align=* → `align` | `Message, MessageAvatar, MessageContent, MessageHeader, MessageFooter` | `@pp-techs/bb-ui/components/message` |
+| Bubble, Bubble Reactions | variant=*, align=* → the same prop | `Bubble, BubbleContent, BubbleReactions` | `@pp-techs/bb-ui/components/bubble` |
+| Marker | variant=* → `variant` | `Marker, MarkerIcon, MarkerContent` | `@pp-techs/bb-ui/components/marker` |
+| Attachment | orientation=*, size=*, state=* → the same prop | `Attachment and its parts` | `@pp-techs/bb-ui/components/attachment` |
+| Message Scroller | — | `MessageScroller and its parts` | `@pp-techs/bb-ui/components/message-scroller` |
+| Trace, Trace Line | status=* → `status` | `Trace, TraceLine` | `@pp-techs/bb-ui/components/trace` |
 | Icon/* (296) | — | `<Name>Icon`, for example `Icon/user-plus` → `UserPlusIcon` | `@pp-techs/bb-ui/icons` |
 
 ## Missing
@@ -296,14 +337,14 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 ## Readiness
 | Signal | Value | Verdict |
 |---|---|---|
-| Colour tokens | 119 variables | ok |
+| Colour tokens | 121 variables | ok |
 | Type tokens | 9 text styles, 6 font-size variables | ok |
-| Screens with auto-layout | 10 of 10 | ok |
-| Screens built from components | 4 of 10; the others are Foundations, Icons, three wireframes and the Dark Preview images | poor |
+| Screens with auto-layout | 21 of 21 | ok |
+| Screens built from components | 15 of 21, eleven of them on the page Examples, drawn from `apps/example`; the others are Foundations, Icons, three wireframes and the Dark Preview images | poor |
 | Raw colours | 48 of 3894 (1.2%) | ok |
 | Library tokens | 0 | ok |
 | Broken bindings | 0 | ok |
 | Broken library links | 0 | ok |
 | Default layer names | 0 | ok |
 | Extraction coverage | nothing omitted, screen depth 8 | ok |
-| Value collisions without scope | many colour groups, for example `input`, `border`, `muted` and `accent` are one grey in Light; colour variables have scope ALL | weak |
+| Value collisions without scope | many colour groups, for example `border`, `muted` and `accent` are one grey in Light; colour variables have scope ALL | weak |

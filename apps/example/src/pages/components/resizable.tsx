@@ -24,7 +24,7 @@ export function ResizablePage() {
       >
         <ResizablePanelGroup
           orientation="horizontal"
-          className="min-h-48 max-w-md rounded-lg bg-card"
+          className="min-h-48 max-w-md rounded-lg border"
         >
           <ResizablePanel defaultSize="50%" minSize="20%">
             <Pane>One</Pane>
@@ -42,7 +42,7 @@ export function ResizablePage() {
       >
         <ResizablePanelGroup
           orientation="horizontal"
-          className="min-h-64 max-w-md rounded-lg bg-card"
+          className="min-h-64 max-w-md rounded-lg border"
         >
           <ResizablePanel defaultSize="25%" minSize="15%">
             <Pane>Sidebar</Pane>

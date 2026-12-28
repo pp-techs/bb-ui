@@ -108,7 +108,7 @@ export function GuidePage({
 /** A small table for symptoms, tokens and the like. */
 export function GuideTable({ head, rows }: { head: string[]; rows: ReactNode[][] }) {
   return (
-    <div className="min-w-0 overflow-x-auto rounded-lg bg-card">
+    <div className="min-w-0 overflow-x-auto rounded-lg border">
       <table className="w-full text-left text-sm">
         <thead className="bg-muted/50 text-muted-foreground">
           <tr>

@@ -1,43 +1,54 @@
-import * as React from "react";
 import { Slider as SliderPrimitive } from "@base-ui/react/slider";
 import { cn } from "cn";
 
-/** A single-value slider; `children` render inside the track (tick marks), under the thumb. */
-function Slider({
+/**
+ * One thumb, or one for each number when the value is an array. `aria-label` names a single thumb;
+ * with several it names the group, and `getAriaLabel` names each of them.
+ */
+function Slider<Value extends number | readonly number[]>({
   className,
-  children,
+  defaultValue,
+  value,
   "aria-label": ariaLabel,
+  getAriaLabel,
   ...props
-}: Omit<SliderPrimitive.Root.Props<number>, "children"> & {
-  "aria-label"?: string;
-  children?: React.ReactNode;
-}) {
+}: SliderPrimitive.Root.Props<Value> & Pick<SliderPrimitive.Thumb.Props, "getAriaLabel">) {
+  const values = value ?? defaultValue;
+  const thumbs = Array.isArray(values) ? values.length : 1;
+
   return (
     <SliderPrimitive.Root
       data-slot="slider"
       thumbAlignment="edge"
-      className={cn("w-full data-disabled:opacity-50", className)}
+      defaultValue={defaultValue}
+      value={value}
+      aria-label={thumbs > 1 ? ariaLabel : undefined}
+      className={cn("data-horizontal:w-full data-vertical:h-full", className)}
       {...props}
     >
-      {/* The pill is the control: its padding keeps the thumb off the ends at the lowest and
-          highest step. The track inside is just the thumb's travel. */}
+      {/* As tall as the thumb and a little more, so that it is easy to press. */}
       <SliderPrimitive.Control
         data-slot="slider-control"
-        className="flex h-6 w-full touch-none items-center overflow-hidden rounded-full bg-accent px-1 select-none data-disabled:pointer-events-none"
+        className="relative flex touch-none items-center select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-horizontal:h-5 data-horizontal:w-full data-vertical:h-full data-vertical:min-h-40 data-vertical:w-5 data-vertical:flex-col"
       >
-        <SliderPrimitive.Track data-slot="slider-track" className="relative h-full w-full">
-          {/* The filled part: from the pill's start, under the thumb, ending in a round cap around
-              it (the `before` and `after`); it and the thumb glide between steps. */}
+        <SliderPrimitive.Track
+          data-slot="slider-track"
+          className="relative grow rounded-full bg-border select-none data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1"
+        >
           <SliderPrimitive.Indicator
-            data-slot="slider-indicator"
-            className="bg-primary/30 transition-[width] duration-200 ease-out before:absolute before:inset-y-0 before:end-full before:w-1 before:bg-primary/30 after:absolute after:inset-y-0 after:start-full after:w-3 after:rounded-e-[1rem] after:bg-primary/30 motion-reduce:transition-none"
+            data-slot="slider-range"
+            className="rounded-full bg-primary select-none data-horizontal:h-full data-vertical:w-full"
           />
-          {children}
-          <SliderPrimitive.Thumb
-            data-slot="slider-thumb"
-            aria-label={ariaLabel}
-            className="size-4 rounded-full bg-primary shadow-md transition-[inset-inline-start] duration-200 ease-out outline-none focus-visible:ring-3 focus-visible:ring-ring-soft motion-reduce:transition-none"
-          />
+          {Array.from({ length: thumbs }, (_, index) => (
+            <SliderPrimitive.Thumb
+              key={index}
+              index={index}
+              data-slot="slider-thumb"
+              aria-label={thumbs > 1 ? undefined : ariaLabel}
+              getAriaLabel={getAriaLabel}
+              className="block size-4 shrink-0 rounded-full bg-white shadow-md ring-1 ring-black/10 transition-shadow duration-200 outline-none select-none hover:ring-3 hover:ring-ring-soft has-focus-visible:ring-3 has-focus-visible:ring-ring-soft"
+            />
+          ))}
         </SliderPrimitive.Track>
       </SliderPrimitive.Control>
     </SliderPrimitive.Root>

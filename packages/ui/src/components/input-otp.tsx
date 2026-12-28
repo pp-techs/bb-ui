@@ -30,7 +30,10 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"
-      className={cn("flex items-center rounded-md has-aria-invalid:border-destructive", className)}
+      className={cn(
+        "flex items-center rounded-md has-aria-invalid:ring-3 has-aria-invalid:ring-destructive-subtle-hover",
+        className,
+      )}
       {...props}
     />
   );

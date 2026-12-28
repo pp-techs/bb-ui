@@ -33,6 +33,7 @@
   --color-border: var(--border);
   --color-ring-soft: var(--ring-soft);
   --color-control: var(--control);
+  --color-hairline: var(--hairline);
   --color-raised: var(--raised);
   --color-overlay: var(--overlay);
   --color-link: var(--link);
@@ -75,12 +76,15 @@
   --radius-3xl: calc(var(--radius) * 2);
   --radius-4xl: calc(var(--radius) * 2);
   /*
-   * sm: the switch knob. md: menus, popovers, toasts. lg: dialogs and the command palette. Floating
-   * layers have no border, so no shadow layer is tighter than 16px: a tight one reads as an outline.
+   * sm: the switch knob. md: menus, popovers, toasts. lg: dialogs and the command palette. Both
+   * begin with a hairline, the only edge a floating layer has.
    */
   --shadow-sm: 0 1px 2px 0 rgb(15 18 21 / 0.08);
-  --shadow-md: 0 0 16px 0 rgb(15 18 21 / 0.05), 0 8px 32px -4px rgb(15 18 21 / 0.12);
-  --shadow-lg: 0 0 24px 0 rgb(15 18 21 / 0.06), 0 20px 64px -12px rgb(15 18 21 / 0.2);
+  --shadow-md:
+    0 0 0 1px var(--hairline), 0 0 16px 0 rgb(15 18 21 / 0.05), 0 8px 32px -4px rgb(15 18 21 / 0.12);
+  --shadow-lg:
+    0 0 0 1px var(--hairline), 0 0 24px 0 rgb(15 18 21 / 0.06),
+    0 20px 64px -12px rgb(15 18 21 / 0.2);
   /* Fonts and text size come from variables people can change (Settings › General). */
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
@@ -155,17 +159,18 @@
    * The default theme. Its source is the Figma file "BB UI": a variable there has the same name and
    * value here (docs/design/design-map.md). Change it in Figma first.
    */
-  /* Surfaces. Layers differ by fill, not by a line around them: background, card, input, secondary.
-     `raised` is the picked item of tabs and toggle groups. */
+  /* Surfaces, after shadcn's "rhea" style. The page, cards and floating layers are all white; a card or
+     a layer is told apart by a hairline and a shadow. `secondary`, `muted` and `accent` are one light
+     grey. `raised` is the picked item of tabs and toggle groups. */
   --background: var(--gray-0);
   --foreground: var(--gray-900);
-  --card: var(--gray-100);
+  --card: var(--gray-0);
   --card-foreground: var(--gray-900);
   --popover: var(--gray-0);
   --popover-foreground: var(--gray-900);
-  --muted: var(--gray-200);
-  --muted-foreground: var(--gray-600);
-  --accent: var(--gray-200);
+  --muted: var(--gray-100);
+  --muted-foreground: var(--gray-550);
+  --accent: var(--gray-100);
   --accent-foreground: var(--gray-900);
   --raised: var(--background);
   --overlay: var(--gray-950);
@@ -174,8 +179,8 @@
   --primary: var(--blue-600);
   --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
   --primary-foreground: var(--gray-0);
-  --secondary: var(--gray-250);
-  --secondary-hover: color-mix(in oklab, var(--secondary), black 3%);
+  --secondary: var(--gray-100);
+  --secondary-hover: color-mix(in oklab, var(--secondary), var(--foreground) 5%);
   --secondary-foreground: var(--gray-900);
   --link: var(--primary-hover);
   --icon-accent: var(--primary);
@@ -189,10 +194,13 @@
   --warning-subtle: var(--amber-100);
   --info: var(--blue-700);
   --info-subtle: var(--blue-100);
-  /* Lines. `input` is the fill of a field; `control` is the edge of an empty checkbox or radio and the
-     track of a switch that is off (3:1). `ring-soft` is the halo around the thin focus border. */
+  /* Lines. `input` is the fill of a field, see-through so that it works on any surface; `hairline` is
+     the edge of a card and of every floating layer (part of `shadow-md` and `shadow-lg`);
+     `control` is for the edge of an app's own control that must stand out (3:1); the kit's do not use
+     it. `ring-soft` is the halo around the thin focus border. */
   --border: var(--gray-200);
-  --input: var(--gray-200);
+  --input: color-mix(in srgb, var(--gray-200) 50%, transparent);
+  --hairline: color-mix(in srgb, var(--foreground) 5%, transparent);
   --control: var(--gray-500);
   --ring: var(--blue-500);
   --ring-soft: color-mix(in srgb, var(--ring) 25%, transparent);
@@ -203,17 +211,17 @@
   --chart-4: var(--amber-500);
   --chart-5: var(--red-500);
   /* Sidebar. */
-  --sidebar: var(--gray-100);
+  --sidebar: var(--gray-50);
   --sidebar-foreground: var(--gray-700);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--gray-250);
+  --sidebar-accent: var(--gray-200);
   --sidebar-accent-foreground: var(--gray-900);
   --sidebar-border: var(--gray-200);
   --sidebar-ring: var(--ring);
   /* Corners: md is the base, the others are multiples of it. */
   --radius: 0.5rem;
-  --radius-inner: calc(var(--radius) * 0.75);
+  --radius-inner: calc(var(--radius) * 0.625);
 }
 
 .dark {
@@ -227,13 +235,13 @@
   --muted-foreground: var(--gray-400);
   --accent: var(--gray-750);
   --accent-foreground: var(--gray-100);
-  --raised: var(--secondary);
+  --raised: var(--gray-700);
   --overlay: var(--gray-950);
   --primary: var(--blue-600);
   --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
   --primary-foreground: var(--gray-0);
-  --secondary: var(--gray-700);
-  --secondary-hover: color-mix(in oklab, var(--secondary), white 6%);
+  --secondary: var(--gray-750);
+  --secondary-hover: color-mix(in oklab, var(--secondary), var(--foreground) 5%);
   --secondary-foreground: var(--gray-100);
   --link: color-mix(in oklch, var(--ring), white 35%);
   --icon-accent: var(--ring);
@@ -247,7 +255,8 @@
   --info: var(--blue-300);
   --info-subtle: var(--blue-950);
   --border: var(--gray-750);
-  --input: var(--gray-750);
+  --input: color-mix(in srgb, var(--gray-0) 7%, transparent);
+  --hairline: color-mix(in srgb, var(--foreground) 10%, transparent);
   --control: var(--gray-500);
   --ring: var(--blue-400);
   --ring-soft: color-mix(in srgb, var(--ring) 25%, transparent);
