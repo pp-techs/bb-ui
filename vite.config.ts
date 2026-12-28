@@ -7,7 +7,8 @@ export default defineConfig({
   fmt: {
     printWidth: 100,
     // docs/design is written by /figma-ds-map; its files are compared with Figma as they are.
-    ignorePatterns: ["**/dist/**", "pnpm-lock.yaml", "docs/design/**"],
+    // Changesets writes CHANGELOG.md in its own format, and the release job checks it before publishing.
+    ignorePatterns: ["**/dist/**", "pnpm-lock.yaml", "docs/design/**", "**/CHANGELOG.md"],
   },
   lint: {
     plugins: ["typescript"],
