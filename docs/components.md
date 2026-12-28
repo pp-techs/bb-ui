@@ -96,7 +96,7 @@ Every PP console app (Cloud Console, PP Base, PP Finance, AI Router) uses the sa
 
 **ToggleGroup** is one filled track with a raised item; `variant="outline"` gives separate buttons.
 
-**Icons** come from `@pp-techs/bb-ui/icons` (`import { UserPlusIcon } from "@pp-techs/bb-ui/icons"`): 126 icons with one detail in the accent colour. On filled buttons, badges, alerts and in `text-destructive`, `text-success` and similar classes the icon becomes one colour by itself; on a coloured surface of your own add `[--icon-accent:currentColor]`. The Icons page of the example app lists them.
+**Icons** come from `@pp-techs/bb-ui/icons` (`import { UserPlusIcon } from "@pp-techs/bb-ui/icons"`): 293 icons with one detail in the accent colour. On filled buttons, badges, alerts and in `text-destructive`, `text-success` and similar classes the icon becomes one colour by itself; on a coloured surface of your own add `[--icon-accent:currentColor]`. The Icons page of the example app lists them.
 
 **Composition with `render`.** Base UI components take a `render` prop to change the element they draw, instead of shadcn's `asChild`:
 
