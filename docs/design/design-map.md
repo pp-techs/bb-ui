@@ -1,4 +1,4 @@
-<!-- dsfp:012emzqm -->
+<!-- dsfp:00988m02 -->
 <!-- djp-figma design-map v1 -->
 # Design map
 
@@ -326,7 +326,7 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | Attachment | orientation=*, size=*, state=* → the same prop | `Attachment and its parts` | `@pp-techs/bb-ui/components/attachment` |
 | Message Scroller | — | `MessageScroller and its parts` | `@pp-techs/bb-ui/components/message-scroller` |
 | Trace, Trace Line | status=* → `status` | `Trace, TraceLine` | `@pp-techs/bb-ui/components/trace` |
-| Icon/* (296) | — | `<Name>Icon`, for example `Icon/user-plus` → `UserPlusIcon` | `@pp-techs/bb-ui/icons` |
+| Icon/* (304) | — | `<Name>Icon`, for example `Icon/user-plus` → `UserPlusIcon` | `@pp-techs/bb-ui/icons` |
 
 ## Missing
 | Figma component | Decision | Note |

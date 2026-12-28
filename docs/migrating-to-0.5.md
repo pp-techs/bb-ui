@@ -35,100 +35,104 @@ An app that adds its own padding inside `AppShellSidebar` can take it away: the 
 
 The kit no longer installs `lucide-react`. An app that imports it must list it in its own `package.json`. Replace what has a PP icon with `@pp-techs/bb-ui/icons`; the names are the Figma ones:
 
-| lucide-react                                                            | `@pp-techs/bb-ui/icons` |
-| ----------------------------------------------------------------------- | ----------------------- |
-| `Trash2Icon`                                                            | `TrashIcon`             |
-| `Loader2Icon`, `LoaderCircleIcon`                                       | `LoaderIcon`            |
-| `CircleCheckIcon`, `CheckCircle2Icon`                                   | `CheckCircleIcon`       |
-| `CircleAlertIcon`                                                       | `AlertCircleIcon`       |
-| `TriangleAlertIcon`                                                     | `AlertTriangleIcon`     |
-| `CircleXIcon`, `OctagonXIcon`                                           | `XCircleIcon`           |
-| `RefreshCwIcon`                                                         | `RefreshIcon`           |
-| `EllipsisIcon`                                                          | `MoreHorizontalIcon`    |
-| `PanelLeftIcon`                                                         | `SidebarIcon`           |
-| `LayoutDashboardIcon`, `LayoutGridIcon`                                 | `DashboardIcon`         |
-| `Building2Icon`                                                         | `BuildingIcon`          |
-| `KeyRoundIcon`                                                          | `KeyIcon`               |
-| `MessageSquareIcon`                                                     | `MessageIcon`           |
-| `SlidersHorizontalIcon`, `Settings2Icon`                                | `SlidersIcon`           |
-| `CircleHelpIcon`                                                        | `HelpIcon`              |
-| `ArrowUpDownIcon`                                                       | `SortIcon`              |
-| `ArrowRightLeftIcon`                                                    | `ArrowLeftRightIcon`    |
-| `MoveRightIcon`                                                         | `ArrowRightIcon`        |
-| `CircleArrowUpIcon`                                                     | `ArrowUpCircleIcon`     |
-| `BroomSparklesIcon`                                                     | `BroomIcon`             |
-| `CalendarCogIcon`                                                       | `CalendarClockIcon`     |
-| `CalendarRangeIcon`                                                     | `CalendarDaysIcon`      |
-| `CalendarHeartIcon`                                                     | `CalendarIcon`          |
-| `BarChart3Icon`, `ChartColumnIcon`                                      | `ChartIcon`             |
-| `ChevronsUpIcon`                                                        | `ChevronUpIcon`         |
-| `UploadCloudIcon`                                                       | `CloudUploadIcon`       |
-| `BetweenVerticalStartIcon`                                              | `ColumnInsertLeftIcon`  |
-| `BetweenVerticalEndIcon`                                                | `ColumnInsertRightIcon` |
-| `Columns2Icon`                                                          | `ColumnsIcon`           |
-| `ClipboardCopyIcon`                                                     | `CopyIcon`              |
-| `BadgeDollarSignIcon`, `CircleDollarSignIcon`                           | `DollarCircleIcon`      |
-| `SquareArrowOutUpRightIcon`                                             | `ExternalLinkIcon`      |
-| `FileWarningIcon`                                                       | `FileAlertIcon`         |
-| `FileInputIcon`                                                         | `FileDownIcon`          |
-| `FilePenLineIcon`                                                       | `FilePenIcon`           |
-| `FilePlus2Icon`                                                         | `FilePlusIcon`          |
-| `FileStackIcon`                                                         | `FilesIcon`             |
-| `FlaskConicalIcon`                                                      | `FlaskIcon`             |
-| `FolderInputIcon`                                                       | `FolderDownIcon`        |
-| `RabbitIcon`                                                            | `GaugeIcon`             |
-| `GripVerticalIcon`                                                      | `GripIcon`              |
-| `HouseIcon`                                                             | `HomeIcon`              |
-| `FolderKanbanIcon`, `SquareKanbanIcon`                                  | `KanbanIcon`            |
-| `PanelTopIcon`, `PanelsTopLeftIcon`                                     | `LayoutIcon`            |
-| `LibraryBigIcon`                                                        | `LibraryIcon`           |
-| `Link2Icon`                                                             | `LinkIcon`              |
-| `ListEndIcon`                                                           | `ListIcon`              |
-| `LockKeyholeIcon`                                                       | `LockIcon`              |
-| `MailPlusIcon`                                                          | `MailIcon`              |
-| `Maximize2Icon`, `MoveDiagonal2Icon`, `ScalingIcon`                     | `MaximizeIcon`          |
-| `MessageCircleQuestionIcon`                                             | `MessageHelpIcon`       |
-| `MessageCircleIcon`, `MessageSquareDashedIcon`, `MessageSquareTextIcon` | `MessageIcon`           |
-| `MessageSquarePlusIcon`                                                 | `MessagePlusIcon`       |
-| `Minimize2Icon`                                                         | `MinimizeIcon`          |
-| `EllipsisVerticalIcon`                                                  | `MoreVerticalIcon`      |
-| `NotebookPenIcon`                                                       | `NotebookIcon`          |
-| `BoxIcon`                                                               | `PackageIcon`           |
-| `TreePalmIcon`                                                          | `PalmtreeIcon`          |
-| `PanelRightOpenIcon`                                                    | `PanelRightIcon`        |
-| `CirclePauseIcon`                                                       | `PauseCircleIcon`       |
-| `PenLineIcon`, `PencilRulerIcon`                                        | `PencilIcon`            |
-| `BadgePercentIcon`                                                      | `PercentCircleIcon`     |
-| `CircleFadingPlusIcon`                                                  | `PlusCircleIcon`        |
-| `ReceiptTextIcon`                                                       | `ReceiptIcon`           |
-| `RotateCcwSquareIcon`                                                   | `RotateCcwIcon`         |
-| `BetweenHorizontalEndIcon`                                              | `RowInsertBottomIcon`   |
-| `BetweenHorizontalStartIcon`                                            | `RowInsertTopIcon`      |
-| `Rows3Icon`                                                             | `RowsIcon`              |
-| `ScrollTextIcon`                                                        | `ScrollIcon`            |
-| `SquareDashedIcon`, `SquareDashedMousePointerIcon`                      | `SelectAreaIcon`        |
-| `CogIcon`                                                               | `SettingsIcon`          |
-| `Share2Icon`                                                            | `ShareIcon`             |
-| `ShieldQuestionIcon`                                                    | `ShieldHelpIcon`        |
-| `ArrowDownAzIcon`                                                       | `SortIcon`              |
-| `PencilSparklesIcon`                                                    | `SparklesIcon`          |
-| `TablePropertiesIcon`                                                   | `TableIcon`             |
-| `GoalIcon`                                                              | `TargetIcon`            |
-| `SquareTerminalIcon`                                                    | `TerminalIcon`          |
-| `WholeWordIcon`                                                         | `TypeIcon`              |
-| `Undo2Icon`, `UndoDotIcon`                                              | `UndoIcon`              |
-| `UserRoundCheckIcon`                                                    | `UserCheckIcon`         |
-| `UserRoundIcon`                                                         | `UserIcon`              |
-| `UserRoundXIcon`                                                        | `UserXIcon`             |
-| `UsersRoundIcon`                                                        | `UsersIcon`             |
-| `Volume2Icon`                                                           | `VolumeIcon`            |
-| `VolumeXIcon`                                                           | `VolumeOffIcon`         |
+| lucide-react                                       | `@pp-techs/bb-ui/icons` |
+| -------------------------------------------------- | ----------------------- |
+| `Trash2Icon`                                       | `TrashIcon`             |
+| `Loader2Icon`, `LoaderCircleIcon`                  | `LoaderIcon`            |
+| `CircleCheckIcon`, `CheckCircle2Icon`              | `CheckCircleIcon`       |
+| `CircleAlertIcon`                                  | `AlertCircleIcon`       |
+| `TriangleAlertIcon`                                | `AlertTriangleIcon`     |
+| `CircleXIcon`, `OctagonXIcon`                      | `XCircleIcon`           |
+| `RefreshCwIcon`                                    | `RefreshIcon`           |
+| `EllipsisIcon`                                     | `MoreHorizontalIcon`    |
+| `PanelLeftIcon`                                    | `SidebarIcon`           |
+| `LayoutDashboardIcon`, `LayoutGridIcon`            | `DashboardIcon`         |
+| `Building2Icon`                                    | `BuildingIcon`          |
+| `KeyRoundIcon`                                     | `KeyIcon`               |
+| `MessageSquareIcon`                                | `MessageIcon`           |
+| `SlidersHorizontalIcon`, `Settings2Icon`           | `SlidersIcon`           |
+| `CircleHelpIcon`                                   | `HelpIcon`              |
+| `ArrowUpDownIcon`                                  | `SortIcon`              |
+| `ArrowRightLeftIcon`                               | `ArrowLeftRightIcon`    |
+| `MoveRightIcon`                                    | `ArrowRightIcon`        |
+| `CircleArrowUpIcon`                                | `ArrowUpCircleIcon`     |
+| `BroomSparklesIcon`                                | `BroomIcon`             |
+| `CalendarCogIcon`                                  | `CalendarClockIcon`     |
+| `CalendarRangeIcon`                                | `CalendarDaysIcon`      |
+| `CalendarHeartIcon`                                | `CalendarIcon`          |
+| `BarChart3Icon`, `ChartColumnIcon`                 | `ChartIcon`             |
+| `ChevronsUpIcon`                                   | `ChevronUpIcon`         |
+| `UploadCloudIcon`                                  | `CloudUploadIcon`       |
+| `BetweenVerticalStartIcon`                         | `ColumnInsertLeftIcon`  |
+| `BetweenVerticalEndIcon`                           | `ColumnInsertRightIcon` |
+| `Columns2Icon`                                     | `ColumnsIcon`           |
+| `ClipboardCopyIcon`                                | `CopyIcon`              |
+| `BadgeDollarSignIcon`, `CircleDollarSignIcon`      | `DollarCircleIcon`      |
+| `SquareArrowOutUpRightIcon`                        | `ExternalLinkIcon`      |
+| `FileWarningIcon`                                  | `FileAlertIcon`         |
+| `FileInputIcon`                                    | `FileDownIcon`          |
+| `FilePenLineIcon`                                  | `FilePenIcon`           |
+| `FilePlus2Icon`                                    | `FilePlusIcon`          |
+| `FileStackIcon`                                    | `FilesIcon`             |
+| `FlaskConicalIcon`                                 | `FlaskIcon`             |
+| `FolderInputIcon`                                  | `FolderDownIcon`        |
+| `GripVerticalIcon`                                 | `GripIcon`              |
+| `HouseIcon`                                        | `HomeIcon`              |
+| `SquareKanbanIcon`                                 | `KanbanIcon`            |
+| `PanelTopIcon`, `PanelsTopLeftIcon`                | `LayoutIcon`            |
+| `LibraryBigIcon`                                   | `LibraryIcon`           |
+| `Link2Icon`                                        | `LinkIcon`              |
+| `LockKeyholeIcon`                                  | `LockIcon`              |
+| `MailPlusIcon`                                     | `MailIcon`              |
+| `Maximize2Icon`                                    | `MaximizeIcon`          |
+| `MessageCircleQuestionIcon`                        | `MessageHelpIcon`       |
+| `MessageCircleIcon`, `MessageSquareTextIcon`       | `MessageIcon`           |
+| `MessageSquarePlusIcon`                            | `MessagePlusIcon`       |
+| `Minimize2Icon`                                    | `MinimizeIcon`          |
+| `EllipsisVerticalIcon`                             | `MoreVerticalIcon`      |
+| `NotebookPenIcon`                                  | `NotebookIcon`          |
+| `BoxIcon`                                          | `PackageIcon`           |
+| `TreePalmIcon`                                     | `PalmtreeIcon`          |
+| `PanelRightOpenIcon`                               | `PanelRightIcon`        |
+| `CirclePauseIcon`                                  | `PauseCircleIcon`       |
+| `PenLineIcon`                                      | `PencilIcon`            |
+| `BadgePercentIcon`                                 | `PercentCircleIcon`     |
+| `CircleFadingPlusIcon`                             | `PlusCircleIcon`        |
+| `ReceiptTextIcon`                                  | `ReceiptIcon`           |
+| `BetweenHorizontalEndIcon`                         | `RowInsertBottomIcon`   |
+| `BetweenHorizontalStartIcon`                       | `RowInsertTopIcon`      |
+| `Rows3Icon`                                        | `RowsIcon`              |
+| `ScrollTextIcon`                                   | `ScrollIcon`            |
+| `SquareDashedIcon`, `SquareDashedMousePointerIcon` | `SelectAreaIcon`        |
+| `CogIcon`                                          | `SettingsIcon`          |
+| `Share2Icon`                                       | `ShareIcon`             |
+| `ShieldQuestionIcon`                               | `ShieldHelpIcon`        |
+| `ArrowDownAzIcon`                                  | `SortIcon`              |
+| `PencilSparklesIcon`                               | `SparklesIcon`          |
+| `TablePropertiesIcon`                              | `TableIcon`             |
+| `GoalIcon`                                         | `TargetIcon`            |
+| `SquareTerminalIcon`                               | `TerminalIcon`          |
+| `WholeWordIcon`                                    | `TypeIcon`              |
+| `Undo2Icon`, `UndoDotIcon`                         | `UndoIcon`              |
+| `UserRoundCheckIcon`                               | `UserCheckIcon`         |
+| `UserRoundIcon`                                    | `UserIcon`              |
+| `UserRoundXIcon`                                   | `UserXIcon`             |
+| `UsersRoundIcon`                                   | `UsersIcon`             |
+| `Volume2Icon`                                      | `VolumeIcon`            |
+| `VolumeXIcon`                                      | `VolumeOffIcon`         |
+| `RabbitIcon`                                       | `FastForwardIcon`       |
+| `MoveDiagonal2Icon`                                | `ResizeIcon`            |
+| `MessageSquareDashedIcon`                          | `MessageDashedIcon`     |
+| `RotateCcwSquareIcon`                              | `RotateDeviceIcon`      |
 
 ## From 0.5 to 0.6
 
 0.6 is lighter and follows shadcn's "rhea" style more closely. Check these in the app:
 
 - `bg-card` without a border: it is now the colour of the page. Use `Card`, `border` or `bg-muted`.
+- `bg-background` as a box inside a `Card`: both are white now. Use `bg-muted` or `border`.
+- `bg-muted/30` to `/60` as the fill of a box: `muted` is so light that a share of it cannot be seen. Use `bg-muted`. As a hover, `/50` is fine.
+- A bar or track in `bg-muted`: use `bg-border`, as `Progress` does.
 - `bg-input/50` and the like: `input` is already see-through, so use `bg-input`.
 - `<Slider>` with `children` (tick marks) is a type error. The slider is the plain one of shadcn; an app that wants another look makes its own.
 - `variant="outline"` on the button of an `Alert`: use `secondary` in `AlertAction`.
