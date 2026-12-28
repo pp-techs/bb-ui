@@ -120,7 +120,6 @@ The kit no longer installs `lucide-react`. An app that imports it must list it i
 | `UsersRoundIcon`                                   | `UsersIcon`             |
 | `Volume2Icon`                                      | `VolumeIcon`            |
 | `VolumeXIcon`                                      | `VolumeOffIcon`         |
-| `RabbitIcon`                                       | `FastForwardIcon`       |
 | `MoveDiagonal2Icon`                                | `ResizeIcon`            |
 | `MessageSquareDashedIcon`                          | `MessageDashedIcon`     |
 | `RotateCcwSquareIcon`                              | `RotateDeviceIcon`      |
