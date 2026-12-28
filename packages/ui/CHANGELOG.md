@@ -1,5 +1,11 @@
 # @pp-techs/bb-ui
 
+## 0.8.0
+
+### Minor Changes
+
+- 8de07f3: New icon `RabbitIcon`, for a mode that goes on without asking. The migration notes no longer send it to `FastForwardIcon`.
+
 ## 0.7.0
 
 ### Minor Changes
