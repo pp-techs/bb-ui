@@ -26,14 +26,14 @@ Colour tokens (each also has a `-foreground` text colour where it is a surface):
 | `control`                                                               | The edge of an app's own control that must stand out (3:1). The kit's do not use it.                 |
 | `destructive`, `success`, `warning`, `info`                             | Statuses, as text and icons.                                                                         |
 | `destructive-subtle`, `success-subtle`, `warning-subtle`, `info-subtle` | The fill behind a status.                                                                            |
-| `link`, `icon-accent`                                                   | Links; the coloured detail of PP icons.                                                              |
+| `link`                                                                  | Links.                                                                                               |
 | `border`                                                                | Hairlines between rows.                                                                              |
 | `ring`, `ring-soft`                                                     | The thin focus line; `ring-soft` is not used by the kit any more.                                    |
 | `overlay`                                                               | What dims the page behind a dialog.                                                                  |
 | `chart-1` … `chart-5`                                                   | Data colours.                                                                                        |
 | `sidebar` and `sidebar-*`                                               | The sidebar's own surface, text, accent, border and ring.                                            |
 
-`primary-hover`, `link`, `icon-accent` and the sidebar's primary follow `--primary`; `ring-soft` and the sidebar's ring follow `--ring`. A brand that changes those two (and `--primary-foreground`) gets the rest.
+`primary-hover`, `link` and the sidebar's primary follow `--primary`; `ring-soft` and the sidebar's ring follow `--ring`. A brand that changes those two (and `--primary-foreground`) gets the rest.
 
 ## Radius
 

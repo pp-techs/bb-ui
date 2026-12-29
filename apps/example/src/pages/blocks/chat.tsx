@@ -1,11 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
   BotIcon,
   DownloadIcon,
   FileTextIcon,
   ImageIcon,
+  ArrowUpIcon,
   PaperclipIcon,
-  SendIcon,
   StarIcon,
 } from "@pp-techs/bb-ui/icons";
 import {
@@ -24,7 +24,7 @@ import {
   InputGroup,
   InputGroupAddon,
   InputGroupButton,
-  InputGroupInput,
+  InputGroupTextarea,
 } from "@pp-techs/bb-ui/components/input-group";
 import {
   Message,
@@ -79,6 +79,13 @@ export function ChatPage() {
       ]);
       setThinking(false);
     }, 1600);
+  }
+
+  // Enter sends, Shift+Enter starts a line. Enter that ends an IME word does neither.
+  function sendOnEnter(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key !== "Enter" || event.shiftKey || event.nativeEvent.isComposing) return;
+    event.preventDefault();
+    event.currentTarget.form?.requestSubmit();
   }
 
   return (
@@ -162,26 +169,29 @@ export function ChatPage() {
           <MessageScrollerButton />
         </MessageScroller>
       </MessageScrollerProvider>
-      <form onSubmit={send} className="border-t p-4">
-        <InputGroup>
-          <InputGroupAddon>
-            <PaperclipIcon />
-          </InputGroupAddon>
-          <InputGroupInput
+      <form onSubmit={send} className="px-6 pb-4">
+        {/* The composer floats like a card: corners of a menu, buttons with the corners of a control. */}
+        <InputGroup className="rounded-xl bg-card shadow-md">
+          <InputGroupTextarea
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={sendOnEnter}
             placeholder="Write a message"
             aria-label="Message"
+            className="min-h-12 px-4 pt-3 text-base"
           />
-          <InputGroupAddon align="inline-end">
+          <InputGroupAddon align="block-end" className="justify-between px-1.5 pb-1.5">
+            <InputGroupButton size="icon-sm" aria-label="Attach a file">
+              <PaperclipIcon />
+            </InputGroupButton>
             <InputGroupButton
               type="submit"
               variant="default"
-              size="icon-xs"
+              size="icon-sm"
               aria-label="Send"
               disabled={!draft.trim() || thinking}
             >
-              <SendIcon />
+              <ArrowUpIcon />
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

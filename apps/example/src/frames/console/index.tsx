@@ -67,7 +67,7 @@ export function ConsoleFrame({ path, navigate }: { path: string; navigate: (id: 
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg">
-                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground [--icon-accent:currentColor]">
+                <span className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-primary-foreground">
                   <BuildingIcon />
                 </span>
                 <span className="flex min-w-0 flex-1 flex-col leading-tight">
@@ -76,7 +76,7 @@ export function ConsoleFrame({ path, navigate }: { path: string; navigate: (id: 
                     {people.length} people
                   </span>
                 </span>
-                <ChevronsUpDownIcon className="text-muted-foreground" />
+                <ChevronsUpDownIcon className="size-4 text-muted-foreground" />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

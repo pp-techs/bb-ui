@@ -94,6 +94,13 @@ export type NavPage = {
   Component: ComponentType;
 };
 
+export type ComponentPage = NavPage & {
+  /** What it is for, in a few words. */
+  description: string;
+};
+
+export type ComponentGroup = { title: string; pages: ComponentPage[] };
+
 export type BlockPage = NavPage & {
   description: string;
   icon: ComponentType<{ className?: string }>;
@@ -108,75 +115,407 @@ export const guidePages: NavPage[] = [
   { id: "guide-theming", title: "Theming and rules", Component: ThemingPage },
 ];
 
-/** One page per component of the package, in alphabetical order. */
-export const componentPages: NavPage[] = [
-  { id: "accordion", title: "Accordion", Component: AccordionPage },
-  { id: "alert", title: "Alert", Component: AlertPage },
-  { id: "alert-dialog", title: "Alert dialog", Component: AlertDialogPage },
-  { id: "app-shell", title: "App shell", Component: AppShellPage },
-  { id: "aspect-ratio", title: "Aspect ratio", Component: AspectRatioPage },
-  { id: "attachment", title: "Attachment", Component: AttachmentPage },
-  { id: "avatar", title: "Avatar", Component: AvatarPage },
-  { id: "badge", title: "Badge", Component: BadgePage },
-  { id: "breadcrumb", title: "Breadcrumb", Component: BreadcrumbPage },
-  { id: "bubble", title: "Bubble", Component: BubblePage },
-  { id: "button", title: "Button", Component: ButtonPage },
-  { id: "button-group", title: "Button group", Component: ButtonGroupPage },
-  { id: "calendar", title: "Calendar", Component: CalendarPage },
-  { id: "card", title: "Card", Component: CardPage },
-  { id: "carousel", title: "Carousel", Component: CarouselPage },
-  { id: "chart", title: "Chart", Component: ChartPage },
-  { id: "checkbox", title: "Checkbox", Component: CheckboxPage },
-  { id: "code-block", title: "Code block", Component: CodeBlockPage },
-  { id: "collapsible", title: "Collapsible", Component: CollapsiblePage },
-  { id: "combobox", title: "Combobox", Component: ComboboxPage },
-  { id: "command", title: "Command", Component: CommandPage },
-  { id: "context-menu", title: "Context menu", Component: ContextMenuPage },
-  { id: "dialog", title: "Dialog", Component: DialogPage },
-  { id: "direction", title: "Direction", Component: DirectionPage },
-  { id: "drawer", title: "Drawer", Component: DrawerPage },
-  { id: "dropdown-menu", title: "Dropdown menu", Component: DropdownMenuPage },
-  { id: "empty", title: "Empty", Component: EmptyPage },
-  { id: "field", title: "Field", Component: FieldPage },
-  { id: "hover-card", title: "Hover card", Component: HoverCardPage },
-  { id: "input", title: "Input", Component: InputPage },
-  { id: "input-group", title: "Input group", Component: InputGroupPage },
-  { id: "input-otp", title: "Input OTP", Component: InputOtpPage },
-  { id: "item", title: "Item", Component: ItemPage },
-  { id: "kbd", title: "Kbd", Component: KbdPage },
-  { id: "label", title: "Label", Component: LabelPage },
-  { id: "marker", title: "Marker", Component: MarkerPage },
-  { id: "menubar", title: "Menubar", Component: MenubarPage },
-  { id: "message", title: "Message", Component: MessagePage },
-  { id: "message-scroller", title: "Message scroller", Component: MessageScrollerPage },
-  { id: "native-select", title: "Native select", Component: NativeSelectPage },
-  { id: "navigation-menu", title: "Navigation menu", Component: NavigationMenuPage },
-  { id: "page-header", title: "Page header", Component: PageHeaderPage },
-  { id: "pagination", title: "Pagination", Component: PaginationPage },
-  { id: "popover", title: "Popover", Component: PopoverPage },
-  { id: "progress", title: "Progress", Component: ProgressPage },
-  { id: "questionnaire", title: "Questionnaire", Component: QuestionnairePage },
-  { id: "radio-group", title: "Radio group", Component: RadioGroupPage },
-  { id: "resizable", title: "Resizable", Component: ResizablePage },
-  { id: "scroll-area", title: "Scroll area", Component: ScrollAreaPage },
-  { id: "select", title: "Select", Component: SelectPage },
-  { id: "separator", title: "Separator", Component: SeparatorPage },
-  { id: "sheet", title: "Sheet", Component: SheetPage },
-  { id: "sidebar", title: "Sidebar", Component: SidebarPage },
-  { id: "skeleton", title: "Skeleton", Component: SkeletonPage },
-  { id: "slider", title: "Slider", Component: SliderPage },
-  { id: "sonner", title: "Sonner", Component: SonnerPage },
-  { id: "spinner", title: "Spinner", Component: SpinnerPage },
-  { id: "switch", title: "Switch", Component: SwitchPage },
-  { id: "table", title: "Table", Component: TablePage },
-  { id: "tabs", title: "Tabs", Component: TabsPage },
-  { id: "textarea", title: "Textarea", Component: TextareaPage },
-  { id: "toggle", title: "Toggle", Component: TogglePage },
-  { id: "toggle-group", title: "Toggle group", Component: ToggleGroupPage },
-  { id: "tooltip", title: "Tooltip", Component: TooltipPage },
-  { id: "trace", title: "Trace", Component: TracePage },
-  { id: "ui-labels", title: "Ui labels", Component: UiLabelsPage },
+/** The components by what they are for, as in the sidebar and on the overview. */
+export const componentGroups: ComponentGroup[] = [
+  {
+    title: "Actions",
+    pages: [
+      { id: "button", title: "Button", description: "Starts an action", Component: ButtonPage },
+      {
+        id: "button-group",
+        title: "Button group",
+        description: "Related buttons as one control",
+        Component: ButtonGroupPage,
+      },
+      {
+        id: "toggle",
+        title: "Toggle",
+        description: "A button that stays on or off",
+        Component: TogglePage,
+      },
+      {
+        id: "toggle-group",
+        title: "Toggle group",
+        description: "Pick one or more of a small set",
+        Component: ToggleGroupPage,
+      },
+    ],
+  },
+  {
+    title: "Forms",
+    pages: [
+      {
+        id: "field",
+        title: "Field",
+        description: "Label, hint and error around a control",
+        Component: FieldPage,
+      },
+      { id: "label", title: "Label", description: "The name of a control", Component: LabelPage },
+      { id: "input", title: "Input", description: "One line of text", Component: InputPage },
+      {
+        id: "textarea",
+        title: "Textarea",
+        description: "Several lines of text",
+        Component: TextareaPage,
+      },
+      {
+        id: "input-group",
+        title: "Input group",
+        description: "A field with icons, units or buttons",
+        Component: InputGroupPage,
+      },
+      {
+        id: "input-otp",
+        title: "Input OTP",
+        description: "One-time code",
+        Component: InputOtpPage,
+      },
+      { id: "select", title: "Select", description: "Pick one of a few", Component: SelectPage },
+      {
+        id: "native-select",
+        title: "Native select",
+        description: "The select of the browser",
+        Component: NativeSelectPage,
+      },
+      {
+        id: "combobox",
+        title: "Combobox",
+        description: "Pick from a long list by typing",
+        Component: ComboboxPage,
+      },
+      {
+        id: "checkbox",
+        title: "Checkbox",
+        description: "Yes or no, sent later",
+        Component: CheckboxPage,
+      },
+      {
+        id: "radio-group",
+        title: "Radio group",
+        description: "Pick one of 2 to 5, all visible",
+        Component: RadioGroupPage,
+      },
+      {
+        id: "switch",
+        title: "Switch",
+        description: "A setting that applies at once",
+        Component: SwitchPage,
+      },
+      {
+        id: "slider",
+        title: "Slider",
+        description: "A rough number or a range",
+        Component: SliderPage,
+      },
+      {
+        id: "calendar",
+        title: "Calendar",
+        description: "Pick a date or a period",
+        Component: CalendarPage,
+      },
+    ],
+  },
+  {
+    title: "Menus",
+    pages: [
+      {
+        id: "dropdown-menu",
+        title: "Dropdown menu",
+        description: "Actions behind a button",
+        Component: DropdownMenuPage,
+      },
+      {
+        id: "context-menu",
+        title: "Context menu",
+        description: "Actions on right click",
+        Component: ContextMenuPage,
+      },
+      {
+        id: "menubar",
+        title: "Menubar",
+        description: "The menu bar of an app",
+        Component: MenubarPage,
+      },
+      {
+        id: "command",
+        title: "Command",
+        description: "Search and run actions",
+        Component: CommandPage,
+      },
+    ],
+  },
+  {
+    title: "Overlays",
+    pages: [
+      {
+        id: "dialog",
+        title: "Dialog",
+        description: "A short task over the page",
+        Component: DialogPage,
+      },
+      {
+        id: "alert-dialog",
+        title: "Alert dialog",
+        description: "Confirm something final",
+        Component: AlertDialogPage,
+      },
+      {
+        id: "sheet",
+        title: "Sheet",
+        description: "A form or details beside the page",
+        Component: SheetPage,
+      },
+      {
+        id: "drawer",
+        title: "Drawer",
+        description: "A panel from the edge, for phones",
+        Component: DrawerPage,
+      },
+      {
+        id: "popover",
+        title: "Popover",
+        description: "Content next to its trigger",
+        Component: PopoverPage,
+      },
+      {
+        id: "hover-card",
+        title: "Hover card",
+        description: "A preview on hover",
+        Component: HoverCardPage,
+      },
+      {
+        id: "tooltip",
+        title: "Tooltip",
+        description: "A few words about an icon",
+        Component: TooltipPage,
+      },
+    ],
+  },
+  {
+    title: "Navigation",
+    pages: [
+      { id: "tabs", title: "Tabs", description: "Views of the same thing", Component: TabsPage },
+      {
+        id: "breadcrumb",
+        title: "Breadcrumb",
+        description: "The path to this page",
+        Component: BreadcrumbPage,
+      },
+      {
+        id: "pagination",
+        title: "Pagination",
+        description: "Pages of a long list",
+        Component: PaginationPage,
+      },
+      {
+        id: "navigation-menu",
+        title: "Navigation menu",
+        description: "The top menu of a site",
+        Component: NavigationMenuPage,
+      },
+    ],
+  },
+  {
+    title: "Layout",
+    pages: [
+      {
+        id: "app-shell",
+        title: "App shell",
+        description: "The frame of a console app",
+        Component: AppShellPage,
+      },
+      {
+        id: "sidebar",
+        title: "Sidebar",
+        description: "The parts of a side menu",
+        Component: SidebarPage,
+      },
+      {
+        id: "page-header",
+        title: "Page header",
+        description: "Title and actions of a page",
+        Component: PageHeaderPage,
+      },
+      {
+        id: "card",
+        title: "Card",
+        description: "A group of content on a surface",
+        Component: CardPage,
+      },
+      {
+        id: "accordion",
+        title: "Accordion",
+        description: "Sections that fold, as a list",
+        Component: AccordionPage,
+      },
+      {
+        id: "collapsible",
+        title: "Collapsible",
+        description: "One part that folds",
+        Component: CollapsiblePage,
+      },
+      {
+        id: "resizable",
+        title: "Resizable",
+        description: "Panels resized by dragging",
+        Component: ResizablePage,
+      },
+      {
+        id: "scroll-area",
+        title: "Scroll area",
+        description: "A region with its own scrollbar",
+        Component: ScrollAreaPage,
+      },
+      {
+        id: "separator",
+        title: "Separator",
+        description: "A line between content",
+        Component: SeparatorPage,
+      },
+      {
+        id: "aspect-ratio",
+        title: "Aspect ratio",
+        description: "Keeps the shape of media",
+        Component: AspectRatioPage,
+      },
+    ],
+  },
+  {
+    title: "Data display",
+    pages: [
+      {
+        id: "item",
+        title: "Item",
+        description: "A row with picture, text and actions",
+        Component: ItemPage,
+      },
+      { id: "table", title: "Table", description: "Rows and columns", Component: TablePage },
+      {
+        id: "chart",
+        title: "Chart",
+        description: "Graphs in the theme colours",
+        Component: ChartPage,
+      },
+      {
+        id: "avatar",
+        title: "Avatar",
+        description: "A person or an account",
+        Component: AvatarPage,
+      },
+      { id: "badge", title: "Badge", description: "A state or a count", Component: BadgePage },
+      { id: "kbd", title: "Kbd", description: "A key of the keyboard", Component: KbdPage },
+      {
+        id: "carousel",
+        title: "Carousel",
+        description: "Slides to page through",
+        Component: CarouselPage,
+      },
+    ],
+  },
+  {
+    title: "Feedback",
+    pages: [
+      {
+        id: "alert",
+        title: "Alert",
+        description: "A message that stays on the page",
+        Component: AlertPage,
+      },
+      {
+        id: "sonner",
+        title: "Sonner",
+        description: "A toast after an action",
+        Component: SonnerPage,
+      },
+      {
+        id: "progress",
+        title: "Progress",
+        description: "How far a task has got",
+        Component: ProgressPage,
+      },
+      {
+        id: "spinner",
+        title: "Spinner",
+        description: "Loading, length unknown",
+        Component: SpinnerPage,
+      },
+      {
+        id: "skeleton",
+        title: "Skeleton",
+        description: "Loading, layout known",
+        Component: SkeletonPage,
+      },
+      { id: "empty", title: "Empty", description: "Nothing here yet", Component: EmptyPage },
+    ],
+  },
+  {
+    title: "Chat and agents",
+    pages: [
+      {
+        id: "message",
+        title: "Message",
+        description: "One turn of a conversation",
+        Component: MessagePage,
+      },
+      {
+        id: "bubble",
+        title: "Bubble",
+        description: "The coloured shape of a message",
+        Component: BubblePage,
+      },
+      {
+        id: "message-scroller",
+        title: "Message scroller",
+        description: "The scrolling transcript",
+        Component: MessageScrollerPage,
+      },
+      {
+        id: "attachment",
+        title: "Attachment",
+        description: "A file or an image",
+        Component: AttachmentPage,
+      },
+      {
+        id: "marker",
+        title: "Marker",
+        description: "A divider or a status line",
+        Component: MarkerPage,
+      },
+      { id: "trace", title: "Trace", description: "The steps of an agent", Component: TracePage },
+      {
+        id: "code-block",
+        title: "Code block",
+        description: "Code with a copy button",
+        Component: CodeBlockPage,
+      },
+      {
+        id: "questionnaire",
+        title: "Questionnaire",
+        description: "A few questions in a row",
+        Component: QuestionnairePage,
+      },
+    ],
+  },
+  {
+    title: "Utilities",
+    pages: [
+      {
+        id: "direction",
+        title: "Direction",
+        description: "Right-to-left text",
+        Component: DirectionPage,
+      },
+      {
+        id: "ui-labels",
+        title: "Ui labels",
+        description: "Texts the components render, translated",
+        Component: UiLabelsPage,
+      },
+    ],
+  },
 ];
+
+export const componentPages: ComponentPage[] = componentGroups.flatMap((group) => group.pages);
 
 /** Larger compositions that put several components together with fake data. */
 export const blockPages: BlockPage[] = [

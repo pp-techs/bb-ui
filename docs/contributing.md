@@ -16,8 +16,7 @@ Needs Node 24 and the Vite+ CLI (`vp`). The package builds with `vp pack` (tsdow
 ```
 packages/ui/src/components   one file per component
 packages/ui/src/lib          cn, clipboard
-packages/ui/icons            the PP icons as SVG, exported from Figma
-packages/ui/src/icons        the same icons as components (generated)
+packages/ui/src/icons        our names for Hugeicons, and the icons we draw ourselves
 packages/ui/src/hooks        use-mobile
 packages/ui/src/styles       globals.css: tokens, fonts, Tailwind setup
 apps/example                 every component and block, running
@@ -44,7 +43,7 @@ cd packages/ui
 pnpm dlx shadcn@latest add <name>
 ```
 
-The CLI writes into `src/components` (`components.json`, style `base-rhea`). Then: switch its imports to relative paths and its icons to `../icons`, bring borders, corners and focus in line with [ui-guidelines.md](ui-guidelines.md#surfaces), format with `vp check --fix`, check [shadcn-differences.md](shadcn-differences.md) in case you overwrote a customised component, add its page in the example app and a nav entry in `apps/example/src/nav.ts`, and add a changeset.
+The CLI writes into `src/components` (`components.json`, style `base-rhea`). Then: switch its imports to relative paths and its icons to `../icons`, bring borders, corners and focus in line with [ui-guidelines.md](ui-guidelines.md#surfaces), format with `vp check --fix`, check [shadcn-differences.md](shadcn-differences.md) in case you overwrote a customised component, add its page in the example app, an entry in the right group of `apps/example/src/nav.ts` and a small picture in `component-previews.tsx`, and add a changeset.
 
 Components that are not from shadcn (chat blocks) follow the same shape: parts named `Parent` + `Part`, `data-slot` on every part, `className` merged with `cn`, props spread last.
 
@@ -53,8 +52,17 @@ Components that are not from shadcn (chat blocks) follow the same shape: parts n
 The Figma file "BB UI" is the source: change the variable there first, then the code. `docs/design/` holds the last capture: `design-map.md` says which Figma name is which code name, `tokens.dtcg.json` the values, `design-kit.md` the anatomy (not committed: it is a dump of the whole file). All three are written by the `/djp-figma:figma-ds-map` skill.
 
 - A base colour (`blue/600`): refresh `tokens.dtcg.json`, then `vp run build-tokens` rewrites `src/styles/tokens.generated.css`.
-- An icon: put its SVG from Figma in `packages/ui/icons` (24 × 24, filled paths, the accent as `var(--icon-accent)`) and run `vp run build-icons`.
+- An icon: see [Icons](#icons).
 - What a colour is for: edit the variables in `src/styles/globals.css`. Light and dark change together: check contrast of every changed `*-foreground` in both. A change to the default theme restyles every product, so it is a `minor` or `major` change with a clear changeset.
+
+### Icons
+
+The icons are the free set of Hugeicons (`@hugeicons/core-free-icons`, MIT) under our own names, in `packages/ui/src/icons/index.tsx`. Never copy one from Hugeicons Pro: it has another license.
+
+- **Add one:** import it and add a `createIcon` line. Put its name in a group of `apps/example/src/data/icon-groups.ts`. Look at the drawing, not only the name: `ArrowLeft01` is a chevron and `Lock` a round padlock.
+- **The set has none:** draw it in `custom.ts`, from the parts of a neighbour: a 1.5px line, round ends, soft corners. A corner with a tail means a chat bubble, so only the `message` icons have one.
+- **Update the package** on purpose (the version is pinned): a new version can redraw icons in every product.
+- Add the same icon to the page Icons of the Figma file, with its lines outlined, so instances keep their fill.
 
 ## Upgrading shadcn or Base UI
 
