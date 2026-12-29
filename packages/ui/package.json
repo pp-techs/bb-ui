@@ -10,7 +10,8 @@
   },
   "files": [
     "dist",
-    "src/styles"
+    "src/styles",
+    "THIRD_PARTY_LICENSES.md"
   ],
   "type": "module",
   "sideEffects": [
@@ -47,6 +48,7 @@
     "@fontsource-variable/geist": "catalog:",
     "@fontsource-variable/geist-mono": "catalog:",
     "@fontsource-variable/source-serif-4": "catalog:",
+    "@hugeicons/core-free-icons": "catalog:",
     "class-variance-authority": "catalog:",
     "cmdk": "catalog:",
     "cn": "catalog:",

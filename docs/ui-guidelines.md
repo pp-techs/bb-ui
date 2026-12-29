@@ -81,12 +81,15 @@ The example site has a whole console app to copy from: **Blocks › Console app*
 
 **Button size.** `default` and `sm` are both 28px high, in a page header as in a row, like fields and selects, so a line of controls is even. `lg` (36px) is for the one button of a sign-in page. An icon alone is `icon` or `icon-sm` (28px), `icon-xs` (24px) inside a dense row. The variant says how much a button matters.
 
+**Icon size.** A 20px box with a 17px drawing (`size-5 p-[1.5px]`) in icon buttons, in the rows of menus and in the sidebar, because Hugeicons fill their box to the edge; 16px beside the text of a button, in a field, for chevrons and for checks. The kit sets these, so an icon needs a `size-*` only to differ.
+
 ## Layout and spacing
 
 - Console apps use `AppShell` and start each page with `PageHeader`. Do not write your own shell, top bar or page title: the shared ones keep every product at the same compact density.
 - An app's CSS changes brand colours at most (`--primary`, `--primary-foreground`, `--ring`). Do not override surfaces, sizes or component internals (`[data-slot=…]`) in an app; a change that every app needs belongs in the kit.
 - Use the Tailwind scale; stay on `gap-2`, `gap-3`, `gap-4`, `gap-6` inside a view and `p-4` / `p-6` for surfaces, so screens line up with the components. Scale values also follow the density preset (`data-density`); `px` and arbitrary sizes (`h-[38px]`) do not, so they break compact and large.
 - Use `rounded-*` utilities, never fixed pixel radii. They scale with `--radius`, so a theme can round the whole product at once.
+- A box around a control shares its centre: the corner of the box is the corner of the control plus the gap between them. A menu is `rounded-xl` (14px) = `rounded-md` rows (8px) + `p-1.5` (6px); a control 1px inside a track is `rounded-(--radius-inner)`.
 - Use theme colours (`bg-card`, `text-muted-foreground`, `border-border`), never hex or Tailwind palette colours (`text-gray-500`). Theme colours follow dark mode and custom themes; palette colours do not.
 - Text sizes come from the Tailwind scale (`text-sm`, `text-base`); they follow the person's text-size setting through `--font-scale`. Do not set `px` font sizes.
 

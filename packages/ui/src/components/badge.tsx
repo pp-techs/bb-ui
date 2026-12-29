@@ -8,17 +8,16 @@ const badgeVariants = cva(
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-primary-foreground [--icon-accent:currentColor] [a]:hover:bg-primary-hover",
+        default: "bg-primary text-primary-foreground [a]:hover:bg-primary-hover",
         secondary: "bg-secondary text-muted-foreground [a]:hover:bg-secondary-hover",
         destructive:
-          "bg-destructive-subtle text-destructive [--icon-accent:currentColor] focus-visible:ring-destructive [a]:hover:bg-destructive-subtle-hover",
-        success: "bg-success-subtle text-success [--icon-accent:currentColor]",
-        warning: "bg-warning-subtle text-warning [--icon-accent:currentColor]",
-        info: "bg-info-subtle text-info [--icon-accent:currentColor]",
+          "bg-destructive-subtle text-destructive focus-visible:ring-destructive [a]:hover:bg-destructive-subtle-hover",
+        success: "bg-success-subtle text-success",
+        warning: "bg-warning-subtle text-warning",
+        info: "bg-info-subtle text-info",
         outline: "border-border text-foreground [a]:hover:bg-accent",
         ghost: "hover:bg-accent",
-        link: "text-link [--icon-accent:currentColor] underline-offset-4 hover:underline",
+        link: "text-link underline-offset-4 hover:underline",
       },
     },
     defaultVariants: {

@@ -9,9 +9,9 @@
 | Design dir | docs/design |
 | Token output | packages/ui/src/styles/tokens.generated.css |
 | Components dir | packages/ui/src/components |
-| Mapped at | 2026-12-28 |
+| Mapped at | 2026-12-29 |
 
-Figma is the source. Where a name existed on both sides with two values, the Figma value won (decided 2026-12-28) and `packages/ui/src/styles/globals.css` was changed by hand. Base colours are written by `vp run build-tokens`; what a colour is for lives in `globals.css`.
+Figma is the source. Where a name existed on both sides with two values, the Figma value won (decided 2026-12-28) and `packages/ui/src/styles/globals.css` was changed by hand. Two things differ on purpose: Figma cannot set weight 435, so the text of buttons and menu rows is Regular there; and an icon in a 20px box is drawn as a 17px icon with 1.5px more padding and gap. Base colours are written by `vp run build-tokens`; what a colour is for lives in `globals.css`.
 
 ## Tokens
 | Kind | Collection | Figma token | Mode | Code reference | Origin |
@@ -62,8 +62,8 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Semantic | ring | Dark | `var(--ring)` | existing |
 | variable | Semantic | overlay | Light | `var(--overlay)` | existing |
 | variable | Semantic | overlay | Dark | `var(--overlay)` | existing |
-| variable | Semantic | icon-accent | Light | `var(--icon-accent)` (follows `--primary` and `--ring`) | existing |
-| variable | Semantic | icon-accent | Dark | `var(--icon-accent)` (follows `--primary` and `--ring`) | existing |
+| variable | Semantic | icon-accent | Light | no code token: icons are in one colour | unmapped |
+| variable | Semantic | icon-accent | Dark | no code token: icons are in one colour | unmapped |
 | variable | Semantic | card-foreground | Light | `var(--card-foreground)` | existing |
 | variable | Semantic | card-foreground | Dark | `var(--card-foreground)` | existing |
 | variable | Semantic | popover-foreground | Light | `var(--popover-foreground)` | existing |
@@ -104,7 +104,7 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Semantic | chart-4 | Dark | `var(--chart-4)` | existing |
 | variable | Semantic | chart-5 | Light | `var(--chart-5)` | existing |
 | variable | Semantic | chart-5 | Dark | `var(--chart-5)` | existing |
-| variable | Semantic | input | Light | `var(--input)` (`--foreground` at 6%) | existing |
+| variable | Semantic | input | Light | `var(--input)` (`--foreground` at 5%) | existing |
 | variable | Semantic | input | Dark | `var(--input)` (`--foreground` at 7%) | existing |
 | variable | Semantic | ring-soft | Light | `var(--ring-soft)` (`--ring` at 25%) | existing |
 | variable | Semantic | ring-soft | Dark | `var(--ring-soft)` (`--ring` at 25%) | existing |

@@ -1,51 +1,94 @@
 import { useState } from "react";
 import * as icons from "@pp-techs/bb-ui/icons";
-import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupInput,
-} from "@pp-techs/bb-ui/components/input-group";
+import { Empty, EmptyDescription, EmptyHeader, EmptyTitle } from "@pp-techs/bb-ui/components/empty";
 
 import { DemoSection } from "../../components/demo-section";
+import { GroupFilter } from "../../components/group-filter";
+import { iconGroups } from "../../data/icon-groups";
 
-const all = Object.entries(icons);
+/** `arrow-down` is exported as `ArrowDownIcon`. */
+const exportName = (name: string) =>
+  `${name.replace(/(^|-)(\w)/g, (_, _dash, char: string) => char.toUpperCase())}Icon`;
+
+const grouped = iconGroups.map(({ title, names }) => ({
+  title,
+  names: names.split(" ").map(exportName),
+}));
+const known = new Set(grouped.flatMap((group) => group.names));
+const other = Object.keys(icons).filter((name) => !known.has(name));
+const groups = other.length ? [...grouped, { title: "Other", names: other }] : grouped;
+const count = Object.keys(icons).length;
 
 export function IconsPage() {
   const [query, setQuery] = useState("");
-  const found = all.filter(([name]) => name.toLowerCase().includes(query.trim().toLowerCase()));
+  const [group, setGroup] = useState("");
+  const words = query
+    .toLowerCase()
+    .split(/[\s-]+/)
+    .filter(Boolean);
+  const found = groups
+    .filter(({ title }) => !group || title === group)
+    .map(({ title, names }) => ({
+      title,
+      names: names.filter((name) => words.every((word) => name.toLowerCase().includes(word))),
+    }))
+    .filter(({ names }) => names.length > 0);
   return (
     <>
       <DemoSection
         title="PP icons"
-        description={`${all.length} icons drawn for PP products. Each has one detail in the accent colour. Import them by name from @pp-techs/bb-ui/icons.`}
-        className="flex-col items-stretch"
+        description={`${count} icons in one colour, from the free set of Hugeicons. Import them by name from @pp-techs/bb-ui/icons.`}
+        className="flex-col items-stretch gap-6"
       >
-        <InputGroup className="max-w-xs">
-          <InputGroupAddon>
-            <icons.SearchIcon />
-          </InputGroupAddon>
-          <InputGroupInput
-            aria-label="Search icons"
-            placeholder="Search icons"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-          />
-        </InputGroup>
-        <ul className="grid content-start items-start grid-cols-[repeat(auto-fill,minmax(--spacing(28),1fr))] gap-2">
-          {found.map(([name, Icon]) => (
-            <li
-              key={name}
-              className="flex min-w-0 flex-col items-center gap-2 rounded-lg bg-muted/50 px-2 py-4"
-            >
-              <Icon className="size-6" />
-              <span className="max-w-full truncate text-xs text-muted-foreground">{name}</span>
-            </li>
-          ))}
-        </ul>
+        <GroupFilter
+          label="Search icons"
+          query={query}
+          onQueryChange={setQuery}
+          groups={groups.map(({ title }) => title)}
+          group={group}
+          onGroupChange={setGroup}
+        />
+        {found.map(({ title, names }) => (
+          <section key={title} className="flex flex-col gap-2">
+            <h3 className="text-sm font-medium">
+              {title} <span className="font-normal text-muted-foreground">{names.length}</span>
+            </h3>
+            <ul className="grid grid-cols-[repeat(auto-fill,minmax(--spacing(28),1fr))] gap-2">
+              {names.map((name) => {
+                const Icon = icons[name as keyof typeof icons];
+                return (
+                  <li
+                    key={name}
+                    className="flex min-w-0 flex-col items-center gap-2 rounded-lg bg-muted/50 px-2 py-4"
+                  >
+                    <Icon className="size-6" />
+                    {/* A long name breaks between its words, so it can be read in full. */}
+                    <span className="max-w-full text-center text-xs text-muted-foreground">
+                      {name.split(/(?=[A-Z])/).map((word, index) => (
+                        <span key={index}>
+                          {word}
+                          <wbr />
+                        </span>
+                      ))}
+                    </span>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
+        {found.length === 0 && (
+          <Empty>
+            <EmptyHeader>
+              <EmptyTitle>No icon found</EmptyTitle>
+              <EmptyDescription>Try another word, or look in all groups.</EmptyDescription>
+            </EmptyHeader>
+          </Empty>
+        )}
       </DemoSection>
       <DemoSection
-        title="One colour on coloured surfaces"
-        description="In coloured text, and on filled buttons, badges and alerts, the accent follows the icon."
+        title="Icons take the text colour"
+        description="Colour an icon with a text class, or let it follow the button, badge or alert it sits in."
       >
         <icons.UserPlusIcon className="size-6" />
         <icons.UserPlusIcon className="size-6 text-muted-foreground" />

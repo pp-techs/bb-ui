@@ -18,7 +18,11 @@ export function DemoSection({ title, description, children, className }: DemoSec
         <p className="text-sm text-muted-foreground">{description}</p>
       </div>
       <div
-        className={cn("flex min-w-0 flex-wrap items-center gap-3 border-t pt-6 pb-4", className)}
+        // Only a row wraps: a wrapping column gives an auto-fill grid the height of a single column.
+        className={cn(
+          "flex min-w-0 flex-wrap items-center gap-3 border-t pt-6 pb-4 [&.flex-col]:flex-nowrap",
+          className,
+        )}
       >
         {children}
       </div>

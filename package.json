@@ -16,7 +16,6 @@
     "changeset": "changeset",
     "release": "vp run @pp-techs/bb-ui#build && changeset publish",
     "prepare": "vp config",
-    "build-icons": "node scripts/build-icons.mjs && vp fmt packages/ui/src/icons",
     "build-tokens": "node scripts/build-tokens.mjs",
     "sync-skill": "node scripts/sync-skill.mjs"
   },

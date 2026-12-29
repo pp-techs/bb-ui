@@ -3,18 +3,15 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-lg border border-transparent p-4 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-5",
+  "group/alert relative grid w-full gap-0.5 rounded-lg border border-transparent p-4 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-5 *:[svg:not([class*='size-'])]:p-[1.5px]",
   {
     variants: {
       variant: {
         default: "border-border bg-card text-card-foreground",
-        info: "bg-info-subtle text-info [--alert-tint:var(--info)] [--icon-accent:currentColor]",
-        success:
-          "bg-success-subtle text-success [--alert-tint:var(--success)] [--icon-accent:currentColor]",
-        warning:
-          "bg-warning-subtle text-warning [--alert-tint:var(--warning)] [--icon-accent:currentColor]",
-        destructive:
-          "bg-destructive-subtle text-destructive [--alert-tint:var(--destructive)] [--icon-accent:currentColor]",
+        info: "bg-info-subtle text-info [--alert-tint:var(--info)]",
+        success: "bg-success-subtle text-success [--alert-tint:var(--success)]",
+        warning: "bg-warning-subtle text-warning [--alert-tint:var(--warning)]",
+        destructive: "bg-destructive-subtle text-destructive [--alert-tint:var(--destructive)]",
       },
     },
     defaultVariants: {

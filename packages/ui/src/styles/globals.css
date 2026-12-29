@@ -187,7 +187,7 @@
   --track: color-mix(in srgb, var(--foreground) 10%, transparent);
   --raised: var(--background);
   --overlay: var(--gray-950);
-  /* Actions. The hover, link and icon accent colours follow `--primary` and `--ring`, so a product
+  /* Actions. The hover and link colours follow `--primary` and `--ring`, so a product
      that changes its brand colour changes only those two (and `--primary-foreground`). */
   --primary: var(--blue-600);
   --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
@@ -196,7 +196,6 @@
   --secondary-hover: color-mix(in srgb, var(--foreground) 8%, transparent);
   --secondary-foreground: var(--gray-900);
   --link: var(--primary-hover);
-  --icon-accent: var(--primary);
   /* Statuses. The colour is for text and icons, `-subtle` is the fill behind it. */
   --destructive: var(--red-700);
   --destructive-subtle: color-mix(in srgb, var(--red-500) 12%, transparent);
@@ -213,7 +212,7 @@
      it. `ring` is the thin line of the focused control. The kit draws no halo around it; `ring-soft`
      stays for apps that still do. */
   --border: color-mix(in srgb, var(--foreground) 12%, transparent);
-  --input: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --input: color-mix(in srgb, var(--foreground) 5%, transparent);
   --hairline: color-mix(in srgb, var(--foreground) 8%, transparent);
   --control: var(--gray-500);
   --ring: var(--blue-500);
@@ -262,7 +261,6 @@
   --secondary-hover: color-mix(in srgb, var(--foreground) 20%, transparent);
   --secondary-foreground: var(--gray-100);
   --link: color-mix(in oklch, var(--ring), white 35%);
-  --icon-accent: var(--ring);
   --destructive: var(--red-300);
   --destructive-subtle: color-mix(in srgb, var(--red-500) 20%, transparent);
   --destructive-subtle-hover: color-mix(in srgb, var(--red-500) 28%, transparent);
@@ -306,19 +304,5 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-  /* PP icons have one detail in the accent colour. In coloured text the whole icon is one colour. */
-  :where(
-    .text-current,
-    .text-primary,
-    .text-primary-foreground,
-    .text-background,
-    .text-destructive,
-    .text-success,
-    .text-warning,
-    .text-info,
-    .text-link
-  ) {
-    --icon-accent: currentColor;
   }
 }

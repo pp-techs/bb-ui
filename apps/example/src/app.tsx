@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { HomeIcon } from "@pp-techs/bb-ui/icons";
 import {
   AppShell,
@@ -13,19 +14,21 @@ import {
   SidebarGroupContent,
   SidebarGroupLabel,
   SidebarHeader,
+  SidebarInput,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarRail,
   useSidebar,
 } from "@pp-techs/bb-ui/components/sidebar";
+import { cn } from "@pp-techs/bb-ui/lib/utils";
 
 import { AppShellFrame } from "./frames/app-shell";
 import { ConsoleFrame, consoleFrame } from "./frames/console";
 import { DensityToggle } from "./components/density-toggle";
 import { ThemeToggle } from "./components/theme-toggle";
 import { useHashPage } from "./lib/use-hash-page";
-import { blockPages, componentPages, guidePages, type NavPage } from "./nav";
+import { blockPages, componentGroups, componentPages, guidePages, type NavPage } from "./nav";
 import { OverviewPage } from "./pages/overview";
 
 function NavGroup({
@@ -38,6 +41,7 @@ function NavGroup({
   activeId: string;
 }) {
   const { isMobile, setOpenMobile } = useSidebar();
+  if (pages.length === 0) return null;
   return (
     <SidebarGroup>
       <SidebarGroupLabel>{label}</SidebarGroupLabel>
@@ -63,6 +67,7 @@ function NavGroup({
 
 export function App() {
   const [hash, navigate] = useHashPage();
+  const [filter, setFilter] = useState("");
   // Shown alone, inside the frames of their pages.
   if (hash === "frame-app-shell") return <AppShellFrame />;
   if (hash.startsWith(consoleFrame)) {
@@ -72,6 +77,13 @@ export function App() {
     (candidate) => candidate.id === hash,
   );
   const Page = page?.Component ?? OverviewPage;
+  const named = <T extends NavPage>(pages: T[]) =>
+    pages.filter(({ title }) => title.toLowerCase().includes(filter.trim().toLowerCase()));
+  const groups = [
+    { title: "Guide", pages: guidePages },
+    ...componentGroups,
+    { title: "Blocks", pages: blockPages },
+  ].map(({ title, pages }) => ({ title, pages: named<NavPage>(pages) }));
 
   return (
     <AppShell>
@@ -89,11 +101,21 @@ export function App() {
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
+          <SidebarInput
+            type="search"
+            aria-label="Filter pages"
+            placeholder="Filter pages"
+            value={filter}
+            onChange={(event) => setFilter(event.target.value)}
+          />
         </SidebarHeader>
         <SidebarContent>
-          <NavGroup label="Guide" pages={guidePages} activeId={hash} />
-          <NavGroup label="Components" pages={componentPages} activeId={hash} />
-          <NavGroup label="Blocks" pages={blockPages} activeId={hash} />
+          {groups.map((group) => (
+            <NavGroup key={group.title} label={group.title} pages={group.pages} activeId={hash} />
+          ))}
+          {groups.every((group) => group.pages.length === 0) && (
+            <p className="px-4 py-2 text-sm text-muted-foreground">No page found.</p>
+          )}
         </SidebarContent>
         <SidebarRail />
       </AppShellSidebar>
@@ -105,7 +127,10 @@ export function App() {
             <ThemeToggle />
           </AppShellHeaderActions>
         </AppShellHeader>
-        <AppShellContent className="max-w-4xl gap-8">
+        {/* Pages of text and demos stay narrow; the two galleries use the room. */}
+        <AppShellContent
+          className={cn("max-w-4xl gap-8", (!page || hash === "guide-icons") && "max-w-6xl")}
+        >
           <Page key={page?.id ?? "overview"} />
         </AppShellContent>
       </AppShellMain>

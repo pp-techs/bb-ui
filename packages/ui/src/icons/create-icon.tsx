@@ -1,13 +1,18 @@
-import type * as React from "react";
+import * as React from "react";
 
 export type IconProps = React.ComponentProps<"svg">;
 
+/** The parts of an icon, in the format of `@hugeicons/core-free-icons`. */
+export type IconShape = readonly (readonly [
+  tag: string,
+  attributes: { readonly [name: string]: string | number },
+])[];
+
 /**
- * A PP icon: a 24 × 24 shape in the text colour with one detail in `--icon-accent`. On coloured
- * surfaces and coloured text the accent becomes `currentColor`, so the icon stays in one colour
- * (see `globals.css`). Hidden from screen readers unless it has a name or a role.
+ * An icon of the kit: a 24 × 24 shape in the text colour. Hidden from screen readers unless it has
+ * a name or a role.
  */
-export function createIcon(name: string, shape: string, accent?: string) {
+export function createIcon(name: string, shape: IconShape) {
   function Icon(props: IconProps) {
     const named = props["aria-label"] || props["aria-labelledby"] || props.role;
     return (
@@ -16,13 +21,14 @@ export function createIcon(name: string, shape: string, accent?: string) {
         width={24}
         height={24}
         viewBox="0 0 24 24"
-        fill="currentColor"
+        fill="none"
         data-icon-name={name}
         aria-hidden={named ? undefined : true}
         {...props}
       >
-        <path d={shape} />
-        {accent && <path d={accent} fill="var(--icon-accent, currentColor)" />}
+        {shape.map(([tag, { key: _key, ...attributes }], index) =>
+          React.createElement(tag, { key: index, ...attributes }),
+        )}
       </svg>
     );
   }
