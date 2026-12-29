@@ -46,7 +46,7 @@ function Slider<Value extends number | readonly number[]>({
               data-slot="slider-thumb"
               aria-label={thumbs > 1 ? undefined : ariaLabel}
               getAriaLabel={getAriaLabel}
-              className="block size-4 shrink-0 rounded-full bg-white shadow-md ring-1 ring-black/10 transition-shadow duration-200 outline-none select-none hover:ring-3 hover:ring-ring-soft has-focus-visible:ring-3 has-focus-visible:ring-ring-soft"
+              className="block size-4 shrink-0 rounded-full bg-white shadow-md ring-1 ring-black/10 transition-shadow duration-200 outline-none select-none has-focus-visible:ring-1 has-focus-visible:ring-ring"
             />
           ))}
         </SliderPrimitive.Track>

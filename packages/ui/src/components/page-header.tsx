@@ -74,7 +74,7 @@ function PageHeaderBack({ className, children, render, ...props }: useRender.Com
     props: mergeProps<"a">(
       {
         className: cn(
-          "inline-flex w-fit items-center gap-1 rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring-soft [&>svg]:size-4",
+          "inline-flex w-fit items-center gap-1 rounded-sm text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-1 focus-visible:ring-ring [&>svg]:size-4",
           className,
         ),
         children: (

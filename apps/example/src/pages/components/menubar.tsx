@@ -62,7 +62,7 @@ export function MenubarPage() {
               Always show full URLs
             </MenubarCheckboxItem>
             <MenubarSeparator />
-            <MenubarItem inset>
+            <MenubarItem>
               Reload <MenubarShortcut>Ctrl R</MenubarShortcut>
             </MenubarItem>
           </MenubarContent>

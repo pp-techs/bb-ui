@@ -31,7 +31,7 @@ export function OverviewPage() {
             <div
               key={option.value}
               data-density={option.value}
-              className="flex min-w-0 flex-col gap-3 rounded-xl border p-4"
+              className="flex min-w-0 flex-col gap-3 rounded-lg border p-4"
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="text-sm font-medium">{option.label}</span>

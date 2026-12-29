@@ -49,6 +49,18 @@ export function SelectPage() {
             </SelectGroup>
           </SelectContent>
         </Select>
+        <Select items={fruits} value={fruit} onValueChange={setFruit}>
+          <SelectTrigger variant="ghost" aria-label="Fruit, no fill">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent align="end">
+            {fruits.map((item) => (
+              <SelectItem key={item.value} value={item.value}>
+                {item.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
         <Select items={fruits}>
           <SelectTrigger className="w-44" size="sm" aria-label="Small select">
             <SelectValue placeholder="Small trigger" />

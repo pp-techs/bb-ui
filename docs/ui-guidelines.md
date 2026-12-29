@@ -26,14 +26,14 @@ Rules for screens built with the kit. They exist so that products from different
 - Build forms with `Field`: a `FieldLabel`, the control, then `FieldDescription` and `FieldError`. This links the label, hint and error to the control for assistive technology.
 - Every control has a visible label. Placeholders are examples, not labels.
 - Validate on submit and on blur, not on every keystroke. Put the error under the field, in `FieldError`, and say how to fix it.
-- An error is `aria-invalid` on the control and `data-invalid` on its `Field`. The control then draws its red border and halo by itself.
+- An error is `aria-invalid` on the control and `data-invalid` on its `Field`. The control then draws its red border by itself.
 - Leave the text size of a field alone. It is 14px, and 16px on a touch screen because iOS zooms in on anything smaller.
 - Use `InputGroup` when a control needs an icon, unit or button inside it; do not position them by hand.
 - Prefer the right control to a long explanation: `Switch` for settings that apply at once, `Checkbox` for choices submitted later, `RadioGroup` for 2-5 exclusive options, `Select` for more, `Command` for many, `Slider` for a rough number or a range.
 
 ## Lists and empty states
 
-- Rows of things (files, people, settings) are `Item`s inside an `ItemGroup`. It gives the hairline list look and the right accessibility roles.
+- Rows of things (files, people, settings) are `Item`s inside an `ItemGroup`. It gives the hairline list look and the right accessibility roles. The line starts where the text does, after a picture or an icon. A choice at the end of a settings row is a `SelectTrigger` with `variant="ghost"`; in a form it keeps its fill.
 - A view with no data uses `Empty`: say what is missing, then give the action that fixes it. Never leave a blank area.
 - Known layout while loading: `Skeleton` in the shape of the content. Unknown wait: `Spinner`. Do not show both.
 
@@ -41,15 +41,16 @@ Rules for screens built with the kit. They exist so that products from different
 
 - Result of an action the person just took: a toast (`sonner`). Keep it to one sentence; errors say what to do next.
 - A state that stays (a connection is down, a trial ended): `Alert` in the page, not a toast that disappears.
+- A badge marks what needs attention ("Not connected"). Do not label every row that works as it should.
 - Never rely on colour alone to say "error" or "success": pair it with an icon or words.
 
 ## Surfaces
 
-- The page, cards and floating layers are all white (one step lighter than the page in dark), as in shadcn's "rhea" style. What sets a card apart is a hairline (`ring-hairline`) and a small shadow; a menu, dialog or toast gets the hairline with `shadow-md` or `shadow-lg`. `Card` and the layers already have them: do not add a border. A box of your own is `border`, or `bg-muted` when it is a quiet area.
-- `secondary`, `muted` and `accent` are one light grey: quiet buttons and badges, tracks and quiet areas, hover and picked rows. `input`, the fill of a field, is about as light and see-through. Use it as it is, not `bg-input/50`.
-- One corner per kind of thing: `rounded-sm` checkbox and kbd, `rounded-md` controls and menu rows, `rounded-lg` floating layers and alerts, `rounded-xl` cards and dialogs. Something nested in a padded box takes the outer corner minus the padding.
+- The page, cards and floating layers are all white. In dark each layer is a step lighter: page, card and dialog, then menus. What sets a card apart is a hairline (`ring-hairline`) and a small shadow; a menu, dialog or toast gets the hairline with `shadow-md` or `shadow-lg`. `Card` and the layers already have them: do not add a border. A box of your own is `border`, or `bg-muted` when it is a quiet area.
+- The greys are neutral. `secondary`, `accent`, `input` and `border` are see-through, so they show on the page, on a card and on a menu alike; `muted` is solid, for quiet areas and anything content scrolls under. Use them as they are, not `bg-input/50`.
+- One corner per kind of thing: `rounded-sm` kbd, `rounded-md` controls and rows, `rounded-lg` cards, alerts, code and message bubbles, `rounded-xl` menus and popovers, `rounded-2xl` dialogs. Something nested in a padded box takes the outer corner minus the padding: `rounded-md` rows in a `rounded-xl` box with `p-1.5`, `rounded-md` buttons in a `rounded-2xl` box with `p-2`.
 - An empty checkbox or radio and a switch that is off are a light, see-through grey (`bg-foreground/12`) without an edge, so they show on any surface.
-- Focus is a thin `ring` border with a 3px `ring-soft` halo on the same corner. Use `focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring-soft` in your own controls. A control with `aria-invalid` has a red border and a red halo all the time. The blue ring says where the keyboard is, so a `Select` keeps it, but not while its list is open: the list already shows that.
+- Focus is one thin `ring` line, with no halo around it. In your own controls use `focus-visible:border-ring` when they have a border, else `focus-visible:ring-1 focus-visible:ring-ring`; a filled control (a button, a switch) adds `focus-visible:border-background`, a 1px gap that keeps the line visible on any colour. A control with `aria-invalid` has a red border all the time. The blue ring says where the keyboard is, so a `Select` keeps it, but not while its list is open: the list already shows that.
 
 ## Pages of a console app
 
@@ -64,26 +65,21 @@ The example site has a whole console app to copy from: **Blocks › Console app*
 | Overview | Up to four numbers, then what waits for the person, then the rest                                                     | `default`         |
 
 - Narrow pages start at the left edge like every other page; do not centre them, or the title jumps when people change pages.
+- Tabs of a page are `variant="line"`: 36px high, 20px apart, the first label on the edge of the page. A filter inside a page is the filled variant, 28px high. Do not set a height, gap or padding on either.
 - Blocks of a page are `gap-6` apart (`AppShellContent` does it), a heading and what it names `gap-3`, cards in a grid `gap-4` or `gap-6`.
 - The toolbar of a list: search (`InputGroup`, `w-72`), filters (`outline` with `border-dashed`, a `PlusCircleIcon`, or a `CalendarIcon` for dates, and a `Badge` with what is chosen), then "Clear filters" once something is set.
 
 **Text.** Five steps and two weights (normal and `font-medium`) cover a whole app. No `text-lg`, `text-xl`, `font-semibold` or `font-bold`, and no size of your own:
 
-| For                                                     | Classes                              |
-| ------------------------------------------------------- | ------------------------------------ |
-| A key number                                            | `text-2xl font-medium tabular-nums`  |
-| Title of a page, card, dialog, empty state or section   | `font-heading text-base font-medium` |
-| Heading inside a card, label, table head, name of a row | `text-sm font-medium`                |
-| Everything people read                                  | `text-sm`                            |
-| Second line of a row, hint under a number, range, badge | `text-xs`                            |
+| For                                                   | Classes                              |
+| ----------------------------------------------------- | ------------------------------------ |
+| A key number                                          | `text-2xl font-medium tabular-nums`  |
+| Title of a page, card, dialog, empty state or section | `font-heading text-base font-medium` |
+| Heading inside a card, label, table head              | `text-sm font-medium`                |
+| Everything people read, buttons, tabs, name of a row  | `text-sm`                            |
+| Second line of a row, hint under a number, range      | `text-xs`                            |
 
-**Button size** says where a button is; the variant says how much it matters:
-
-| Where                                               | `size`            |
-| --------------------------------------------------- | ----------------- |
-| Page header, form, dialog, toolbar of a list        | `default`, `icon` |
-| Card header, section heading, row of a table, range | `sm`, `icon-sm`   |
-| The one button of a sign-in page                    | `lg`              |
+**Button size.** `default` and `sm` are both 28px high, in a page header as in a row, like fields and selects, so a line of controls is even. `lg` (36px) is for the one button of a sign-in page. An icon alone is `icon` or `icon-sm` (28px), `icon-xs` (24px) inside a dense row. The variant says how much a button matters.
 
 ## Layout and spacing
 
@@ -98,7 +94,7 @@ The example site has a whole console app to copy from: **Blocks › Console app*
 
 - Everything works with the keyboard: tab order follows reading order, and the focus ring (`ring`) is never removed. Components built on Base UI handle focus trapping, arrow keys and `Escape`; do not rebuild them with plain `div`s.
 - Text contrast 4.5:1, large text and icons 3:1, in light and dark. `text-muted-foreground` is for secondary information only and sits just above 4.5:1, so do not make it lighter (`/70`, `opacity-60`).
-- Targets are at least 32 px tall on desktop (the default button) and larger on touch screens.
+- Targets are 28px tall on desktop (the default button) and never under 24px; they are larger on touch screens.
 - Respect reduced motion: do not add animations that cannot be turned off with `motion-reduce:`.
 
 ## Texts and translation

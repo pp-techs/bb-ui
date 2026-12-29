@@ -47,14 +47,14 @@ function Calendar({
           defaults.dropdowns,
         ),
         dropdown_root: cn(
-          "relative rounded-md border border-transparent bg-input has-focus:border-ring has-focus:ring-3 has-focus:ring-ring-soft",
+          "relative rounded-md border border-transparent bg-input has-focus:border-ring",
           defaults.dropdown_root,
         ),
         dropdown: cn("absolute inset-0 cursor-pointer bg-popover opacity-0", defaults.dropdown),
         caption_label: cn(
           "text-sm font-medium select-none",
           captionLayout !== "label" &&
-            "flex h-8 items-center gap-1 rounded-md pr-1 pl-2 whitespace-nowrap [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+            "flex h-7 items-center gap-1 rounded-md pr-1 pl-2 whitespace-nowrap [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
           defaults.caption_label,
         ),
         month_grid: cn("w-full border-collapse", defaults.month_grid),

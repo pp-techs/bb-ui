@@ -13,7 +13,8 @@ function Command({ className, ...props }: React.ComponentProps<typeof CommandPri
     <CommandPrimitive
       data-slot="command"
       className={cn(
-        "flex size-full flex-col overflow-hidden rounded-lg bg-popover p-1 text-popover-foreground",
+        // All the padding is here, so a list with groups and one without line up the same.
+        "flex size-full flex-col overflow-hidden rounded-xl bg-popover p-1.5 text-popover-foreground",
         className,
       )}
       {...props}
@@ -45,7 +46,7 @@ function CommandDialog({
         className={cn(
           // A third of the way down the space above the keyboard; right under the notch on a phone
           // and whenever the keyboard is up (a short landscape screen has no room to center).
-          "top-[calc((100dvh-var(--keyboard-height,0px))/3)] translate-y-0 overflow-hidden rounded-lg p-0 max-sm:top-[calc(env(safe-area-inset-top)+0.5rem)] in-data-[keyboard=open]:top-[calc(env(safe-area-inset-top)+0.5rem)]",
+          "top-[calc((100dvh-var(--keyboard-height,0px))/3)] translate-y-0 overflow-hidden rounded-xl p-0 max-sm:top-[calc(env(safe-area-inset-top)+0.5rem)] in-data-[keyboard=open]:top-[calc(env(safe-area-inset-top)+0.5rem)]",
           className,
         )}
         showCloseButton={showCloseButton}
@@ -61,8 +62,8 @@ function CommandInput({
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.Input>) {
   return (
-    <div data-slot="command-input-wrapper" className="p-1 pb-1.5">
-      <InputGroup className="h-8!">
+    <div data-slot="command-input-wrapper" className="pb-1.5">
+      <InputGroup className="h-7!">
         <CommandPrimitive.Input
           data-slot="command-input"
           className={cn(
@@ -113,7 +114,7 @@ function CommandGroup({
     <CommandPrimitive.Group
       data-slot="command-group"
       className={cn(
-        "overflow-hidden p-1 text-foreground **:[[cmdk-group-heading]]:px-2 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
+        "overflow-hidden text-foreground **:[[cmdk-group-heading]]:px-2.5 **:[[cmdk-group-heading]]:py-1.5 **:[[cmdk-group-heading]]:text-xs **:[[cmdk-group-heading]]:font-medium **:[[cmdk-group-heading]]:text-muted-foreground",
         className,
       )}
       {...props}
@@ -128,7 +129,7 @@ function CommandSeparator({
   return (
     <CommandPrimitive.Separator
       data-slot="command-separator"
-      className={cn("my-1 h-px bg-border", className)}
+      className={cn("mx-2.5 my-1.5 h-px bg-border", className)}
       {...props}
     />
   );
@@ -143,7 +144,7 @@ function CommandItem({
     <CommandPrimitive.Item
       data-slot="command-item"
       className={cn(
-        "group/command-item relative flex min-h-7 cursor-default items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-accent data-selected:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4 data-selected:*:[svg]:text-foreground",
+        "group/command-item relative flex min-h-7 cursor-default items-center gap-2 rounded-md px-2.5 py-1 text-sm outline-hidden select-none data-[disabled=true]:pointer-events-none data-[disabled=true]:opacity-50 data-selected:bg-accent data-selected:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4.5 data-selected:*:[svg]:text-foreground",
         className,
       )}
       {...props}
@@ -159,7 +160,7 @@ function CommandShortcut({ className, ...props }: React.ComponentProps<"span">) 
     <span
       data-slot="command-shortcut"
       className={cn(
-        "ml-auto text-xs tracking-widest text-muted-foreground group-data-selected/command-item:text-foreground",
+        "ml-auto text-xs text-muted-foreground group-data-selected/command-item:text-foreground",
         className,
       )}
       {...props}
