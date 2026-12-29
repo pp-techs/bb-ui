@@ -34,6 +34,7 @@
   --color-ring-soft: var(--ring-soft);
   --color-control: var(--control);
   --color-hairline: var(--hairline);
+  --color-track: var(--track);
   --color-raised: var(--raised);
   --color-overlay: var(--overlay);
   --color-link: var(--link);
@@ -63,28 +64,32 @@
   --color-foreground: var(--foreground);
   --color-background: var(--background);
   /*
-   * One corner per kind of thing: sm checkbox and kbd, md controls and menu rows, lg floating layers
-   * and alerts, xl cards and dialogs. Nothing is rounder than xl. Something nested in a padded box
-   * takes the outer corner minus the padding (`--radius-inner` inside tabs and toggle groups).
+   * One corner per kind of thing: sm kbd, md controls and rows, lg cards (also alerts, code, message
+   * bubbles), xl menus and popovers, 2xl dialogs. Nothing is rounder than 2xl.
+   *
+   * lg, xl and 2xl are md plus 4, 6 and 8px, at any `--radius`. So a menu with 6px (`p-1.5`) around
+   * its rows, and a box with 8px (`p-2`) around its controls, share a centre with what is inside.
+   * With square controls (`--radius: 0`) all are square.
    */
   --radius-xs: calc(var(--radius) * 0.25);
   --radius-sm: calc(var(--radius) * 0.5);
   --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) * 1.5);
-  --radius-xl: calc(var(--radius) * 2);
-  --radius-2xl: calc(var(--radius) * 2);
-  --radius-3xl: calc(var(--radius) * 2);
-  --radius-4xl: calc(var(--radius) * 2);
+  --radius-lg: calc(var(--radius) + min(var(--radius) * 4, var(--spacing)));
+  --radius-xl: calc(var(--radius) + min(var(--radius) * 4, var(--spacing) * 1.5));
+  --radius-2xl: calc(var(--radius) + min(var(--radius) * 4, var(--spacing) * 2));
+  --radius-3xl: var(--radius-2xl);
+  --radius-4xl: var(--radius-2xl);
   /*
    * sm: the switch knob. md: menus, popovers, toasts. lg: dialogs and the command palette. Both
    * begin with a hairline, the only edge a floating layer has.
    */
-  --shadow-sm: 0 1px 2px 0 rgb(15 18 21 / 0.08);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / var(--shadow-near));
   --shadow-md:
-    0 0 0 1px var(--hairline), 0 0 16px 0 rgb(15 18 21 / 0.05), 0 8px 32px -4px rgb(15 18 21 / 0.12);
+    0 0 0 1px var(--hairline), 0 2px 6px 0 rgb(0 0 0 / var(--shadow-near)),
+    0 8px 24px 0 rgb(0 0 0 / var(--shadow-far));
   --shadow-lg:
-    0 0 0 1px var(--hairline), 0 0 24px 0 rgb(15 18 21 / 0.06),
-    0 20px 64px -12px rgb(15 18 21 / 0.2);
+    0 0 0 1px var(--hairline), 0 4px 8px 0 rgb(0 0 0 / var(--shadow-near)),
+    0 16px 48px -4px rgb(0 0 0 / var(--shadow-far));
   /* Fonts and text size come from variables people can change (Settings › General). */
   --font-sans: var(--app-font-sans);
   --font-mono: var(--app-font-mono);
@@ -92,9 +97,14 @@
   --container-transcript: var(--transcript-width);
   /* Every spacing utility (h-9, px-3, gap-2, size-4…) is a multiple of this, so density scales them. */
   --spacing: calc(0.25rem * var(--density-spacing, 1));
+  --text-2xs: calc(var(--density-text-2xs, 0.6875rem) * var(--font-scale) * var(--density-text, 1));
+  --text-2xs--line-height: 1.25;
   --text-xs: calc(var(--density-text-xs, 0.75rem) * var(--font-scale) * var(--density-text, 1));
   --text-sm: calc(var(--density-text-sm, 0.875rem) * var(--font-scale) * var(--density-text, 1));
-  --text-base: calc(var(--density-text-base, 1rem) * var(--font-scale) * var(--density-text, 1));
+  --text-base: calc(
+    var(--density-text-base, 0.9375rem) * var(--font-scale) * var(--density-text, 1)
+  );
+  --text-base--line-height: 1.4;
   --text-lg: calc(var(--density-text-lg, 1.125rem) * var(--font-scale) * var(--density-text, 1));
   --text-xl: calc(var(--density-text-xl, 1.25rem) * var(--font-scale) * var(--density-text, 1));
   --text-2xl: calc(var(--density-text-2xl, 1.5rem) * var(--font-scale) * var(--density-text, 1));
@@ -124,6 +134,7 @@
  * full of rows such as a file manager.
  */
 [data-density] {
+  --density-text-2xs: initial;
   --density-text-xs: initial;
   --density-text-sm: initial;
   --density-text-base: initial;
@@ -134,6 +145,7 @@
 [data-density="dense"] {
   --density-spacing: 1;
   --density-text: 1;
+  --density-text-2xs: 0.625rem;
   --density-text-xs: 0.6875rem;
   --density-text-sm: 0.75rem;
   --density-text-base: 0.875rem;
@@ -170,8 +182,9 @@
   --popover-foreground: var(--gray-900);
   --muted: var(--gray-100);
   --muted-foreground: var(--gray-550);
-  --accent: var(--gray-100);
+  --accent: color-mix(in srgb, var(--foreground) 6%, transparent);
   --accent-foreground: var(--gray-900);
+  --track: color-mix(in srgb, var(--foreground) 10%, transparent);
   --raised: var(--background);
   --overlay: var(--gray-950);
   /* Actions. The hover, link and icon accent colours follow `--primary` and `--ring`, so a product
@@ -179,28 +192,29 @@
   --primary: var(--blue-600);
   --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
   --primary-foreground: var(--gray-0);
-  --secondary: var(--gray-100);
-  --secondary-hover: color-mix(in oklab, var(--secondary), var(--foreground) 5%);
+  --secondary: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --secondary-hover: color-mix(in srgb, var(--foreground) 8%, transparent);
   --secondary-foreground: var(--gray-900);
   --link: var(--primary-hover);
   --icon-accent: var(--primary);
   /* Statuses. The colour is for text and icons, `-subtle` is the fill behind it. */
   --destructive: var(--red-700);
-  --destructive-subtle: var(--red-100);
-  --destructive-subtle-hover: var(--red-200);
+  --destructive-subtle: color-mix(in srgb, var(--red-500) 12%, transparent);
+  --destructive-subtle-hover: color-mix(in srgb, var(--red-500) 18%, transparent);
   --success: var(--green-700);
-  --success-subtle: var(--green-100);
+  --success-subtle: color-mix(in srgb, var(--green-500) 14%, transparent);
   --warning: var(--amber-700);
-  --warning-subtle: var(--amber-100);
+  --warning-subtle: color-mix(in srgb, var(--amber-400) 16%, transparent);
   --info: var(--blue-700);
-  --info-subtle: var(--blue-100);
+  --info-subtle: color-mix(in srgb, var(--blue-500) 12%, transparent);
   /* Lines. `input` is the fill of a field, see-through so that it works on any surface; `hairline` is
      the edge of a card and of every floating layer (part of `shadow-md` and `shadow-lg`);
      `control` is for the edge of an app's own control that must stand out (3:1); the kit's do not use
-     it. `ring-soft` is the halo around the thin focus border. */
-  --border: var(--gray-200);
-  --input: color-mix(in srgb, var(--gray-200) 50%, transparent);
-  --hairline: color-mix(in srgb, var(--foreground) 5%, transparent);
+     it. `ring` is the thin line of the focused control. The kit draws no halo around it; `ring-soft`
+     stays for apps that still do. */
+  --border: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --input: color-mix(in srgb, var(--foreground) 6%, transparent);
+  --hairline: color-mix(in srgb, var(--foreground) 8%, transparent);
   --control: var(--gray-500);
   --ring: var(--blue-500);
   --ring-soft: color-mix(in srgb, var(--ring) 25%, transparent);
@@ -212,16 +226,19 @@
   --chart-5: var(--red-500);
   /* Sidebar. */
   --sidebar: var(--gray-50);
-  --sidebar-foreground: var(--gray-700);
+  --sidebar-foreground: var(--gray-900);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--gray-200);
+  --sidebar-accent: color-mix(in srgb, var(--foreground) 10%, transparent);
   --sidebar-accent-foreground: var(--gray-900);
-  --sidebar-border: var(--gray-200);
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+  /* How dark the near and the far part of a floating layer's shadow are. */
+  --shadow-near: 8%;
+  --shadow-far: 12%;
   /* Corners: md is the base, the others are multiples of it. */
   --radius: 0.5rem;
-  --radius-inner: calc(var(--radius) * 0.625);
+  --radius-inner: calc(var(--radius) - 1px);
 }
 
 .dark {
@@ -229,33 +246,34 @@
   --foreground: var(--gray-100);
   --card: var(--gray-850);
   --card-foreground: var(--gray-100);
-  --popover: var(--gray-825);
+  --popover: var(--gray-775);
   --popover-foreground: var(--gray-100);
   --muted: var(--gray-800);
   --muted-foreground: var(--gray-400);
-  --accent: var(--gray-750);
+  --accent: color-mix(in srgb, var(--foreground) 10%, transparent);
   --accent-foreground: var(--gray-100);
-  --raised: var(--gray-700);
+  --track: color-mix(in srgb, var(--foreground) 5%, transparent);
+  --raised: color-mix(in srgb, var(--foreground) 20%, transparent);
   --overlay: var(--gray-950);
   --primary: var(--blue-600);
   --primary-hover: color-mix(in oklch, var(--primary), black 12.7%);
   --primary-foreground: var(--gray-0);
-  --secondary: var(--gray-750);
-  --secondary-hover: color-mix(in oklab, var(--secondary), var(--foreground) 5%);
+  --secondary: color-mix(in srgb, var(--foreground) 15%, transparent);
+  --secondary-hover: color-mix(in srgb, var(--foreground) 20%, transparent);
   --secondary-foreground: var(--gray-100);
   --link: color-mix(in oklch, var(--ring), white 35%);
   --icon-accent: var(--ring);
   --destructive: var(--red-300);
-  --destructive-subtle: var(--red-950);
-  --destructive-subtle-hover: var(--red-900);
+  --destructive-subtle: color-mix(in srgb, var(--red-500) 20%, transparent);
+  --destructive-subtle-hover: color-mix(in srgb, var(--red-500) 28%, transparent);
   --success: var(--green-300);
-  --success-subtle: var(--green-950);
+  --success-subtle: color-mix(in srgb, var(--green-500) 14%, transparent);
   --warning: var(--amber-300);
-  --warning-subtle: var(--amber-950);
+  --warning-subtle: color-mix(in srgb, var(--amber-400) 12%, transparent);
   --info: var(--blue-300);
-  --info-subtle: var(--blue-950);
-  --border: var(--gray-750);
-  --input: color-mix(in srgb, var(--gray-0) 7%, transparent);
+  --info-subtle: color-mix(in srgb, var(--blue-500) 14%, transparent);
+  --border: color-mix(in srgb, var(--foreground) 12%, transparent);
+  --input: color-mix(in srgb, var(--foreground) 7%, transparent);
   --hairline: color-mix(in srgb, var(--foreground) 10%, transparent);
   --control: var(--gray-500);
   --ring: var(--blue-400);
@@ -265,14 +283,16 @@
   --chart-3: var(--green-400);
   --chart-4: var(--amber-400);
   --chart-5: var(--red-400);
-  --sidebar: var(--gray-950);
-  --sidebar-foreground: var(--gray-300);
+  --sidebar: var(--gray-850);
+  --sidebar-foreground: var(--gray-100);
   --sidebar-primary: var(--primary);
   --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--gray-800);
+  --sidebar-accent: color-mix(in srgb, var(--foreground) 12%, transparent);
   --sidebar-accent-foreground: var(--gray-100);
-  --sidebar-border: var(--gray-800);
+  --sidebar-border: var(--border);
   --sidebar-ring: var(--ring);
+  --shadow-near: 20%;
+  --shadow-far: 32%;
 }
 
 @layer base {

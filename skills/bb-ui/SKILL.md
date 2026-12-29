@@ -38,8 +38,8 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 - Console apps (Cloud Console, PP Base, PP Finance, AI Router) are framed by `AppShell` from `components/app-shell`: `AppShellSidebar` (inset, folds to icons) with the sidebar parts inside, then `AppShellMain` > `AppShellHeader` (3rem top bar with the toggle; breadcrumb as children, `AppShellHeaderActions` at the end) > `AppShellContent` (the only scrolling area, `max-w-6xl`, `width="wide"|"full"` for big tables). Do not hand-roll a `SidebarProvider` + `SidebarInset` + header: that is how apps drifted apart.
 - Every page starts with `PageHeader` from `components/page-header` (`title`, `description`, `actions`, `meta`, `leading`, `back={<PageHeaderBack render={<Link to="…" />}>…</PageHeaderBack>}`). It is compact by design (`text-base` title); never restyle it bigger.
 - Five kinds of page: list (toolbar, table and range on the page itself, no `Card`), record (back link, status in `meta`, line tabs, cards), form and settings (one column of cards, `max-w-3xl`, from the left edge, each title inside its `CardHeader`), overview (up to four numbers, then what waits). The example site has all five to copy: `apps/example/src/frames/console`.
-- Text: `text-2xl font-medium` for a key number, `text-base font-medium` for the title of a page, card, dialog or section, `text-sm font-medium` for labels and headings inside a card, `text-sm` to read, `text-xs` for second lines and hints. Nothing else: no `text-lg`, `text-xl`, `font-semibold`, `font-bold`.
-- Button size says where it is: `default` in page headers, forms, dialogs and list toolbars; `sm` and `icon-sm` in card headers, section headings and table rows; `lg` only for the one button of a sign-in page.
+- Text: `text-2xl font-medium` for a key number, `text-base font-medium` for the title of a page, card, dialog or section, `text-sm font-medium` for labels and headings inside a card, `text-sm` to read and for the name of a row, `text-xs` for second lines and hints. Nothing else: no `text-lg`, `text-xl`, `font-semibold`, `font-bold`.
+- Controls are 28px high: `default` and `sm` alike, fields and selects too; `icon` and `icon-sm` are 28px squares, `icon-xs` 24px. `lg` (36px) only for the one button of a sign-in page. A choice at the end of a settings row is `<SelectTrigger variant="ghost">`.
 - Statuses: `Badge` `variant="success" | "warning" | "destructive" | "secondary"`, and `text-success` / `text-warning` for text. Never `emerald-*` or `amber-*`.
 
 **Buttons**
@@ -58,7 +58,7 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 
 **Forms**
 
-- `Field` + `FieldLabel` + control + `FieldDescription` + `FieldError`: it links label, hint and error for assistive tech. Every control has a visible label; placeholders are examples. An error is `aria-invalid` on the control plus `data-invalid` on the `Field`; the red border and halo come by themselves.
+- `Field` + `FieldLabel` + control + `FieldDescription` + `FieldError`: it links label, hint and error for assistive tech. Every control has a visible label; placeholders are examples. An error is `aria-invalid` on the control plus `data-invalid` on the `Field`; the red border come by themselves.
 - `InputGroup` for a control with an icon, unit or button inside; `Switch` for settings that apply at once, `Checkbox` for choices submitted later, `RadioGroup` for 2-5 exclusive options, `Select` for more, `Command` for many, `Slider` for a rough number or, with an array, a range (no `children`, no tick marks).
 - Validate on submit and blur, not on each keystroke; the error says how to fix it.
 
@@ -72,8 +72,8 @@ Follow these. Each has a reason; when a case is not covered, apply the reason.
 - An app's main CSS is the kit import plus brand colours at most. Do not override surfaces (`--background`, `--card`, `--sidebar`), sizes or `[data-slot=…]` internals in an app; a change every app needs goes in the kit.
 
 - Theme tokens only: `bg-card`, `text-muted-foreground`, `border-border`. Never hex or palette colours (`text-gray-500`): they ignore dark mode and custom themes.
-- The page, cards and floating layers are white; `Card`, menus, dialogs and toasts bring their own hairline and shadow, so never add a border to them. `bg-card` alone does not show a box: a box of your own is `border`, or `bg-muted` for a quiet area (whole, not `/50`: a share of it cannot be seen). `bg-input` is already see-through, never `bg-input/50`. Icons: `@pp-techs/bb-ui/icons`.
-- `rounded-*` utilities, never `rounded-[10px]`: `sm` checkbox and kbd, `md` controls, `lg` floating layers, `xl` cards and dialogs. They scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`), never `h-[38px]`: the scale follows the density preset.
+- The page, cards and floating layers are white; `Card`, menus, dialogs and toasts bring their own hairline and shadow, so never add a border to them. `bg-card` alone does not show a box: a box of your own is `border`, or `bg-muted` for a quiet area (whole, not `/50`: a share of it cannot be seen). `bg-input`, `bg-accent`, `bg-secondary` and `border-border` are already see-through: never `bg-input/50`, and use `bg-muted` or a surface where content scrolls underneath. Icons: `@pp-techs/bb-ui/icons`.
+- `rounded-*` utilities, never `rounded-[10px]`: `sm` kbd, `md` controls and rows, `lg` cards and alerts, `xl` menus and popovers, `2xl` dialogs. They scale with `--radius`. Text sizes from the Tailwind scale (they follow `--font-scale`), no `px` font sizes. Spacing on the scale (`gap-2/3/4/6`, `p-4/6`), never `h-[38px]`: the scale follows the density preset.
 - Keyboard works everywhere and the focus ring stays. Base UI components already handle focus trapping and arrow keys; do not rebuild them from `div`s. Contrast 4.5:1 text, 3:1 large text and icons. `text-muted-foreground` sits just above 4.5:1: never lighten it with `/70` or `opacity-*`. Leave the text size of fields alone (14px, 16px on touch screens).
 
 **Texts**

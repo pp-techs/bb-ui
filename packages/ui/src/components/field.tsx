@@ -97,7 +97,7 @@ function FieldLabel({ className, ...props }: React.ComponentProps<typeof Label>)
     <Label
       data-slot="field-label"
       className={cn(
-        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-transparent has-[>[data-slot=field]]:bg-input has-[>[data-slot=field]]:has-data-checked:border-primary has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-secondary-hover has-[>[data-slot=field]]:has-[:focus-visible]:border-ring has-[>[data-slot=field]]:has-[:focus-visible]:ring-3 has-[>[data-slot=field]]:has-[:focus-visible]:ring-ring-soft *:data-[slot=field]:p-4",
+        "group/field-label peer/field-label flex w-fit gap-2 leading-snug group-data-[disabled=true]/field:opacity-50 has-[>[data-slot=field]]:rounded-lg has-[>[data-slot=field]]:border has-[>[data-slot=field]]:border-transparent has-[>[data-slot=field]]:bg-input has-[>[data-slot=field]]:has-data-checked:border-primary has-[>[data-slot=field]]:not-has-[:disabled,[data-disabled]]:hover:bg-secondary-hover has-[>[data-slot=field]]:has-[:focus-visible]:border-ring *:data-[slot=field]:p-4",
         "has-[>[data-slot=field]]:w-full has-[>[data-slot=field]]:flex-col",
         className,
       )}
@@ -153,7 +153,7 @@ function FieldSeparator({
       <Separator className="absolute inset-0 top-1/2" />
       {children && (
         <span
-          className="relative mx-auto block w-fit bg-background px-2 in-data-[slot=card]:bg-card in-data-[slot=dialog-content]:bg-popover in-data-[slot=sheet-content]:bg-popover text-muted-foreground"
+          className="relative mx-auto block w-fit bg-background px-2 in-data-[slot=card]:bg-card in-data-[slot=dialog-content]:bg-card in-data-[slot=sheet-content]:bg-card text-muted-foreground"
           data-slot="field-separator-content"
         >
           {children}

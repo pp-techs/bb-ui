@@ -27,7 +27,7 @@ export function ButtonPage() {
       </DemoSection>
       <DemoSection
         title="Button sizes"
-        description="Three text sizes (28, 32 and 40px) and four square icon sizes."
+        description="Text sizes (`sm` and `default` are 28px, `lg` is 36px) and four square icon sizes."
       >
         {sizes.map((size) => (
           <Button key={size} size={size}>

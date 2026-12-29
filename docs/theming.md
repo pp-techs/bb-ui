@@ -10,33 +10,34 @@ There are two layers. Base colours (`--blue-600`, `--gray-200`…) are generated
 
 Colour tokens (each also has a `-foreground` text colour where it is a surface):
 
-| Token                                                                   | Used for                                                                                 |
-| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| `background` / `foreground`                                             | The page and its text.                                                                   |
-| `card`                                                                  | A surface on the page: white, with a `hairline` and a small shadow.                      |
-| `popover`                                                               | Floating layers: menus, popovers, dialogs, sheets, toasts.                               |
-| `primary`, `primary-hover`                                              | The main action.                                                                         |
-| `secondary`, `secondary-hover`                                          | Quiet buttons and chat bubbles.                                                          |
-| `muted`, `muted-foreground`                                             | The track of tabs and toggle groups; secondary text.                                     |
-| `raised`                                                                | The picked item in such a track.                                                         |
-| `accent`                                                                | Hover and selected rows in menus and lists.                                              |
-| `input`                                                                 | The fill of a field: a light, see-through grey that works on any surface.                |
-| `hairline`                                                              | The edge of a card; part of `shadow-md` and `shadow-lg`, so every floating layer has it. |
-| `control`                                                               | The edge of an app's own control that must stand out (3:1). The kit's do not use it.     |
-| `destructive`, `success`, `warning`, `info`                             | Statuses, as text and icons.                                                             |
-| `destructive-subtle`, `success-subtle`, `warning-subtle`, `info-subtle` | The fill behind a status.                                                                |
-| `link`, `icon-accent`                                                   | Links; the coloured detail of PP icons.                                                  |
-| `border`                                                                | Hairlines between rows.                                                                  |
-| `ring`, `ring-soft`                                                     | The thin focus border and its halo.                                                      |
-| `overlay`                                                               | What dims the page behind a dialog.                                                      |
-| `chart-1` … `chart-5`                                                   | Data colours.                                                                            |
-| `sidebar` and `sidebar-*`                                               | The sidebar's own surface, text, accent, border and ring.                                |
+| Token                                                                   | Used for                                                                                             |
+| ----------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `background` / `foreground`                                             | The page and its text.                                                                               |
+| `card`                                                                  | A surface on the page: white, with a `hairline` and a small shadow. Dialogs, sheets and drawers too. |
+| `popover`                                                               | Floating layers: menus, popovers, toasts. Dialogs, sheets and drawers use `card`.                    |
+| `primary`, `primary-hover`                                              | The main action.                                                                                     |
+| `secondary`, `secondary-hover`                                          | Quiet buttons and chat bubbles.                                                                      |
+| `muted`, `muted-foreground`                                             | Quiet areas and table heads; secondary text.                                                         |
+| `track`                                                                 | What tabs, toggle groups and the menubar sit in: see-through, darker than `muted`.                   |
+| `raised`                                                                | The picked item in such a track.                                                                     |
+| `accent`                                                                | Hover and selected rows in menus and lists.                                                          |
+| `input`                                                                 | The fill of a field: a light, see-through grey that works on any surface.                            |
+| `hairline`                                                              | The edge of a card; part of `shadow-md` and `shadow-lg`, so every floating layer has it.             |
+| `control`                                                               | The edge of an app's own control that must stand out (3:1). The kit's do not use it.                 |
+| `destructive`, `success`, `warning`, `info`                             | Statuses, as text and icons.                                                                         |
+| `destructive-subtle`, `success-subtle`, `warning-subtle`, `info-subtle` | The fill behind a status.                                                                            |
+| `link`, `icon-accent`                                                   | Links; the coloured detail of PP icons.                                                              |
+| `border`                                                                | Hairlines between rows.                                                                              |
+| `ring`, `ring-soft`                                                     | The thin focus line; `ring-soft` is not used by the kit any more.                                    |
+| `overlay`                                                               | What dims the page behind a dialog.                                                                  |
+| `chart-1` … `chart-5`                                                   | Data colours.                                                                                        |
+| `sidebar` and `sidebar-*`                                               | The sidebar's own surface, text, accent, border and ring.                                            |
 
 `primary-hover`, `link`, `icon-accent` and the sidebar's primary follow `--primary`; `ring-soft` and the sidebar's ring follow `--ring`. A brand that changes those two (and `--primary-foreground`) gets the rest.
 
 ## Radius
 
-`--radius` is the corner of a button or field (default `0.5rem`). The others are multiples of it: `rounded-sm` 0.5x (4px), `rounded-md` 1x (8px), `rounded-lg` 1.5x (12px), `rounded-xl` 2x (16px), and nothing is rounder than `xl`. `--radius-inner` (5px) is for an item inside a padded track. One number rounds the whole kit: `0` gives square corners.
+`--radius` is the corner of a button or field (default `0.5rem`). The others follow it: `rounded-sm` is half (4px, kbd), `rounded-md` the same (8px, controls and rows), `rounded-lg` 4px more (12px, cards), `rounded-xl` 6px more (14px, menus and popovers), `rounded-2xl` 8px more (16px, dialogs), and nothing is rounder than `2xl`. A menu has 6px around its rows, so its corner and theirs share a centre at any `--radius`. `--radius-inner` (7px, 1px less than `--radius`) is for an item inside a track with 1px of padding. One number rounds the whole kit: `0` gives square corners.
 
 ## Fonts and text size
 
@@ -54,12 +55,12 @@ Set them on `:root` (or on `<html>` from JavaScript, which is how an app can off
 
 Four presets change the whole kit at once: `data-density="dense"`, `"compact"`, `"default"` (the same as none) or `"large"`, set on `<html>`. `dense` keeps the spacing and makes the text one step smaller, for screens full of rows such as a file manager.
 
-| `data-density`      | Spacing | Text                 | A default button      |
-| ------------------- | ------- | -------------------- | --------------------- |
-| `dense`             | 1×      | 12px instead of 14px | 32px high, 12px text  |
-| `compact`           | 0.875×  | 0.9375×              | 28px high, 13px text  |
-| `default` (or none) | 1×      | 1×                   | 32px high, 14px text  |
-| `large`             | 1.125×  | 1.0625×              | 36px high, ~15px text |
+| `data-density`      | Spacing | Text                 | A default button       |
+| ------------------- | ------- | -------------------- | ---------------------- |
+| `dense`             | 1×      | 12px instead of 14px | 28px high, 12px text   |
+| `compact`           | 0.875×  | 0.9375×              | 24px high, 13px text   |
+| `default` (or none) | 1×      | 1×                   | 28px high, 14px text   |
+| `large`             | 1.125×  | 1.0625×              | ~32px high, ~15px text |
 
 ```ts
 document.documentElement.dataset.density = "compact"; // "dense" | "default" | "large"

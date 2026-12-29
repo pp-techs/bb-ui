@@ -30,10 +30,7 @@ function InputOTPGroup({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="input-otp-group"
-      className={cn(
-        "flex items-center rounded-md has-aria-invalid:ring-3 has-aria-invalid:ring-destructive-subtle-hover",
-        className,
-      )}
+      className={cn("flex items-center rounded-md", className)}
       {...props}
     />
   );
@@ -54,7 +51,7 @@ function InputOTPSlot({
       data-slot="input-otp-slot"
       data-active={isActive}
       className={cn(
-        "relative flex size-8 items-center justify-center border-y border-r border-y-transparent border-r-background bg-input text-sm transition-[color,box-shadow] duration-200 outline-none first:rounded-l-md first:border-l first:border-l-transparent last:rounded-r-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring data-[active=true]:ring-3 data-[active=true]:ring-ring-soft",
+        "relative flex size-8 items-center justify-center border-y border-r border-y-transparent border-r-background bg-input text-sm transition-[color,box-shadow] duration-200 outline-none first:rounded-l-md first:border-l first:border-l-transparent last:rounded-r-md aria-invalid:border-destructive data-[active=true]:z-10 data-[active=true]:border-ring",
         className,
       )}
       {...props}

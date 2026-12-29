@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "cn";
 
 const alertVariants = cva(
-  "group/alert relative grid w-full gap-0.5 rounded-lg border border-transparent px-4 py-3 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2.5 *:[svg]:row-span-2 *:[svg]:translate-y-0.5 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-4",
+  "group/alert relative grid w-full gap-0.5 rounded-lg border border-transparent p-4 text-left text-sm has-data-[slot=alert-action]:relative has-data-[slot=alert-action]:pr-18 has-[>svg]:grid-cols-[auto_1fr] has-[>svg]:gap-x-2 *:[svg]:row-span-2 *:[svg]:text-current *:[svg:not([class*='size-'])]:size-5",
   {
     variants: {
       variant: {
@@ -71,7 +71,7 @@ function AlertAction({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="alert-action"
       // On a coloured alert a `secondary` button takes the colour of the alert, a shade stronger.
       className={cn(
-        "absolute top-2.5 right-3 group-not-data-[variant=default]/alert:[--secondary-hover:color-mix(in_srgb,var(--alert-tint)_18%,transparent)] group-not-data-[variant=default]/alert:[--secondary:color-mix(in_srgb,var(--alert-tint)_12%,transparent)]",
+        "absolute top-3 right-3 group-not-data-[variant=default]/alert:[--secondary-hover:color-mix(in_srgb,var(--alert-tint)_18%,transparent)] group-not-data-[variant=default]/alert:[--secondary:color-mix(in_srgb,var(--alert-tint)_12%,transparent)]",
         className,
       )}
       {...props}

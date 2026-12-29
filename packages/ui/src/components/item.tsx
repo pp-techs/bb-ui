@@ -22,7 +22,7 @@ function ItemGroup({ className, children, ...props }: React.ComponentProps<"div"
         // Outline rows in a group read as one list, like the Settings option rows: hairlines between
         // rows, no frame around each row and no inset. Links and buttons keep their padding, or the
         // hover background would hug the icon and the text.
-        "has-[>[data-variant=outline]]:gap-0! [&>[data-variant=outline]]:rounded-none [&>[data-variant=outline]]:border-0 [&>[data-variant=outline]]:border-border/60 [&>[data-variant=outline]:not(a,button)]:px-0 [&>[data-variant=outline]:not(:last-child)]:border-b",
+        "has-[>[data-variant=outline]]:gap-0! [&>[data-variant=outline]]:rounded-none [&>[data-variant=outline]]:border-0 [&>[data-variant=outline]:not(a,button)]:px-0",
         className,
       )}
       {...props}
@@ -43,8 +43,15 @@ function ItemSeparator({ className, ...props }: React.ComponentProps<typeof Sepa
   );
 }
 
+/**
+ * The hairline under a row of a group. It starts where the text does: after a picture or an icon,
+ * whose width follows the size of the row.
+ */
+const rowLine =
+  "relative after:pointer-events-none after:absolute after:right-0 after:bottom-0 after:left-0 after:h-px after:bg-border/60 last:after:hidden [a,button]:after:ml-3.5 has-[>[data-slot=item-media][data-variant=icon]]:after:left-7.5 has-[>[data-slot=item-media][data-variant=image]]:after:left-13.5 data-[size=sm]:has-[>[data-slot=item-media][data-variant=image]]:after:left-11.5 data-[size=xs]:has-[>[data-slot=item-media][data-variant=icon]]:after:left-6 data-[size=xs]:has-[>[data-slot=item-media][data-variant=image]]:after:left-8";
+
 const itemVariants = cva(
-  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring-soft [a]:transition-colors [a]:hover:bg-accent",
+  "group/item flex w-full flex-wrap items-center rounded-lg border text-sm transition-colors duration-100 outline-none focus-visible:border-ring [a]:transition-colors [a]:hover:bg-accent",
   {
     variants: {
       variant: {
@@ -79,7 +86,11 @@ function Item({
     props: mergeProps<"div">(
       {
         role: inGroup && render === undefined ? "listitem" : undefined,
-        className: cn(itemVariants({ variant, size, className })),
+        className: cn(
+          itemVariants({ variant, size }),
+          inGroup && variant === "outline" && rowLine,
+          className,
+        ),
       },
       inGroup
         ? { ...props, children: <InItemGroup value={false}>{props.children}</InItemGroup> }
@@ -144,7 +155,7 @@ function ItemTitle({ className, ...props }: React.ComponentProps<"div">) {
     <div
       data-slot="item-title"
       className={cn(
-        "line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug font-medium underline-offset-4",
+        "line-clamp-1 flex w-fit items-center gap-2 text-sm leading-snug underline-offset-4",
         className,
       )}
       {...props}

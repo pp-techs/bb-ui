@@ -102,7 +102,7 @@ export function Save() {
 }
 `}
         />
-        <div className="flex flex-wrap items-center gap-3 rounded-xl border p-4">
+        <div className="flex flex-wrap items-center gap-3 rounded-lg border p-4">
           <Button>Save</Button>
           <span className="text-sm text-muted-foreground">
             This is what you should see. Toggle dark mode with the button at the top right.

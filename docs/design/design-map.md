@@ -104,13 +104,15 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Semantic | chart-4 | Dark | `var(--chart-4)` | existing |
 | variable | Semantic | chart-5 | Light | `var(--chart-5)` | existing |
 | variable | Semantic | chart-5 | Dark | `var(--chart-5)` | existing |
-| variable | Semantic | input | Light | `var(--input)` (`--gray-200` at 50%) | existing |
-| variable | Semantic | input | Dark | `var(--input)` (`--gray-0` at 7%) | existing |
+| variable | Semantic | input | Light | `var(--input)` (`--foreground` at 6%) | existing |
+| variable | Semantic | input | Dark | `var(--input)` (`--foreground` at 7%) | existing |
 | variable | Semantic | ring-soft | Light | `var(--ring-soft)` (`--ring` at 25%) | existing |
 | variable | Semantic | ring-soft | Dark | `var(--ring-soft)` (`--ring` at 25%) | existing |
-| variable | Semantic | raised | Light | `var(--raised)` (`--background`, dark `--gray-700`) | existing |
-| variable | Semantic | raised | Dark | `var(--raised)` (`--background`, dark `--gray-700`) | existing |
-| variable | Semantic | hairline | Light | `var(--hairline)` (`--foreground` at 5%) | existing |
+| variable | Semantic | track | Light | `var(--track)` (`--foreground` at 10%) | existing |
+| variable | Semantic | track | Dark | `var(--track)` (`--foreground` at 5%) | existing |
+| variable | Semantic | raised | Light | `var(--raised)` (`--background`, dark `--foreground` at 20%) | existing |
+| variable | Semantic | raised | Dark | `var(--raised)` (`--background`, dark `--foreground` at 20%) | existing |
+| variable | Semantic | hairline | Light | `var(--hairline)` (`--foreground` at 8%) | existing |
 | variable | Semantic | hairline | Dark | `var(--hairline)` (`--foreground` at 10%) | existing |
 | variable | Typography | font-size/xs | Default | `text-xs`; Dense is `data-density="dense"` | existing |
 | variable | Typography | font-size/xs | Dense | `text-xs`; Dense is `data-density="dense"` | existing |
@@ -153,6 +155,7 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Dimensions | size/3-5 | — | Tailwind spacing scale: `h-3.5`, `size-3.5` | existing |
 | variable | Dimensions | spacing/0 | — | Tailwind spacing scale: `gap-0`, `p-0` | existing |
 | variable | Dimensions | radius/xl | — | `rounded-xl` | existing |
+| variable | Dimensions | radius/2xl | — | `rounded-2xl` | existing |
 | variable | Dimensions | radius/inner | — | `rounded-(--radius-inner)` | existing |
 | variable | Primitives | blue/50 | — | `var(--blue-50)` | generated |
 | variable | Primitives | blue/100 | — | `var(--blue-100)` | generated |
@@ -227,6 +230,7 @@ Figma is the source. Where a name existed on both sides with two values, the Fig
 | variable | Primitives | gray/250 | — | `var(--gray-250)` | generated |
 | variable | Primitives | gray/825 | — | `var(--gray-825)` | generated |
 | variable | Primitives | gray/650 | — | `var(--gray-650)` | generated |
+| variable | Primitives | gray/775 | — | `var(--gray-775)` | generated |
 | text style | — | text-xs/regular | — | `text-xs font-normal` | existing |
 | text style | — | text-xs/medium | — | `text-xs font-medium` | existing |
 | text style | — | text-sm/regular | — | `text-sm font-normal` | existing |
