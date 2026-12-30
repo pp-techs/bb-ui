@@ -4,79 +4,80 @@ export const iconGroups: { title: string; names: string }[] = [
   {
     title: "Arrows",
     names:
-      "arrow-down arrow-left arrow-left-right arrow-left-to-line arrow-right arrow-right-to-line arrow-up arrow-up-circle arrow-up-right chevron-down chevron-left chevron-right chevron-up chevrons-down-up chevrons-up-down corner-down-left corner-down-right external-link maximize minimize move resize scaling sort split trending-down trending-up",
+      "arrow-down-02 arrow-left-02 arrow-left-right arrow-left-to-line arrow-right-02 arrow-right-to-line arrow-up-02 circle-arrow-up-02 arrow-up-right-01 chevron-down chevron-left chevron-right chevron-up unfold-less unfold-more corner-down-left corner-down-right external-link arrow-expand-01 arrow-shrink-02 move move-diagonal-01 scaling arrow-up-down split trending-down trending-up",
   },
   {
     title: "Actions",
     names:
-      "archive archive-restore broom check check-check check-circle clipboard clipboard-check clipboard-list clipboard-paste copy copy-plus download eraser filter filter-x grip link log-in log-out menu minus minus-circle more-horizontal more-vertical mouse-pointer-click paperclip pencil pencil-line pin pin-off plus plus-circle power power-off refresh rotate-ccw rotate-cw rotate-device save scissors search search-x select-area send settings share sliders square-pen trash undo unlink upload x x-circle zap",
+      "archive archive-restore clean check check-check checkmark-circle-02 clipboard-blank clipboard-check clipboard-list clipboard-paste copy copy-plus download-01 eraser filter filter-remove grip-vertical link-04 log-in log-out menu-01 minus minus-sign-circle more-horizontal more-vertical mouse-pointer-click attachment edit-03 pencil-line pin pin-off plus plus-sign-circle power power-off reload undo-02 refresh-01 rotate-device save scissors search-01 search-x square-dashed send settings-01 share-08 sliders-horizontal square-pen trash undo-03 unlink-04 upload-01 x cancel-circle zap",
   },
   {
     title: "Status",
     names:
-      "activity alert-circle alert-triangle ban bell circle circle-dashed circle-dot construction eye eye-off gauge heart-pulse help info life-buoy loader percent-circle star star-off target",
+      "pulse-01 alert-circle triangle-alert ban bell circle circle-dashed circle-dot construction view view-off-slash gauge heart-pulse help-circle info lifebuoy loader percent-circle star star-off target-01",
   },
   {
     title: "Security",
     names:
-      "fingerprint key lock lock-open shield shield-alert shield-check shield-help shield-off shield-x",
+      "finger-print key-01 square-lock-01 square-unlock-01 shield-01 shield-alert shield-check shield-question-mark shield-off shield-x",
   },
   {
     title: "People",
     names:
-      "handshake smile-plus user user-check user-cog user-lock user-minus user-plus user-x users",
+      "handshake smile-plus user user-check-01 user-settings-01 user-lock-01 user-minus-01 user-add-01 user-remove-01 users",
   },
   {
     title: "Messages",
-    names: "inbox mail megaphone message message-dashed message-help message-plus phone quote",
+    names:
+      "inbox mail-01 megaphone-01 message-01 message-circle-dashed message-circle-question-mark message-circle-plus phone quote",
   },
   {
     title: "Agents and code",
     names:
-      "blocks bot bot-off braces brain code cpu database database-zap flask git-branch network puzzle qr-code server server-off sparkles terminal workflow",
+      "blocks bot bot-off braces brain source-code cpu database database-zap flask-conical git-branch network puzzle qr-code server server-off sparkles square-terminal workflow-square-02",
   },
   {
     title: "Files and folders",
     names:
-      "book-open boxes file file-alert file-archive file-check file-clock file-code file-down file-json file-pen file-plus file-spreadsheet file-symlink file-text file-up file-x files folder folder-down folder-kanban folder-lock folder-open folder-plus folder-tree folder-up image image-down image-off library notebook package package-open package-plus receipt scroll",
+      "book-open-01 boxes file-empty-02 file-exclamation-point file-archive file-check file-clock file-code file-down file-braces file-pen file-plus file-spreadsheet file-symlink file-text file-up file-x files-01 folder-01 folder-down folder-kanban folder-lock folder-open folder-plus folder-tree folder-up image-01 image-down image-off library notebook package package-open package-plus receipt-text scroll",
   },
   {
     title: "Time",
     names:
-      "alarm-clock calendar calendar-check calendar-clock calendar-days calendar-off clock history hourglass timer",
+      "alarm-clock calendar-04 calendar-check calendar-clock calendar-days calendar-off clock-01 history hourglass stop-watch",
   },
   {
     title: "Layout",
     names:
-      "app-window column-insert-left column-insert-right columns columns-3 dashboard home kanban layout layout-list list list-checks list-end list-ordered list-tree panel-right row-insert-bottom row-insert-top rows sidebar square table",
+      "app-window insert-column-left insert-column-right layout-two-column layout-three-column dashboard-square-01 home-03 kanban layout-01 layout-list list list-checks list-end list-ordered list-tree sidebar-right insert-row-down insert-row-up layout-three-row sidebar-left square table",
   },
   {
     title: "Text",
     names:
-      "align-center align-left align-right bold equal hash heading-1 heading-2 heading-3 italic languages remove-formatting spell-check strikethrough text-cursor-input type underline",
+      "text-align-center text-align-left text-align-right bold equal hash heading-01 heading-02 heading-03 italic languages remove-formatting spell-check strikethrough input-cursor-text type underline",
   },
   {
     title: "Media",
     names:
-      "camera fast-forward mic paintbrush palette pause pause-circle pencil-ruler play video volume volume-off",
+      "camera-01 fast-forward mic-01 paintbrush palette pause pause-circle pencil-ruler play video-01 volume-high volume-x",
   },
   {
     title: "Devices",
     names:
-      "cloud cloud-off cloud-upload hard-drive laptop monitor monitor-smartphone plug plug-zap printer radio-tower smartphone tablet unplug wifi-off",
+      "cloud cloud-off cloud-upload hard-drive laptop monitor monitor-smartphone plug plug-zap printer radio-tower smartphone tablet-01 unplug wifi-off-01",
   },
   {
     title: "Business",
     names:
-      "banknote building chart coins credit-card dollar-circle gift graduation-cap landmark piggy-bank rocket scale shopping-bag shopping-cart store tag tags trophy truck wallet",
+      "banknote building chart-column coins-01 credit-card dollar-circle gift graduation-cap landmark piggy-bank rocket scale shopping-bag-01 shopping-cart-01 store-01 tag-01 tags trophy truck wallet-01",
   },
   {
     title: "Places and nature",
     names:
-      "car carrot compass globe map-pin moon moon-star mountain palmtree plane rabbit signpost sprout sun",
+      "car-01 carrot discover-circle internet location-01 moon-02 moon-star mountain tree-palm plane rabbit signpost sprout sun-03",
   },
   {
     title: "Food and tools",
-    names: "coffee cookie cooking-pot lightbulb soup utensils wrench",
+    names: "coffee-03 cookie cooking-pot lightbulb soup utensils wrench-01",
   },
 ];

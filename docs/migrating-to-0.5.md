@@ -33,6 +33,8 @@ An app that adds its own padding inside `AppShellSidebar` can take it away: the 
 
 ## 4. Icons
 
+These names were for 0.5 to 0.10; [0.11](migrating-to-0.11.md) has those of Hugeicons.
+
 The kit no longer installs `lucide-react`. An app that imports it must list it in its own `package.json`. Replace what has a PP icon with `@pp-techs/bb-ui/icons`; the names are the Figma ones:
 
 | lucide-react                                       | `@pp-techs/bb-ui/icons` |

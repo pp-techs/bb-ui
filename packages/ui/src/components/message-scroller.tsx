@@ -11,7 +11,7 @@ import { cn } from "cn";
 
 import { Button } from "./button";
 import { useUiLabels } from "./ui-labels";
-import { ArrowDownIcon } from "../icons";
+import { ArrowDown02Icon } from "../icons";
 
 function MessageScrollerProvider(
   props: React.ComponentProps<typeof MessageScrollerPrimitive.Provider>,
@@ -130,7 +130,7 @@ function MessageScrollerButton({
     >
       {children ?? (
         <>
-          <ArrowDownIcon />
+          <ArrowDown02Icon />
           <span className="sr-only">
             {label ?? (direction === "end" ? labels.scrollToEnd : labels.scrollToStart)}
           </span>

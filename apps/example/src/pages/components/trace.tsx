@@ -1,4 +1,4 @@
-import { CheckIcon, ClockIcon, LoaderIcon, XIcon } from "@pp-techs/bb-ui/icons";
+import { CheckIcon, Clock01Icon, LoaderIcon, XIcon } from "@pp-techs/bb-ui/icons";
 import {
   Trace,
   TraceDescription,
@@ -39,7 +39,7 @@ export function TracePage() {
         </TraceLine>
         <TraceLine status="pending">
           <TraceIcon>
-            <ClockIcon />
+            <Clock01Icon />
           </TraceIcon>
           <TraceTitle>Open a pull request</TraceTitle>
         </TraceLine>

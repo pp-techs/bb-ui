@@ -14,7 +14,7 @@ import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "
 import { Skeleton } from "./skeleton";
 import { Tooltip, TooltipContent, TooltipTrigger } from "./tooltip";
 import { useUiLabels } from "./ui-labels";
-import { SidebarIcon } from "../icons";
+import { SidebarLeftIcon } from "../icons";
 
 const SIDEBAR_COOKIE_NAME = "sidebar_state";
 const SIDEBAR_COOKIE_MAX_AGE = 60 * 60 * 24 * 7;
@@ -274,7 +274,7 @@ function SidebarTrigger({
       }}
       {...props}
     >
-      <SidebarIcon />
+      <SidebarLeftIcon />
       <span className="sr-only">{label ?? labels.toggleSidebar}</span>
     </Button>
   );

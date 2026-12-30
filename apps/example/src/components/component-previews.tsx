@@ -7,16 +7,16 @@ import {
   ChevronRightIcon,
   CopyIcon,
   FileTextIcon,
-  FolderIcon,
-  HomeIcon,
+  Folder01Icon,
+  Home03Icon,
   InboxIcon,
   InfoIcon,
   ItalicIcon,
   LanguagesIcon,
-  PencilIcon,
+  Edit03Icon,
   PlusIcon,
-  SearchIcon,
-  SettingsIcon,
+  Search01Icon,
+  Settings01Icon,
   TrashIcon,
   UnderlineIcon,
   UsersIcon,
@@ -154,7 +154,7 @@ export const componentPreviews: Record<string, ReactNode> = {
   "input-group": (
     <InputGroup className="w-40">
       <InputGroupAddon>
-        <SearchIcon />
+        <Search01Icon />
       </InputGroupAddon>
       <InputGroupInput readOnly placeholder="Search" aria-label="Search" />
     </InputGroup>
@@ -214,7 +214,7 @@ export const componentPreviews: Record<string, ReactNode> = {
   "dropdown-menu": (
     <Layer>
       <Row active>
-        <PencilIcon /> Rename
+        <Edit03Icon /> Rename
       </Row>
       <Row>
         <CopyIcon /> Duplicate
@@ -251,10 +251,10 @@ export const componentPreviews: Record<string, ReactNode> = {
   command: (
     <Layer className="w-44">
       <div className="mb-1 flex h-7 items-center gap-2 rounded-md bg-input px-2 text-muted-foreground">
-        <SearchIcon className="size-4" /> Search
+        <Search01Icon className="size-4" /> Search
       </div>
       <Row active>
-        <SettingsIcon /> Settings
+        <Settings01Icon /> Settings
       </Row>
     </Layer>
   ),
@@ -362,13 +362,13 @@ export const componentPreviews: Record<string, ReactNode> = {
   sidebar: (
     <div className="flex w-36 flex-col gap-0.5 rounded-lg bg-sidebar p-1.5 text-sm">
       <Row active>
-        <HomeIcon /> Home
+        <Home03Icon /> Home
       </Row>
       <Row>
         <UsersIcon /> People
       </Row>
       <Row>
-        <SettingsIcon /> Settings
+        <Settings01Icon /> Settings
       </Row>
     </div>
   ),
@@ -442,7 +442,7 @@ export const componentPreviews: Record<string, ReactNode> = {
   ),
   item: (
     <div className="flex w-44 items-center gap-2.5 text-sm">
-      <FolderIcon className="size-5" />
+      <Folder01Icon className="size-5" />
       <span className="flex flex-1 flex-col">
         Reports <span className="text-xs text-muted-foreground">12 files</span>
       </span>

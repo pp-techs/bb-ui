@@ -1,10 +1,10 @@
 import {
   BellIcon,
   BuildingIcon,
-  ChevronsUpDownIcon,
-  DashboardIcon,
-  ReceiptIcon,
-  SettingsIcon,
+  UnfoldMoreIcon,
+  DashboardSquare01Icon,
+  ReceiptTextIcon,
+  Settings01Icon,
   UsersIcon,
 } from "@pp-techs/bb-ui/icons";
 import {
@@ -47,10 +47,10 @@ import { SettingsPage } from "./settings";
 export const consoleFrame = "frame-console";
 
 const nav = [
-  { id: "overview", title: "Overview", icon: DashboardIcon },
+  { id: "overview", title: "Overview", icon: DashboardSquare01Icon },
   { id: "people", title: "People", icon: UsersIcon },
-  { id: "request", title: "New request", icon: ReceiptIcon },
-  { id: "settings", title: "Settings", icon: SettingsIcon },
+  { id: "request", title: "New request", icon: ReceiptTextIcon },
+  { id: "settings", title: "Settings", icon: Settings01Icon },
 ];
 
 /** A small HR console with the five kinds of page a console app is made of. `path` is what follows `#/frame-console/`. */
@@ -76,7 +76,7 @@ export function ConsoleFrame({ path, navigate }: { path: string; navigate: (id: 
                     {people.length} people
                   </span>
                 </span>
-                <ChevronsUpDownIcon className="size-4 text-muted-foreground" />
+                <UnfoldMoreIcon className="size-4 text-muted-foreground" />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>

@@ -1,4 +1,4 @@
-import { SearchIcon, XIcon } from "@pp-techs/bb-ui/icons";
+import { Search01Icon, XIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   InputGroup,
@@ -28,7 +28,7 @@ export function GroupFilter({
     <div className="flex flex-col gap-3">
       <InputGroup className="max-w-xs">
         <InputGroupAddon>
-          <SearchIcon />
+          <Search01Icon />
         </InputGroupAddon>
         <InputGroupInput
           aria-label={label}

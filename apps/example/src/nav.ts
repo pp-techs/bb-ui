@@ -1,12 +1,12 @@
 import type { ComponentType } from "react";
 import {
   BlocksIcon,
-  CodeIcon,
-  DashboardIcon,
-  LayoutIcon,
-  MessageIcon,
-  SettingsIcon,
-  WorkflowIcon,
+  SourceCodeIcon,
+  DashboardSquare01Icon,
+  Layout01Icon,
+  Message01Icon,
+  Settings01Icon,
+  WorkflowSquare02Icon,
 } from "@pp-techs/bb-ui/icons";
 
 import { InstallationPage } from "./pages/guide/installation";
@@ -524,42 +524,42 @@ export const blockPages: BlockPage[] = [
     title: "Console app",
     description:
       "Overview, list, record, form and settings of an admin app, and the sizes they use.",
-    icon: DashboardIcon,
+    icon: DashboardSquare01Icon,
     Component: ConsolePage,
   },
   {
     id: "block-chat",
     title: "Chat conversation",
     description: "Message, bubble, attachment, marker, message scroller and spinner.",
-    icon: MessageIcon,
+    icon: Message01Icon,
     Component: ChatPage,
   },
   {
     id: "block-trace",
     title: "Agent run log",
     description: "Trace lines and collapsible details for each step of a run.",
-    icon: WorkflowIcon,
+    icon: WorkflowSquare02Icon,
     Component: TraceBlockPage,
   },
   {
     id: "block-code",
     title: "Code with copy",
     description: "Code blocks in tabs, each with a copy button.",
-    icon: CodeIcon,
+    icon: SourceCodeIcon,
     Component: CodePage,
   },
   {
     id: "block-settings",
     title: "Settings form",
     description: "Field, input group, select, switch, slider and tabs.",
-    icon: SettingsIcon,
+    icon: Settings01Icon,
     Component: SettingsPage,
   },
   {
     id: "block-flows",
     title: "Dialog and sheet flow",
     description: "A confirm dialog and a sheet form that change one list.",
-    icon: LayoutIcon,
+    icon: Layout01Icon,
     Component: FlowsPage,
   },
   {

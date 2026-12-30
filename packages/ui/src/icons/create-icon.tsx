@@ -2,6 +2,12 @@ import * as React from "react";
 
 export type IconProps = React.ComponentProps<"svg">;
 
+/** An icon. Named, so the types of thousands of icons are one line each and quick to check. */
+export interface IconComponent {
+  (props: IconProps): React.JSX.Element;
+  displayName: string;
+}
+
 /** The parts of an icon, in the format of `@hugeicons/core-free-icons`. */
 export type IconShape = readonly (readonly [
   tag: string,
@@ -12,7 +18,7 @@ export type IconShape = readonly (readonly [
  * An icon of the kit: a 24 × 24 shape in the text colour. Hidden from screen readers unless it has
  * a name or a role.
  */
-export function createIcon(name: string, shape: IconShape) {
+export function createIcon(name: string, shape: IconShape): IconComponent {
   function Icon(props: IconProps) {
     const named = props["aria-label"] || props["aria-labelledby"] || props.role;
     return (

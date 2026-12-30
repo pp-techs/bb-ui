@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { MailIcon } from "@pp-techs/bb-ui/icons";
+import { Mail01Icon } from "@pp-techs/bb-ui/icons";
 import { toast } from "sonner";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
@@ -105,7 +105,7 @@ export function SettingsPage() {
                 <FieldLabel htmlFor="settings-email">Email</FieldLabel>
                 <InputGroup>
                   <InputGroupAddon>
-                    <MailIcon />
+                    <Mail01Icon />
                   </InputGroupAddon>
                   <InputGroupInput
                     id="settings-email"

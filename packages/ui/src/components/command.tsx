@@ -6,7 +6,7 @@ import { cn } from "cn";
 
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "./dialog";
 import { InputGroup, InputGroupAddon } from "./input-group";
-import { SearchIcon, CheckIcon } from "../icons";
+import { Search01Icon, CheckIcon } from "../icons";
 
 function Command({ className, ...props }: React.ComponentProps<typeof CommandPrimitive>) {
   return (
@@ -73,7 +73,7 @@ function CommandInput({
           {...props}
         />
         <InputGroupAddon>
-          <SearchIcon className="size-4 shrink-0" />
+          <Search01Icon className="size-4 shrink-0" />
         </InputGroupAddon>
       </InputGroup>
     </div>

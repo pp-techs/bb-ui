@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { FolderIcon, MoreHorizontalIcon, PlusIcon, TrashIcon } from "@pp-techs/bb-ui/icons";
+import { Folder01Icon, MoreHorizontalIcon, PlusIcon, TrashIcon } from "@pp-techs/bb-ui/icons";
 import { toast } from "sonner";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
@@ -127,7 +127,7 @@ export function FlowsPage() {
         <Empty className="border">
           <EmptyHeader>
             <EmptyMedia variant="icon">
-              <FolderIcon />
+              <Folder01Icon />
             </EmptyMedia>
             <EmptyTitle>No projects</EmptyTitle>
             <EmptyDescription>Create one with the button above.</EmptyDescription>
@@ -138,7 +138,7 @@ export function FlowsPage() {
           {projects.map((project) => (
             <Item key={project.id} variant="outline">
               <ItemMedia variant="icon">
-                <FolderIcon />
+                <Folder01Icon />
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{project.name}</ItemTitle>

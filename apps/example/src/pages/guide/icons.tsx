@@ -39,7 +39,7 @@ export function IconsPage() {
     <>
       <DemoSection
         title="PP icons"
-        description={`${count} icons in one colour: the whole free set of Hugeicons, and our own. Import them by name from @pp-techs/bb-ui/icons.`}
+        description={`${count} icons in one colour: the whole free set of Hugeicons, and two of our own. Import them by name from @pp-techs/bb-ui/icons.`}
         className="flex-col items-stretch gap-6"
       >
         <GroupFilter
@@ -97,10 +97,10 @@ export function IconsPage() {
         title="Icons take the text colour"
         description="Colour an icon with a text class, or let it follow the button, badge or alert it sits in."
       >
-        <icons.UserPlusIcon className="size-6" />
-        <icons.UserPlusIcon className="size-6 text-muted-foreground" />
-        <icons.CheckCircleIcon className="size-6 text-success" />
-        <icons.AlertTriangleIcon className="size-6 text-warning" />
+        <icons.UserAdd01Icon className="size-6" />
+        <icons.UserAdd01Icon className="size-6 text-muted-foreground" />
+        <icons.CheckmarkCircle02Icon className="size-6 text-success" />
+        <icons.TriangleAlertIcon className="size-6 text-warning" />
         <icons.TrashIcon className="size-6 text-destructive" />
       </DemoSection>
     </>

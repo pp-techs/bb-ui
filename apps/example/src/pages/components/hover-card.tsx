@@ -1,4 +1,4 @@
-import { CalendarIcon } from "@pp-techs/bb-ui/icons";
+import { Calendar04Icon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   HoverCard,
@@ -21,7 +21,7 @@ export function HoverCardPage() {
             <h4 className="text-sm font-semibold">@bb-ui</h4>
             <p className="text-sm">The UI kit behind this page: shadcn components on Base UI.</p>
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <CalendarIcon className="size-3.5" />
+              <Calendar04Icon className="size-3.5" />
               Joined December 2025
             </div>
           </div>

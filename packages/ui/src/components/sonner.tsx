@@ -1,6 +1,12 @@
 import { useTheme } from "next-themes";
 import { Toaster as Sonner, type ToasterProps } from "sonner";
-import { CheckCircleIcon, InfoIcon, AlertTriangleIcon, XCircleIcon, LoaderIcon } from "../icons";
+import {
+  CheckmarkCircle02Icon,
+  InfoIcon,
+  TriangleAlertIcon,
+  CancelCircleIcon,
+  LoaderIcon,
+} from "../icons";
 
 const Toaster = ({ ...props }: ToasterProps) => {
   const { theme = "system" } = useTheme();
@@ -13,10 +19,10 @@ const Toaster = ({ ...props }: ToasterProps) => {
       offset={{ top: "calc(env(safe-area-inset-top) + 24px)" }}
       mobileOffset={{ top: "calc(env(safe-area-inset-top) + 16px)" }}
       icons={{
-        success: <CheckCircleIcon className="size-4 text-success" />,
+        success: <CheckmarkCircle02Icon className="size-4 text-success" />,
         info: <InfoIcon className="size-4 text-info" />,
-        warning: <AlertTriangleIcon className="size-4 text-warning" />,
-        error: <XCircleIcon className="size-4 text-destructive" />,
+        warning: <TriangleAlertIcon className="size-4 text-warning" />,
+        error: <CancelCircleIcon className="size-4 text-destructive" />,
         loading: <LoaderIcon className="size-4 animate-spin text-muted-foreground" />,
       }}
       style={
