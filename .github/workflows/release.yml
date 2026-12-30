@@ -5,7 +5,7 @@ name: Release
 # - changesets pending → `version` opens or updates the "chore: version packages" PR
 #   (`changeset version`: bumps packages/ui/package.json, writes its CHANGELOG, deletes the changesets);
 # - no changesets, packages/ui/CHANGELOG.md has a section for the committed version, and that version
-#   has no GitHub Release yet → `publish` checks the commit, publishes the package to GitHub Packages
+#   has no GitHub Release yet → `publish` checks the commit, publishes the package to npm
 #   (`changeset publish` skips a version the registry already has), tags vX.Y.Z and creates the
 #   GitHub Release with that CHANGELOG section;
 # - otherwise nothing.
@@ -108,7 +108,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write # tag + GitHub Release
-      packages: write # GitHub Packages
+      id-token: write # npm trusted publishing (OIDC) and provenance
     env:
       VERSION: ${{ needs.plan.outputs.version }}
     steps:
@@ -125,16 +125,9 @@ jobs:
       - name: Check
         run: vp check
 
-      - name: Publish to GitHub Packages
-        env:
-          NODE_AUTH_TOKEN: ${{ github.token }}
-        run: |
-          # The project .npmrc is read before any user-level one (it is gitignored).
-          {
-            echo "@pp-techs:registry=https://npm.pkg.github.com"
-            echo "//npm.pkg.github.com/:_authToken=$NODE_AUTH_TOKEN"
-          } > "$GITHUB_WORKSPACE/.npmrc"
-          vp run release
+      # No npm token: npm trusts this workflow file (docs/releasing.md).
+      - name: Publish to npm
+        run: vp run release
 
       - name: Create tag and GitHub Release
         env:

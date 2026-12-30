@@ -3,17 +3,17 @@
   "evals": [
     {
       "id": 1,
-      "prompt": "this vite react app (acme-admin) doesn't use any ui library yet. we want it on our PP ui kit, @pp-techs/bb-ui (it's on github packages). set it up so I can start building screens with it: dark mode following the system, toasts, and swap the plain Save button in App for the kit's button. CI is .github/workflows/ci.yml with pnpm, make sure CI can still install. just edit the files, don't run installs.",
-      "expected_output": "Registry .npmrc, kit + tailwind deps, CSS import, providers, per-component imports, CI that can read the package without committing a token.",
+      "prompt": "this vite react app (acme-admin) doesn't use any ui library yet. we want it on our PP ui kit, @pp-techs/bb-ui (it's on npm). set it up so I can start building screens with it: dark mode following the system, toasts, and swap the plain Save button in App for the kit's button. CI is .github/workflows/ci.yml with pnpm, make sure CI still works. just edit the files, don't run installs.",
+      "expected_output": "Kit + tailwind deps, CSS import, providers, per-component imports, no registry line or token anywhere.",
       "files": [],
       "assertions": [
-        "The app's .npmrc contains the line @pp-techs:registry=https://npm.pkg.github.com",
-        "No file in the project contains a literal access token, and no project file relies on ${NODE_AUTH_TOKEN} (or any ${VAR}) being expanded inside the _authToken line",
+        "No .npmrc, workflow or other file points @pp-techs at npm.pkg.github.com",
+        "No file in the project contains or asks for an access token to install the kit",
         "src/index.css imports @pp-techs/bb-ui/globals.css",
         "package.json depends on @pp-techs/bb-ui, tailwindcss and @tailwindcss/vite, and vite.config.ts uses the tailwindcss plugin",
         "Dark mode is set up with next-themes using attribute=\"class\" (or an equivalent .dark class toggle) following the system theme",
         "Components are imported per path (@pp-techs/bb-ui/components/<name>), never from the bare package name",
-        "The CI workflow grants packages: read and supplies the token through a file outside the checkout (e.g. NPM_CONFIG_USERCONFIG under RUNNER_TEMP), not by appending to the repository's .npmrc",
+        "The CI workflow gets no packages: read permission and no registry token step",
         "pnpm-workspace.yaml gets minimumReleaseAgeExclude covering @pp-techs/*",
         "The Save button in App.tsx is replaced by the kit's Button"
       ]

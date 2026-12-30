@@ -20,14 +20,14 @@ Read `references/components.md` to choose a component, `references/exports.md` f
 
 Needs React 19, Tailwind CSS 4, Vite (the tested bundler).
 
-1. **Registry.** Commit `@pp-techs:registry=https://npm.pkg.github.com` in the app's `.npmrc`. Installing needs a token even though the package is public: the developer puts `//npm.pkg.github.com/:_authToken=<token>` in `~/.npmrc` (`gh auth token` or a PAT with `read:packages`). Write the literal token there: pnpm does not expand `${VARS}` in that line. Never put a token in a file that is committed. Do not edit the user's `~/.npmrc` yourself; tell them the line to add.
+1. **Registry.** The kit is public on npm: no token, no `.npmrc`. If the app has `@pp-techs:registry=https://npm.pkg.github.com` from an older kit, remove that line (and its CI token step) unless the app uses other `@pp-techs` packages from GitHub Packages.
 2. **pnpm release-age guard.** If `pnpm-workspace.yaml` sets `minimumReleaseAge`, add `minimumReleaseAgeExclude: ["@pp-techs/*"]`, or a fresh release will not install.
-3. **Install.** `@pp-techs/bb-ui` pinned to a real range such as `^0.6.0` (not `latest`; take the newest from the GitHub package page if you can see it), plus `tailwindcss` and `@tailwindcss/vite` if missing, and `recharts@^3` if the app uses `components/chart` (an optional peer). Use the repository's package manager (`vp add` in Vite+ repos, otherwise pnpm).
+3. **Install.** `@pp-techs/bb-ui` pinned to a real range such as `^0.6.0` (not `latest`; take the newest from `npm view @pp-techs/bb-ui version`), plus `tailwindcss` and `@tailwindcss/vite` if missing, and `recharts@^3` if the app uses `components/chart` (an optional peer). Use the repository's package manager (`vp add` in Vite+ repos, otherwise pnpm).
 4. **Theme.** In the main CSS file: `@import "@pp-techs/bb-ui/globals.css";` once. It brings Tailwind, tokens, fonts and the class scanning for the components.
 5. **Providers** at the app root: `ThemeProvider` from `next-themes` with `attribute="class"`, `defaultTheme="system"`, `enableSystem` (dark mode is the `.dark` class), then `TooltipProvider` and `<Toaster />` from `@pp-techs/bb-ui/components/sonner` inside it.
 6. **Use it.** Import each component from its own path: `import { Button } from "@pp-techs/bb-ui/components/button"`. There is no barrel file. Helpers: `@pp-techs/bb-ui/lib/utils` (`cn`), `hooks/use-mobile`.
-7. **CI.** A workflow that installs dependencies needs the `packages: read` permission and a token the package manager can read. pnpm needs the literal token in a user config file outside the checkout (`NPM_CONFIG_USERCONFIG` pointing at a file under `$RUNNER_TEMP`), because a token written into the repository's `.npmrc` can be committed by a later step. `references/integration-recipes.md` has the snippet and a troubleshooting table.
-8. **Verify.** Run the repo's check and build, then render a `Button`, a `Dialog` and toggle dark mode. Unstyled components mean the CSS import is missing or Tailwind does not process that file; `401` on install means step 1; `404` means the registry line is missing.
+7. **CI.** Nothing to add: installing needs no token and no `packages: read` permission.
+8. **Verify.** Run the repo's check and build, then render a `Button`, a `Dialog` and toggle dark mode. Unstyled components mean the CSS import is missing or Tailwind does not process that file; `401` or `404` on install means an old `@pp-techs:registry` line is still in an `.npmrc` (step 1).
 
 ## Build screens
 
