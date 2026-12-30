@@ -10,7 +10,7 @@ A failed run is retried by re-running its failed jobs; whatever already exists (
 
 The version pull request is opened with the workflow's `GITHUB_TOKEN`, so GitHub does not run CI on it. The Release workflow runs `vp check` before publishing; to see CI on the pull request anyway, close and reopen it. The repository setting "Allow GitHub Actions to create and approve pull requests" must stay on.
 
-The workflow publishes with npm [trusted publishing](https://docs.npmjs.com/trusted-publishers): npm accepts the job's OIDC token (`id-token: write`), so no npm token is stored. The package's settings on npmjs.com name the repository `pp-techs/bb-ui` and the workflow file `release.yml`, with `npm publish` as an allowed action; renaming the file or the repository breaks publishing until they are updated. To publish by hand, run `npm login` as a member of the `pp-techs` organisation, then `vp run release` from an up-to-date `main`.
+The workflow publishes with npm [trusted publishing](https://docs.npmjs.com/trusted-publishers): npm accepts the job's OIDC token (`id-token: write`), so no npm token is stored. The script runs with `--no-cache`: Vite+ hides the OIDC variables from a cached script, and a cache hit would skip the publish. The package's settings on npmjs.com name the repository `pp-techs/bb-ui` and the workflow file `release.yml`, with `npm publish` as an allowed action; renaming the file or the repository breaks publishing until they are updated. To publish by hand, run `npm login` as a member of the `pp-techs` organisation, then `vp run --no-cache release` from an up-to-date `main`.
 
 ## Installing it
 

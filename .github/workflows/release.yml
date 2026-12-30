@@ -126,8 +126,9 @@ jobs:
         run: vp check
 
       # No npm token: npm trusts this workflow file (docs/releasing.md).
+      # --no-cache: a cached script does not get the ACTIONS_ID_TOKEN_* variables OIDC needs.
       - name: Publish to npm
-        run: vp run release
+        run: vp run --no-cache release
 
       - name: Create tag and GitHub Release
         env:
