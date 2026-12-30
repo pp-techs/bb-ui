@@ -1,5 +1,11 @@
 # @pp-techs/bb-ui
 
+## 0.11.1
+
+### Patch Changes
+
+- 23ed9b3: The kit is now published to npm instead of GitHub Packages, so installing it needs no token. Remove `@pp-techs:registry=https://npm.pkg.github.com` from the app's `.npmrc`, and the token step from its CI, then install again so the lockfile points at npm.
+
 ## 0.11.0
 
 ### Minor Changes
