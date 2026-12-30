@@ -5,7 +5,7 @@ Rules for screens built with the kit. They exist so that products from different
 ## Buttons
 
 - **One main action per view.** `default` is the single thing we want people to do next. Two filled buttons side by side make people stop and read.
-- **Quiet actions** use `secondary`. A button that opens a list is `ghost` with a chevron. A **filter** of a list is `outline` with `className="border-dashed"` and a `PlusCircleIcon` in front, no chevron: the dashed edge says "add a condition here" and keeps filters apart from actions. Nothing else is `outline`: the button of an `Alert` is `secondary` in `AlertAction`, where it takes the colour of the alert. **Toolbars, icon buttons and close buttons** use `ghost`: they stay out of the way until hovered.
+- **Quiet actions** use `secondary`. A button that opens a list is `ghost` with a chevron. A **filter** of a list is `outline` with `className="border-dashed"` and a `PlusSignCircleIcon` in front, no chevron: the dashed edge says "add a condition here" and keeps filters apart from actions. Nothing else is `outline`: the button of an `Alert` is `secondary` in `AlertAction`, where it takes the colour of the alert. **Toolbars, icon buttons and close buttons** use `ghost`: they stay out of the way until hovered.
 - **Destructive** (`destructive`) is for actions that lose data. Pair it with a confirm dialog; never make it the default focus of that dialog.
 - **Never add your own background classes** (`bg-secondary`, `bg-muted`, `bg-red-500`) to a button. The variants already carry the colour and its hover and dark-mode pair; a one-off class breaks the theme the day someone changes it. If no variant fits, ask for a new variant in this repository.
 - **Icon-only buttons need a name.** Use `size="icon-sm"` (or `icon`) and an `aria-label` or a `sr-only` text, plus a `Tooltip` when the icon is not obvious.
@@ -67,7 +67,7 @@ The example site has a whole console app to copy from: **Blocks › Console app*
 - Narrow pages start at the left edge like every other page; do not centre them, or the title jumps when people change pages.
 - Tabs of a page are `variant="line"`: 36px high, 20px apart, the first label on the edge of the page. A filter inside a page is the filled variant, 28px high. Do not set a height, gap or padding on either.
 - Blocks of a page are `gap-6` apart (`AppShellContent` does it), a heading and what it names `gap-3`, cards in a grid `gap-4` or `gap-6`.
-- The toolbar of a list: search (`InputGroup`, `w-72`), filters (`outline` with `border-dashed`, a `PlusCircleIcon`, or a `CalendarIcon` for dates, and a `Badge` with what is chosen), then "Clear filters" once something is set.
+- The toolbar of a list: search (`InputGroup`, `w-72`), filters (`outline` with `border-dashed`, a `PlusSignCircleIcon`, or a `Calendar04Icon` for dates, and a `Badge` with what is chosen), then "Clear filters" once something is set.
 
 **Text.** Five steps and two weights (normal and `font-medium`) cover a whole app. No `text-lg`, `text-xl`, `font-semibold` or `font-bold`, and no size of your own:
 

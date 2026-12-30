@@ -1,7 +1,7 @@
 import {
   AlertCircleIcon,
-  AlertTriangleIcon,
-  CheckCircleIcon,
+  TriangleAlertIcon,
+  CheckmarkCircle02Icon,
   InfoIcon,
 } from "@pp-techs/bb-ui/icons";
 import { Alert, AlertAction, AlertDescription, AlertTitle } from "@pp-techs/bb-ui/components/alert";
@@ -29,12 +29,12 @@ export function AlertPage() {
         <AlertDescription>Reload the page to use it.</AlertDescription>
       </Alert>
       <Alert variant="success">
-        <CheckCircleIcon />
+        <CheckmarkCircle02Icon />
         <AlertTitle>The domain is connected</AlertTitle>
         <AlertDescription>People can open the site at its own address now.</AlertDescription>
       </Alert>
       <Alert variant="warning">
-        <AlertTriangleIcon />
+        <TriangleAlertIcon />
         <AlertTitle>Less than 20% of the budget is left</AlertTitle>
         <AlertDescription>Top up so everyone can keep working.</AlertDescription>
         <AlertAction>

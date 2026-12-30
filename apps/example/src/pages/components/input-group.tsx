@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CheckIcon, CopyIcon, SearchIcon } from "@pp-techs/bb-ui/icons";
+import { CheckIcon, CopyIcon, Search01Icon } from "@pp-techs/bb-ui/icons";
 import { Kbd } from "@pp-techs/bb-ui/components/kbd";
 import {
   InputGroup,
@@ -23,7 +23,7 @@ export function InputGroupPage() {
       <InputGroup>
         <InputGroupInput placeholder="Search" aria-label="Search" />
         <InputGroupAddon>
-          <SearchIcon />
+          <Search01Icon />
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <Kbd>/</Kbd>

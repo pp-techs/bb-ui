@@ -1,4 +1,4 @@
-import { AlarmClockIcon, CalendarIcon, InboxIcon, UsersIcon } from "@pp-techs/bb-ui/icons";
+import { AlarmClockIcon, Calendar04Icon, InboxIcon, UsersIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Card,
@@ -46,7 +46,7 @@ export function OverviewPage() {
           label="Annual leave"
           value="8 days"
           hint="4 taken, 0 waiting"
-          icon={<CalendarIcon />}
+          icon={<Calendar04Icon />}
         />
         <StatCard
           label="Late this month"

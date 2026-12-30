@@ -1,4 +1,4 @@
-import { ChevronsUpDownIcon } from "@pp-techs/bb-ui/icons";
+import { UnfoldMoreIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Collapsible,
@@ -21,7 +21,7 @@ export function CollapsiblePage() {
         <div className="flex items-center justify-between gap-4">
           <span className="text-sm font-medium">3 repositories</span>
           <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
-            <ChevronsUpDownIcon />
+            <UnfoldMoreIcon />
             <span className="sr-only">Toggle the list</span>
           </CollapsibleTrigger>
         </div>

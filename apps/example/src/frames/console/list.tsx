@@ -1,15 +1,15 @@
 import { useState } from "react";
 import {
-  ArrowDownIcon,
-  ArrowUpIcon,
+  ArrowDown02Icon,
+  ArrowUp02Icon,
   ChevronLeftIcon,
   ChevronRightIcon,
-  DownloadIcon,
+  Download01Icon,
   MoreHorizontalIcon,
-  PlusCircleIcon,
-  SearchIcon,
-  SortIcon,
-  UserPlusIcon,
+  PlusSignCircleIcon,
+  Search01Icon,
+  ArrowUpDownIcon,
+  UserAdd01Icon,
   UsersIcon,
 } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
@@ -70,7 +70,8 @@ export function ListPage({ onOpen }: { onOpen: (id: string) => void }) {
     setChosen([]);
     setPage(0);
   };
-  const Sorted = descending === undefined ? SortIcon : descending ? ArrowDownIcon : ArrowUpIcon;
+  const Sorted =
+    descending === undefined ? ArrowUpDownIcon : descending ? ArrowDown02Icon : ArrowUp02Icon;
 
   return (
     <>
@@ -80,11 +81,11 @@ export function ListPage({ onOpen }: { onOpen: (id: string) => void }) {
         actions={
           <>
             <Button variant="secondary">
-              <DownloadIcon data-icon="inline-start" />
+              <Download01Icon data-icon="inline-start" />
               Export
             </Button>
             <Button>
-              <UserPlusIcon data-icon="inline-start" />
+              <UserAdd01Icon data-icon="inline-start" />
               Add person
             </Button>
           </>
@@ -94,7 +95,7 @@ export function ListPage({ onOpen }: { onOpen: (id: string) => void }) {
         <div className="flex flex-wrap items-center gap-2">
           <InputGroup className="w-full sm:w-72">
             <InputGroupAddon>
-              <SearchIcon />
+              <Search01Icon />
             </InputGroupAddon>
             <InputGroupInput
               aria-label="Search people"
@@ -108,7 +109,7 @@ export function ListPage({ onOpen }: { onOpen: (id: string) => void }) {
           </InputGroup>
           <DropdownMenu>
             <DropdownMenuTrigger render={<Button variant="outline" className="border-dashed" />}>
-              <PlusCircleIcon data-icon="inline-start" />
+              <PlusSignCircleIcon data-icon="inline-start" />
               Department
               {chosen.length > 0 && <Badge variant="secondary">{chosen.length}</Badge>}
             </DropdownMenuTrigger>

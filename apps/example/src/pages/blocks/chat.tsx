@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import {
   BotIcon,
-  DownloadIcon,
+  Download01Icon,
   FileTextIcon,
-  ImageIcon,
-  ArrowUpIcon,
-  PaperclipIcon,
+  Image01Icon,
+  ArrowUp02Icon,
+  AttachmentIcon,
   StarIcon,
 } from "@pp-techs/bb-ui/icons";
 import {
@@ -121,7 +121,7 @@ export function ChatPage() {
                             {message.attachments.map((file) => (
                               <Attachment key={file.name} size="sm">
                                 <AttachmentMedia>
-                                  {file.kind === "image" ? <ImageIcon /> : <FileTextIcon />}
+                                  {file.kind === "image" ? <Image01Icon /> : <FileTextIcon />}
                                 </AttachmentMedia>
                                 <AttachmentContent>
                                   <AttachmentTitle>{file.name}</AttachmentTitle>
@@ -129,7 +129,7 @@ export function ChatPage() {
                                 </AttachmentContent>
                                 <AttachmentActions>
                                   <AttachmentAction aria-label={`Download ${file.name}`}>
-                                    <DownloadIcon />
+                                    <Download01Icon />
                                   </AttachmentAction>
                                 </AttachmentActions>
                               </Attachment>
@@ -182,7 +182,7 @@ export function ChatPage() {
           />
           <InputGroupAddon align="block-end" className="justify-between px-1.5 pb-1.5">
             <InputGroupButton size="icon-sm" aria-label="Attach a file">
-              <PaperclipIcon />
+              <AttachmentIcon />
             </InputGroupButton>
             <InputGroupButton
               type="submit"
@@ -191,7 +191,7 @@ export function ChatPage() {
               aria-label="Send"
               disabled={!draft.trim() || thinking}
             >
-              <ArrowUpIcon />
+              <ArrowUp02Icon />
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>

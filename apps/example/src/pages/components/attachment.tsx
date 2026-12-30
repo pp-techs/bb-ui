@@ -1,8 +1,8 @@
 import {
   AlertCircleIcon,
-  DownloadIcon,
+  Download01Icon,
   FileTextIcon,
-  ImageIcon,
+  Image01Icon,
   XIcon,
 } from "@pp-techs/bb-ui/icons";
 import {
@@ -37,7 +37,7 @@ export function AttachmentPage() {
           </AttachmentContent>
           <AttachmentActions>
             <AttachmentAction aria-label="Download">
-              <DownloadIcon />
+              <Download01Icon />
             </AttachmentAction>
           </AttachmentActions>
         </Attachment>
@@ -75,7 +75,7 @@ export function AttachmentPage() {
         </Attachment>
         <Attachment state="idle" size="xs">
           <AttachmentMedia>
-            <ImageIcon />
+            <Image01Icon />
           </AttachmentMedia>
           <AttachmentContent>
             <AttachmentTitle>Drop a file</AttachmentTitle>
@@ -91,7 +91,7 @@ export function AttachmentPage() {
           {["cover.png", "chart.png", "logo.svg", "photo.jpg", "icon.png"].map((name) => (
             <Attachment key={name} orientation="vertical" size="sm">
               <AttachmentMedia>
-                <ImageIcon />
+                <Image01Icon />
               </AttachmentMedia>
               <AttachmentContent>
                 <AttachmentTitle>{name}</AttachmentTitle>

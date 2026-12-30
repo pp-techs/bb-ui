@@ -1,4 +1,4 @@
-import { MonitorIcon, MoonIcon, SunIcon } from "@pp-techs/bb-ui/icons";
+import { MonitorIcon, Moon02Icon, Sun03Icon } from "@pp-techs/bb-ui/icons";
 import { useTheme } from "next-themes";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
@@ -15,17 +15,17 @@ export function ThemeToggle() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger render={<Button variant="ghost" size="icon-sm" />}>
-        <SunIcon className="dark:hidden" />
-        <MoonIcon className="hidden dark:block" />
+        <Sun03Icon className="dark:hidden" />
+        <Moon02Icon className="hidden dark:block" />
         <span className="sr-only">Change theme</span>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuRadioGroup value={theme} onValueChange={(value) => setTheme(String(value))}>
           <DropdownMenuRadioItem value="light">
-            <SunIcon /> Light
+            <Sun03Icon /> Light
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="dark">
-            <MoonIcon /> Dark
+            <Moon02Icon /> Dark
           </DropdownMenuRadioItem>
           <DropdownMenuRadioItem value="system">
             <MonitorIcon /> System

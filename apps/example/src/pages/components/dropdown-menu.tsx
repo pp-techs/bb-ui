@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { CreditCardIcon, LogOutIcon, SettingsIcon, UserIcon } from "@pp-techs/bb-ui/icons";
+import { CreditCardIcon, LogOutIcon, Settings01Icon, UserIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   DropdownMenu,
@@ -44,7 +44,7 @@ export function DropdownMenuPage() {
               Billing
             </DropdownMenuItem>
             <DropdownMenuItem>
-              <SettingsIcon />
+              <Settings01Icon />
               Settings
             </DropdownMenuItem>
           </DropdownMenuGroup>

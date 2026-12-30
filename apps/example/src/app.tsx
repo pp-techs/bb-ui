@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { HomeIcon } from "@pp-techs/bb-ui/icons";
+import { Home03Icon } from "@pp-techs/bb-ui/icons";
 import {
   AppShell,
   AppShellContent,
@@ -93,7 +93,7 @@ export function App() {
           <SidebarMenu>
             <SidebarMenuItem>
               <SidebarMenuButton size="lg" isActive={!page} render={<a href="#/" />}>
-                <HomeIcon />
+                <Home03Icon />
                 <span className="flex flex-col leading-tight">
                   <span className="font-medium">bb-ui</span>
                   <span className="text-xs text-muted-foreground">Component overview</span>

@@ -1,4 +1,4 @@
-import { ListIcon, MenuIcon, SquareIcon, TypeIcon } from "@pp-techs/bb-ui/icons";
+import { ListIcon, Menu01Icon, SquareIcon, TypeIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   DropdownMenu,
@@ -12,7 +12,7 @@ import {
 
 import { densityOptions, useDensity, type Density } from "../lib/use-density";
 
-const icons = { dense: TypeIcon, compact: MenuIcon, default: ListIcon, large: SquareIcon };
+const icons = { dense: TypeIcon, compact: Menu01Icon, default: ListIcon, large: SquareIcon };
 
 /** Dense, compact, default or large for the whole site: `data-density` on <html>, saved in localStorage. */
 export function DensityToggle() {

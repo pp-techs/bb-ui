@@ -1,4 +1,4 @@
-import { CheckIcon, WorkflowIcon } from "@pp-techs/bb-ui/icons";
+import { CheckIcon, WorkflowSquare02Icon } from "@pp-techs/bb-ui/icons";
 import { Marker, MarkerContent, MarkerIcon } from "@pp-techs/bb-ui/components/marker";
 
 import { DemoSection } from "../../components/demo-section";
@@ -21,7 +21,7 @@ export function MarkerPage() {
       </Marker>
       <Marker variant="border">
         <MarkerIcon>
-          <WorkflowIcon />
+          <WorkflowSquare02Icon />
         </MarkerIcon>
         <MarkerContent>
           Deployed <a href="#/marker">build 482</a> to production

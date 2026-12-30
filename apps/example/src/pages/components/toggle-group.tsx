@@ -6,7 +6,7 @@ import {
   ItalicIcon,
   UnderlineIcon,
 } from "lucide-react";
-import { DashboardIcon, ListIcon } from "@pp-techs/bb-ui/icons";
+import { DashboardSquare01Icon, ListIcon } from "@pp-techs/bb-ui/icons";
 import { ToggleGroup, ToggleGroupItem } from "@pp-techs/bb-ui/components/toggle-group";
 
 import { DemoSection } from "../../components/demo-section";
@@ -23,7 +23,7 @@ export function ToggleGroupPage() {
             <ListIcon /> List
           </ToggleGroupItem>
           <ToggleGroupItem value="grid">
-            <DashboardIcon /> Grid
+            <DashboardSquare01Icon /> Grid
           </ToggleGroupItem>
         </ToggleGroup>
         <ToggleGroup size="sm" defaultValue={["day"]}>

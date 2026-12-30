@@ -2,7 +2,7 @@
 
 ## Hugeicons
 
-`ClipboardIcon` and `BotOffIcon` are made from parts of `@hugeicons/core-free-icons`. The other icons are imported from that package, which brings its own copy of this license.
+`ClipboardBlankIcon` is made from parts of `@hugeicons/core-free-icons`. The other icons are imported from that package, which brings its own copy of this license.
 
 MIT License
 

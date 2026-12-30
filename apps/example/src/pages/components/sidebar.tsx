@@ -1,4 +1,4 @@
-import { SidebarIcon } from "@pp-techs/bb-ui/icons";
+import { SidebarLeftIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { Kbd, KbdGroup } from "@pp-techs/bb-ui/components/kbd";
@@ -24,7 +24,7 @@ function SidebarState() {
       <div className="flex basis-full flex-wrap items-center gap-3">
         <SidebarTrigger />
         <Button variant="secondary" onClick={toggleSidebar}>
-          <SidebarIcon data-icon="inline-start" />
+          <SidebarLeftIcon data-icon="inline-start" />
           Toggle
         </Button>
         <Button variant="secondary" onClick={() => setOpen(!open)} disabled={isMobile}>

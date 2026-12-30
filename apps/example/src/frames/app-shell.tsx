@@ -2,14 +2,14 @@ import { useState } from "react";
 import {
   BellIcon,
   BuildingIcon,
-  ChevronsUpDownIcon,
-  DashboardIcon,
-  FolderIcon,
-  SearchIcon,
-  SettingsIcon,
-  UserPlusIcon,
+  UnfoldMoreIcon,
+  DashboardSquare01Icon,
+  Folder01Icon,
+  Search01Icon,
+  Settings01Icon,
+  UserAdd01Icon,
   UsersIcon,
-  WalletIcon,
+  Wallet01Icon,
 } from "@pp-techs/bb-ui/icons";
 import {
   AppShell,
@@ -53,11 +53,11 @@ import {
 } from "@pp-techs/bb-ui/components/table";
 
 const nav = [
-  { title: "Overview", icon: DashboardIcon },
+  { title: "Overview", icon: DashboardSquare01Icon },
   { title: "Members", icon: UsersIcon },
-  { title: "Projects", icon: FolderIcon },
-  { title: "Wallet and invoices", icon: WalletIcon },
-  { title: "Settings", icon: SettingsIcon },
+  { title: "Projects", icon: Folder01Icon },
+  { title: "Wallet and invoices", icon: Wallet01Icon },
+  { title: "Settings", icon: Settings01Icon },
 ];
 
 const members = [
@@ -83,7 +83,7 @@ export function AppShellFrame() {
                   <span className="truncate font-medium">Acme</span>
                   <span className="truncate text-xs text-muted-foreground">24 members</span>
                 </span>
-                <ChevronsUpDownIcon className="text-muted-foreground" />
+                <UnfoldMoreIcon className="text-muted-foreground" />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -120,7 +120,7 @@ export function AppShellFrame() {
                   <span className="truncate font-medium">Ada Lovelace</span>
                   <span className="truncate text-xs text-muted-foreground">Admin</span>
                 </span>
-                <ChevronsUpDownIcon className="text-muted-foreground" />
+                <UnfoldMoreIcon className="text-muted-foreground" />
               </SidebarMenuButton>
             </SidebarMenuItem>
           </SidebarMenu>
@@ -142,7 +142,7 @@ export function AppShellFrame() {
           </Breadcrumb>
           <AppShellHeaderActions>
             <Button variant="ghost" size="icon-sm" aria-label="Search">
-              <SearchIcon />
+              <Search01Icon />
             </Button>
             <Button variant="ghost" size="icon-sm" aria-label="Notifications">
               <BellIcon />
@@ -155,7 +155,7 @@ export function AppShellFrame() {
             description="People who can sign in to this organization."
             actions={
               <Button>
-                <UserPlusIcon data-icon="inline-start" />
+                <UserAdd01Icon data-icon="inline-start" />
                 Invite member
               </Button>
             }

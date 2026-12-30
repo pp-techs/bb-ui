@@ -1,4 +1,4 @@
-import { ArrowRightIcon, MailIcon, PlusIcon } from "@pp-techs/bb-ui/icons";
+import { ArrowRight02Icon, Mail01Icon, PlusIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { Spinner } from "@pp-techs/bb-ui/components/spinner";
 
@@ -47,12 +47,12 @@ export function ButtonPage() {
         description="An icon marks its side with `data-icon`; a spinner shows work in progress."
       >
         <Button>
-          <MailIcon data-icon="inline-start" />
+          <Mail01Icon data-icon="inline-start" />
           Send email
         </Button>
         <Button variant="secondary">
           Continue
-          <ArrowRightIcon data-icon="inline-end" />
+          <ArrowRight02Icon data-icon="inline-end" />
         </Button>
         <Button disabled>
           <Spinner data-icon="inline-start" />

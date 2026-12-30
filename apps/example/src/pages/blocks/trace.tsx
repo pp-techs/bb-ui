@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CheckIcon, ClockIcon, LoaderIcon, RefreshIcon, XIcon } from "@pp-techs/bb-ui/icons";
+import { CheckIcon, Clock01Icon, LoaderIcon, ReloadIcon, XIcon } from "@pp-techs/bb-ui/icons";
 import { Badge } from "@pp-techs/bb-ui/components/badge";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import { CodeBlock, CodeBlockContent } from "@pp-techs/bb-ui/components/code-block";
@@ -22,7 +22,7 @@ type Status = "done" | "running" | "error" | "pending";
 function StatusIcon({ status }: { status: Status }) {
   if (status === "running") return <LoaderIcon className="animate-spin" />;
   if (status === "error") return <XIcon />;
-  if (status === "pending") return <ClockIcon />;
+  if (status === "pending") return <Clock01Icon />;
   return <CheckIcon />;
 }
 
@@ -55,7 +55,7 @@ export function TracePage() {
           disabled={!finished}
           onClick={() => setProgress(0)}
         >
-          <RefreshIcon data-icon="inline-start" />
+          <ReloadIcon data-icon="inline-start" />
           Replay
         </Button>
       </div>

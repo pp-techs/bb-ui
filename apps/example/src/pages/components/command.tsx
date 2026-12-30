@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { CalendarIcon, SettingsIcon, StarIcon, UserIcon } from "@pp-techs/bb-ui/icons";
+import { Calendar04Icon, Settings01Icon, StarIcon, UserIcon } from "@pp-techs/bb-ui/icons";
 import { Button } from "@pp-techs/bb-ui/components/button";
 import {
   Command,
@@ -24,7 +24,7 @@ function Commands() {
         <CommandEmpty>No results found.</CommandEmpty>
         <CommandGroup heading="Suggestions">
           <CommandItem>
-            <CalendarIcon />
+            <Calendar04Icon />
             Calendar
           </CommandItem>
           <CommandItem>
@@ -40,7 +40,7 @@ function Commands() {
             <CommandShortcut>Ctrl P</CommandShortcut>
           </CommandItem>
           <CommandItem>
-            <SettingsIcon />
+            <Settings01Icon />
             Settings
             <CommandShortcut>Ctrl S</CommandShortcut>
           </CommandItem>
