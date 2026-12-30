@@ -16,7 +16,7 @@ Needs Node 24 and the Vite+ CLI (`vp`). The package builds with `vp pack` (tsdow
 ```
 packages/ui/src/components   one file per component
 packages/ui/src/lib          cn, clipboard
-packages/ui/src/icons        our names for Hugeicons, and the icons we draw ourselves
+packages/ui/src/icons        every free Hugeicon (generated), our names for some, and the icons we draw ourselves
 packages/ui/src/hooks        use-mobile
 packages/ui/src/styles       globals.css: tokens, fonts, Tailwind setup
 apps/example                 every component and block, running
@@ -57,12 +57,13 @@ The Figma file "BB UI" is the source: change the variable there first, then the 
 
 ### Icons
 
-The icons are the free set of Hugeicons (`@hugeicons/core-free-icons`, MIT) under our own names, in `packages/ui/src/icons/index.tsx`. Never copy one from Hugeicons Pro: it has another license.
+The icons are the whole free set of Hugeicons (`@hugeicons/core-free-icons`, MIT), in `hugeicons.generated.ts` under the names it has there. `index.tsx` adds our own names and drawings, which win over the same name in the set. Never copy one from Hugeicons Pro: it has another license.
 
-- **Add one:** import it and add a `createIcon` line. Put its name in a group of `apps/example/src/data/icon-groups.ts`. Look at the drawing, not only the name: `ArrowLeft01` is a chevron and `Lock` a round padlock.
+- **Use one:** import it by its Hugeicons name; there is nothing to add.
+- **Give one a name of ours,** only if many screens need it: import it and add a `createIcon` line to `index.tsx`. Put its name in a group of `apps/example/src/data/icon-groups.ts`. Look at the drawing, not only the name: `ArrowLeft01` is a chevron and `Lock` a round padlock.
 - **The set has none:** draw it in `custom.ts`, from the parts of a neighbour: a 1.5px line, round ends, soft corners. A corner with a tail means a chat bubble, so only the `message` icons have one.
-- **Update the package** on purpose (the version is pinned): a new version can redraw icons in every product.
-- Add the same icon to the page Icons of the Figma file, with its lines outlined, so instances keep their fill.
+- **Update the package** on purpose (the version is pinned): a new version can redraw icons in every product. Then run `vp run build-icons` and commit the result.
+- Add an icon we named or drew to the page Icons of the Figma file, with its lines outlined, so instances keep their fill.
 
 ## Upgrading shadcn or Base UI
 

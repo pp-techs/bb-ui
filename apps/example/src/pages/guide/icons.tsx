@@ -18,6 +18,8 @@ const known = new Set(grouped.flatMap((group) => group.names));
 const other = Object.keys(icons).filter((name) => !known.has(name));
 const groups = other.length ? [...grouped, { title: "Other", names: other }] : grouped;
 const count = Object.keys(icons).length;
+/** "Other" has thousands of icons: a group shows this many, and the search finds the rest. */
+const MAX_SHOWN = 300;
 
 export function IconsPage() {
   const [query, setQuery] = useState("");
@@ -37,7 +39,7 @@ export function IconsPage() {
     <>
       <DemoSection
         title="PP icons"
-        description={`${count} icons in one colour, from the free set of Hugeicons. Import them by name from @pp-techs/bb-ui/icons.`}
+        description={`${count} icons in one colour: the whole free set of Hugeicons, and our own. Import them by name from @pp-techs/bb-ui/icons.`}
         className="flex-col items-stretch gap-6"
       >
         <GroupFilter
@@ -54,7 +56,7 @@ export function IconsPage() {
               {title} <span className="font-normal text-muted-foreground">{names.length}</span>
             </h3>
             <ul className="grid grid-cols-[repeat(auto-fill,minmax(--spacing(28),1fr))] gap-2">
-              {names.map((name) => {
+              {names.slice(0, MAX_SHOWN).map((name) => {
                 const Icon = icons[name as keyof typeof icons];
                 return (
                   <li
@@ -75,6 +77,11 @@ export function IconsPage() {
                 );
               })}
             </ul>
+            {names.length > MAX_SHOWN && (
+              <p className="text-sm text-muted-foreground">
+                Showing {MAX_SHOWN} of {names.length}. Search to find the others.
+              </p>
+            )}
           </section>
         ))}
         {found.length === 0 && (

@@ -1,5 +1,5 @@
-// Which group of the Icons page an icon is in, by its file-style name (`arrow-down`). An icon that is
-// in no group shows under "Other".
+// Which group of the Icons page an icon is in, by its file-style name (`arrow-down`). The
+// groups hold the icons we use most; every other icon of Hugeicons shows under "Other".
 export const iconGroups: { title: string; names: string }[] = [
   {
     title: "Arrows",
