@@ -74,7 +74,7 @@ How it works: Tailwind's `--spacing` is `0.25rem * var(--density-spacing)` and e
 
 ## Dark mode
 
-Dark mode is the `.dark` class on an ancestor, usually `<html>` (`@custom-variant dark (&:is(.dark *))`). Use `dark:` utilities in app code as usual. Toggle it with `next-themes` (see [getting-started.md](getting-started.md#5-add-the-providers-the-components-expect)).
+Dark mode is the `.dark` class on an ancestor, usually `<html>` (`@custom-variant dark (&:is(.dark *))`). Use `dark:` utilities in app code as usual. Toggle it with `next-themes` (see [getting-started.md](getting-started.md#4-add-the-providers-the-components-expect)).
 
 ## Making your own theme
 

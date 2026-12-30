@@ -1,6 +1,6 @@
 # bb-ui
 
-PP Techs UI kit, published as `@pp-techs/bb-ui` (GitHub Packages). `packages/ui` is the package, `apps/example` shows every component and block. Read `docs/contributing.md` before changing a component and `docs/ui-guidelines.md` for the UI rules; `skills/bb-ui/SKILL.md` repeats them for consumers.
+PP Techs UI kit, published as `@pp-techs/bb-ui` (npm). `packages/ui` is the package, `apps/example` shows every component and block. Read `docs/contributing.md` before changing a component and `docs/ui-guidelines.md` for the UI rules; `skills/bb-ui/SKILL.md` repeats them for consumers.
 
 # Using Vite+, the Unified Toolchain for the Web
 

@@ -1,6 +1,6 @@
 # Releasing
 
-`@pp-techs/bb-ui` is published to GitHub Packages (`https://npm.pkg.github.com`), as a public package by `.github/workflows/release.yml`.
+`@pp-techs/bb-ui` is published to npm as a public package by `.github/workflows/release.yml`.
 
 1. Each change that a consumer can notice adds a changeset: `vp run changeset`.
 2. When changesets reach `main`, the Release workflow opens or updates a pull request named **chore: version packages** (`changesets/action/version`). It runs `changeset version`: bumps `packages/ui/package.json`, writes `packages/ui/CHANGELOG.md` and deletes the changesets. More changes merged before it keep updating the same pull request.
@@ -10,8 +10,8 @@ A failed run is retried by re-running its failed jobs; whatever already exists (
 
 The version pull request is opened with the workflow's `GITHUB_TOKEN`, so GitHub does not run CI on it. The Release workflow runs `vp check` before publishing; to see CI on the pull request anyway, close and reopen it. The repository setting "Allow GitHub Actions to create and approve pull requests" must stay on.
 
-The workflow publishes with the job's own `GITHUB_TOKEN` (`packages: write`), so no personal token is stored. To publish by hand, use a token with `write:packages` in `~/.npmrc` and run `vp run release`.
+The workflow publishes with npm [trusted publishing](https://docs.npmjs.com/trusted-publishers): npm accepts the job's OIDC token (`id-token: write`), so no npm token is stored. The package's settings on npmjs.com name the repository `pp-techs/bb-ui` and the workflow file `release.yml`, with `npm publish` as an allowed action; renaming the file or the repository breaks publishing until they are updated. To publish by hand, run `npm login` as a member of the `pp-techs` organisation, then `vp run release` from an up-to-date `main`.
 
 ## Installing it
 
-The package and this repository are public, so nothing needs to be granted per repo. GitHub Packages still asks for a token to install, even for a public package: use a personal access token with `read:packages` locally and `${{ github.token }}` in GitHub Actions, as `NODE_AUTH_TOKEN`.
+The package is public on npm: no token and no `.npmrc` are needed. Versions up to 0.10.0 are only on GitHub Packages, which gets no new ones.

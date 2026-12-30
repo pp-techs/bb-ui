@@ -92,31 +92,17 @@ Install once in the app that renders UI. Library packages that only use the kit'
 
 ## GitHub Actions
 
-Jobs that install dependencies need to read the package. The workflow job needs the `packages: read` permission. pnpm does not expand `${NODE_AUTH_TOKEN}` in `.npmrc`, so write the token into a user config file outside the checkout and point pnpm at it:
-
-```yaml
-- name: Allow reading @pp-techs packages
-  env:
-    NPM_TOKEN: ${{ github.token }}
-  run: |
-    file="$RUNNER_TEMP/pp-techs.npmrc"
-    echo "//npm.pkg.github.com/:_authToken=$NPM_TOKEN" > "$file"
-    chmod 600 "$file"
-    echo "NPM_CONFIG_USERCONFIG=$file" >> "$GITHUB_ENV"
-```
-
-Keep the token out of the repository: a file inside the checkout can be committed by a later step (a release or "version" job, for instance). pp-agent has this as a composite action, `.github/actions/npm-auth`. If the job's token cannot read the package (a private repository in another organisation), use a secret holding a personal access token with `read:packages` instead of `github.token`.
+Nothing special: the kit is public on npm, so a job installs it without a token or extra permissions. An app that used the kit from GitHub Packages can remove the `@pp-techs:registry` line from `.npmrc`, the step that writes the token and the `packages: read` permission, unless it installs other packages from there. Install again afterwards so the lockfile points at npm.
 
 ## Troubleshooting
 
-| Symptom                                     | Cause and fix                                                                                         |
-| ------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `401 Unauthorized` when installing          | No token for `npm.pkg.github.com`. Add it to `~/.npmrc` (a literal value, not `${VAR}`).              |
-| `404` for `@pp-techs/bb-ui`                 | The `@pp-techs:registry=` line is missing from the app's `.npmrc`, so pnpm asks npmjs.com.            |
-| Install says the version is too new         | `minimumReleaseAge` guard. Add `minimumReleaseAgeExclude: ["@pp-techs/*"]`.                           |
-| Components render unstyled                  | The CSS import is missing, or Tailwind does not process that CSS file.                                |
-| A class used by a component is missing      | The kit's `@source` could not find the built files; check `node_modules/@pp-techs/bb-ui/dist` exists. |
-| Two copies of React / "Invalid hook call"   | The app and the kit resolve different React. Dedupe with `resolve.dedupe: ["react", "react-dom"]`.    |
-| Dialog or menu appears behind other content | A parent creates a stacking context with a high `z-index`; the kit portals at `z-50`.                 |
-| Charts render empty                         | Two copies of `recharts`, or none. Add `recharts@^3` to the app; the kit only names it as a peer.     |
-| Fonts do not load in a packaged app         | CSP `font-src` blocks them; allow `'self' data:`.                                                     |
+| Symptom                                     | Cause and fix                                                                                                  |
+| ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| `401` or `404` for `@pp-techs/bb-ui`        | An old `@pp-techs:registry=https://npm.pkg.github.com` line in the app's `.npmrc` or in `~/.npmrc`. Remove it. |
+| Install says the version is too new         | `minimumReleaseAge` guard. Add `minimumReleaseAgeExclude: ["@pp-techs/*"]`.                                    |
+| Components render unstyled                  | The CSS import is missing, or Tailwind does not process that CSS file.                                         |
+| A class used by a component is missing      | The kit's `@source` could not find the built files; check `node_modules/@pp-techs/bb-ui/dist` exists.          |
+| Two copies of React / "Invalid hook call"   | The app and the kit resolve different React. Dedupe with `resolve.dedupe: ["react", "react-dom"]`.             |
+| Dialog or menu appears behind other content | A parent creates a stacking context with a high `z-index`; the kit portals at `z-50`.                          |
+| Charts render empty                         | Two copies of `recharts`, or none. Add `recharts@^3` to the app; the kit only names it as a peer.              |
+| Fonts do not load in a packaged app         | CSP `font-src` blocks them; allow `'self' data:`.                                                              |
